@@ -256,6 +256,48 @@ background:radial-gradient(circle at 50% 45%,#ffffff 0,#bfe0ff 10%,#4da3ff 28%,#
 .hudacts{display:flex;gap:10px;z-index:1;margin-top:6px}
 .hud .tap{color:var(--mut);font-size:13px;z-index:1}
 .seg.segx{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.seg.segx::-webkit-scrollbar{display:none}.seg.segx button{flex:0 0 auto;min-width:auto;padding-left:14px;padding-right:14px}
+@font-face{font-family:Orb;src:url(fonts/orbitron.woff2) format('woff2');font-weight:400 900;font-display:swap}
+.hx{font-family:Orb,Sora,sans-serif}
+.lbl{font:600 10px Orb,Sora,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#6f8fbf}
+.cut{clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px)}
+.cc{position:relative;padding:16px 12px 14px;margin-bottom:12px;background:linear-gradient(180deg,#0a1f40e6,#050c1ae6);border:1px solid #1f3a66;overflow:hidden}
+.cc::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,#4da3ff08 0 1px,transparent 1px 4px);pointer-events:none}
+.cc::after{content:"";position:absolute;left:0;right:0;height:80px;top:-80px;background:linear-gradient(180deg,transparent,#4da3ff14,transparent);animation:sweep 6s linear infinite;pointer-events:none}
+@keyframes sweep{to{top:110%}}
+.brk{position:absolute;width:18px;height:18px;border-color:#4da3ff;border-style:solid;opacity:.8}
+.brk.a{top:6px;left:6px;border-width:2px 0 0 2px}.brk.b{top:6px;right:6px;border-width:2px 2px 0 0}.brk.c{bottom:6px;left:6px;border-width:0 0 2px 2px}.brk.d{bottom:6px;right:6px;border-width:0 2px 2px 0;border-color:#ff8a3d}
+.cc-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.cc-core{position:relative;width:min(76vw,300px);aspect-ratio:1;margin:4px auto 0}
+.cc-core svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.spin{transform-origin:150px 150px;animation:spin 24s linear infinite}.spin.r{animation-duration:38s;animation-direction:reverse}.spin.f{animation-duration:9s}
+@keyframes spin{to{transform:rotate(360deg)}}
+.cc-mid{position:absolute;inset:0;display:grid;place-items:center;text-align:center;align-content:center;gap:2px}
+.cc-mid .t{font:800 clamp(34px,10vw,46px)/1 Orb,Sora,sans-serif;color:#eaf5ff;text-shadow:0 0 18px #4da3ff99;letter-spacing:.02em}
+.cc-mid .d{font:600 11px Orb,Sora;letter-spacing:.2em;color:#ffb27a;text-transform:uppercase}
+.cc-mid .g{font-size:13px;color:#9fb6d6;margin-top:6px;max-width:170px}
+.cc-leg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px;text-align:center}
+.cc-leg b{display:block;font:700 17px Orb,Sora;color:#eaf5ff}.cc-leg i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;vertical-align:1px}
+.engage{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:12px;padding:13px;border:1px solid #ff8a3d;color:#ffd2b0;background:linear-gradient(90deg,#ff8a3d22,#ff8a3d44,#ff8a3d22);font:700 13px Orb,Sora;letter-spacing:.25em;text-transform:uppercase;box-shadow:0 0 24px #ff8a3d33,inset 0 0 18px #ff8a3d22}
+.engage .dot{width:9px;height:9px;border-radius:50%;background:#ff8a3d;box-shadow:0 0 12px #ff8a3d;animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.25}}
+.sys{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 0 12px;padding:2px 0}.sys::-webkit-scrollbar{display:none}
+.sys span{flex:none;font:600 10px Orb,Sora;letter-spacing:.14em;text-transform:uppercase;padding:7px 10px;border:1px solid #1f3a66;color:#8cc4ff;background:#071328;white-space:nowrap}
+.sys span.ok::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px var(--ok);margin-right:6px;vertical-align:1px}
+.sys span.warn{color:#ffb27a;border-color:#5a3418}
+.mods{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.mod{position:relative;padding:12px 12px 13px;background:linear-gradient(160deg,#0c2142e6,#060d1be6);border:1px solid #1c355e;min-height:96px;animation:modin .5s cubic-bezier(.2,.8,.2,1) both}
+.mod:nth-child(2){animation-delay:.04s}.mod:nth-child(3){animation-delay:.08s}.mod:nth-child(4){animation-delay:.12s}.mod:nth-child(5){animation-delay:.16s}.mod:nth-child(6){animation-delay:.2s}.mod:nth-child(7){animation-delay:.24s}.mod:nth-child(8){animation-delay:.28s}.mod:nth-child(n+9){animation-delay:.32s}
+@keyframes modin{from{opacity:0;transform:translateY(10px) scale(.98)}}
+.mod.w2{grid-column:1/-1}
+.mod .mh{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;margin-bottom:8px}
+.mod .mh .lbl::before{content:"▸ ";color:#ff8a3d}
+.mod .v{font:700 24px/1.1 Orb,Sora;color:#eaf5ff}.mod .v small{font:500 11px Inter;color:#8e9ab0;margin-left:4px}
+.mod .s{font-size:12.5px;color:#9fb0c8;margin-top:4px;line-height:1.35}
+.mb{height:4px;background:#14284a;margin-top:9px;overflow:hidden}.mb i{display:block;height:100%;background:linear-gradient(90deg,#4da3ff,#9fd3ff);box-shadow:0 0 10px #4da3ff}.mb.o i{background:linear-gradient(90deg,#ff6a1a,#ffb27a);box-shadow:0 0 10px #ff8a3d}
+.cmdrow{display:flex;gap:8px;flex-wrap:wrap}.cmdrow button{flex:1 1 auto;padding:10px 8px;border:1px solid #24467a;background:#0a1a33;color:#bfe0ff;font:600 10.5px Orb,Sora;letter-spacing:.12em;text-transform:uppercase}
+.hb{display:flex;gap:6px;flex-wrap:wrap}.hb button{padding:6px 9px;border:1px solid #24467a;font-size:12px;color:#9fb6d6;background:#08142a}.hb button.on{border-color:#4da3ff;color:#eaf5ff;background:#123060;box-shadow:0 0 10px #4da3ff55}
+.mod .list .item{padding:8px 0}
+@media(prefers-reduced-motion:reduce){.spin,.cc::after,.engage .dot,.mod{animation:none!important}}
 </style>
 </head>
 <body>
@@ -424,8 +466,6 @@ function taskRow(t){const ov=!t.done&&t.due&&t.due<today();
   return `<div class="item${t.done?' done':''}" data-swipe="${t.id}"><button class="chk-hit" data-toggle="${t.id}" aria-label="Complete ${esc(t.title)}"><span class="chk${t.done?' on':''}"></span></button>
   <button class="tap" data-edit="${t.id}"><div class="t">${esc(t.title)}</div><div class="meta"><span><i class="pri p-${esc(t.priority||'med')}"></i>${({high:'High',med:'Medium',low:'Low'})[t.priority]||'Medium'}</span>${t.due?`<span class="${ov?'over':''}">${esc(fmtDay(t.due))}${t.time?' · '+esc(fmtTime(t.time)):''}</span>`:''}${t.projectId&&projName(t.projectId)?`<span class="gold">${esc(projName(t.projectId))}</span>`:''}</div></button></div>`}
 
-function wxCard(){return wxLine?`<section class="card" style="padding:12px 16px"><div class="meta">Weather</div><div>${esc(wxLine)}</div></section>`:""}
-function home(){return talkCard()+timersCard()+wxCard()+autopilotCard()+home0()}
 function home0(){
   const st=settings(),d=new Date(),h=d.getHours(),t=today(),ds=dayStats();
   const greet=h<5?'Good evening':h<12?'Good morning':h<18?'Good afternoon':'Good evening';
@@ -1294,6 +1334,54 @@ function jarvisAnswer(s,l){let m;
   return null}
 let wxLine='';function refreshWxLine(){wxLine=weatherLine()}
 function warmWeather(){if(navigator.onLine===false)return;weather(false).then(()=>{refreshWxLine();if(S.route==='home'&&!busyField())render()}).catch(()=>{})}
+
+/* ---------- holographic command center (Home) ---------- */
+function arc(r,p,col,w){const C=2*Math.PI*r,v=Math.max(0,Math.min(1,p||0));return`<circle cx="150" cy="150" r="${r}" fill="none" stroke="${col}" stroke-opacity=".14" stroke-width="${w}"/><circle cx="150" cy="150" r="${r}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${(C*v).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 150 150)" style="filter:drop-shadow(0 0 6px ${col})"/>`}
+function nextUp(){const now=new Date(),t=today(),hm=pad(now.getHours())+':'+pad(now.getMinutes());
+  const c=[...list('event').filter(e=>e.date&&e.time&&(e.date>t||(e.date===t&&e.time>=hm))).map(e=>({d:e.date,t:e.time,title:e.title,place:e.place})),
+    ...openTasks().filter(x=>x.due&&x.time&&(x.due>t||(x.due===t&&x.time>=hm))).map(x=>({d:x.due,t:x.time,title:x.title}))].sort((a,b)=>(a.d+a.t).localeCompare(b.d+b.t));
+  return c[0]||null}
+function tminus(n){const[h,m]=n.t.split(':').map(Number);const at=pd(n.d);at.setHours(h,m,0,0);let s=Math.max(0,Math.round((at-Date.now())/60000));const d=Math.floor(s/1440),hh=Math.floor(s%1440/60),mm=s%60;return d?`${d}d ${hh}h`:hh?`${hh}h ${pad(mm)}m`:`${mm}m`}
+function wxCard(){return wxLine?`<section class="card" style="padding:12px 16px"><div class="meta">Weather</div><div>${esc(wxLine)}</div></section>`:""}
+function home(){
+  const st=settings(),t=today(),now=new Date(),ds=dayStats(),hd=healthDoc(),ms=monthStats();
+  const water=(+hd.water||0)/8,bud=ms.budget?ms.out/ms.budget:0;
+  const hr=now.getHours(),greet=(hr<5?'Late night':hr<12?'Good morning':hr<18?'Good afternoon':'Good evening')+(st.name?', '+esc(st.name):'');
+  const left=openTasks().filter(x=>x.due&&x.due<=t).length,nu=nextUp(),pr=priorities();
+  const habits=list('habit'),wl=list('watch').slice(0,3),sk=list('skill').filter(k=>daysTo(skillDue(k))<=0),fc=reviewDue().length;
+  const bdp=list('person').filter(p=>p.birthday).map(p=>[p,nextBday(p)]).sort((a,b)=>a[1].localeCompare(b[1]))[0];
+  const w=wxCached();
+  const mode=aset('auto');
+  let h=`<section class="cc cut"><i class="brk a"></i><i class="brk b"></i><i class="brk c"></i><i class="brk d"></i>
+   <div class="cc-top"><span class="lbl">Command center</span><span class="lbl" style="color:#ffb27a">${navigator.onLine===false?'Offline mode':'Systems online'}</span></div>
+   <div class="cc-core"><svg viewBox="0 0 300 300" aria-hidden="true">
+     <g class="spin r"><circle cx="150" cy="150" r="149" fill="none" stroke="#4da3ff" stroke-opacity=".35" stroke-width="1" stroke-dasharray="2 6"/></g>
+     <g class="spin"><circle cx="150" cy="150" r="143" fill="none" stroke="#4da3ff" stroke-opacity=".55" stroke-width="1.5" stroke-dasharray="40 18 6 18"/></g>
+     ${arc(128,ds.tp,'#ff8a3d',7)}${arc(114,ds.hp,'#4da3ff',7)}${arc(100,water,'#5fe0ff',7)}${arc(86,bud,bud>.9?'#e8765f':'#ffb27a',7)}
+     <g class="spin f"><circle cx="150" cy="150" r="72" fill="none" stroke="#8cc4ff" stroke-opacity=".5" stroke-width="1" stroke-dasharray="1 9"/></g>
+     <circle cx="150" cy="150" r="66" fill="url(#ccg)"/><defs><radialGradient id="ccg"><stop offset="0" stop-color="#1d4fa8" stop-opacity=".55"/><stop offset="1" stop-color="#050c1a" stop-opacity="0"/></radialGradient></defs>
+   </svg>
+   <div class="cc-mid"><div class="d">${esc(now.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'}))}</div><div class="t" id="clock">${esc(now.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'}))}</div><div class="g">${greet}</div></div></div>
+   <div class="cc-leg"><div><span class="lbl"><i style="background:#ff8a3d"></i>Tasks</span><b>${Math.round(100*(ds.tp||0))}%</b></div><div><span class="lbl"><i style="background:#4da3ff"></i>Habits</span><b>${Math.round(100*(ds.hp||0))}%</b></div><div><span class="lbl"><i style="background:#5fe0ff"></i>Water</span><b>${hd.water||0}/8</b></div><div><span class="lbl"><i style="background:#ffb27a"></i>Budget</span><b>${ms.budget?Math.round(100*bud)+'%':'–'}</b></div></div>
+   ${dict?`<button class="engage cut" data-convo="1" data-keep="1"><span class="dot"></span>${convo?'Disengage voice':'Engage voice'}</button>`:''}
+  </section>`;
+  h+=`<div class="sys"><span class="${navigator.onLine===false?'warn':'ok'}">${navigator.onLine===false?'Offline':'Online'}</span><span>AI · ${apiKey()?'Claude':'Built-in'}</span><span class="${mode==='off'?'warn':''}">Autopilot · ${mode==='act'?'Active':mode==='suggest'?'Suggest':'Off'}</span>${w?`<span>${w.now}${w.unit} · ${esc(WXC[w.code]||'')}</span>`:''}${timers.length?`<span class="warn">Timers · ${timers.length}</span>`:''}<span>${left} due today</span><span>Data · ${S.items.size}</span></div>`;
+  h+=timersCard()+autopilotCard();
+  h+=`<div class="mods">`;
+  h+=`<div class="mod w2 cut"><div class="mh"><span class="lbl">Next up</span>${nu?`<span class="lbl" style="color:#ffb27a">T-minus ${tminus(nu)}</span>`:''}</div>${nu?`<div class="v" style="font-size:19px">${esc(nu.title)}</div><div class="s">${esc(fmtDay(nu.d))} · ${esc(fmtTime(nu.t))}${nu.place?' · '+esc(nu.place):''}</div>`:'<div class="s">Nothing scheduled. Clear skies ahead.</div>'}</div>`;
+  h+=`<div class="mod w2 cut"><div class="mh"><button data-go="tasks" class="lbl">Priorities</button><span class="lbl">${left} open</span></div>${pr.length?`<div class="list">${pr.map(taskRow).join('')}</div>`:'<div class="s">No priorities left. Add one below or ask me to plan your day.</div>'}
+    <form class="quick row" id="quickF" style="gap:8px;margin-top:10px"><input class="f grow" id="quick" placeholder="Quick add a task for today…" aria-label="Quick add task" style="margin:0"><button class="btn sm">Add</button></form></div>`;
+  h+=`<div class="mod w2 cut"><div class="mh"><span class="lbl">Commands</span></div><div class="cmdrow"><button data-ask="Brief me">Brief me</button><button data-ask="Plan my day">Plan day</button><button data-ask="Weather">Weather</button><button data-ask="News">News</button></div></div>`;
+  h+=`<div class="mod cut"><div class="mh"><button data-go="life" data-seg="money" class="lbl">Money</button></div><div class="v">${money(ms.out)}</div><div class="s">${ms.budget?`of ${money(ms.budget)} this month`:'spent this month'}</div>${ms.budget?`<div class="mb o"><i style="width:${Math.min(100,Math.round(100*bud))}%"></i></div>`:''}</div>`;
+  h+=`<div class="mod cut"><div class="mh"><button data-go="life" data-seg="health" class="lbl">Health</button></div><div class="v">${hd.water||0}<small>/8 water</small></div><div class="s">${hd.workout||0} min exercise${hd.sleep?' · '+esc(hd.sleep)+'h sleep':''}</div><div class="mb"><i style="width:${Math.min(100,Math.round(100*water))}%"></i></div><div class="row" style="gap:6px;margin-top:8px"><button class="btn ghost sm" data-hinc="water">+ Water</button></div></div>`;
+  if(habits.length)h+=`<div class="mod w2 cut"><div class="mh"><button data-go="goals" data-seg="habits" class="lbl">Habits today</button><span class="lbl">${habits.filter(x=>x.log?.[t]).length}/${habits.length}</span></div><div class="hb">${habits.map(x=>`<button class="${x.log?.[t]?'on':''}" data-habit="${x.id}" data-day="${t}">${x.log?.[t]?'✓ ':''}${esc(x.title)}</button>`).join('')}</div></div>`;
+  h+=`<div class="mod cut"><div class="mh"><button data-go="life" data-seg="trade" class="lbl">Markets</button></div>${wl.length?wl.map(x=>{const p=prices[x.title.toUpperCase()];return`<div class="kv" style="padding:4px 0;border:0"><span class="hx" style="font-size:12px">${esc(x.title.toUpperCase())}</span><span style="font-size:12.5px">${p?pxFmt(p):'–'}${p&&p.c!=null?` <span style="color:${p.c>=0?'var(--ok)':'var(--red)'}">${p.c>=0?'▲':'▼'}${Math.abs(p.c).toFixed(1)}%</span>`:''}</span></div>`}).join(''):'<div class="s">Add BTC or ETH to your watchlist for live prices.</div>'}</div>`;
+  h+=`<div class="mod cut"><div class="mh"><button data-go="life" data-seg="people" class="lbl">People</button></div>${bdp?`<div class="v" style="font-size:17px">🎂 ${esc(bdp[0].title)}</div><div class="s">${daysTo(bdp[1])===0?'Birthday today!':'Birthday in '+daysTo(bdp[1])+' days'}</div>`:'<div class="s">Save birthdays and I’ll never let you forget one.</div>'}</div>`;
+  h+=`<div class="mod cut"><div class="mh"><button data-go="life" data-seg="learn" class="lbl">Learn</button></div>${sk.length||fc?`<div class="v" style="font-size:17px">${sk.length?esc(sk[0].title):fc+' cards'}</div><div class="s">${sk.length?'Practice due today':''}${fc?(sk.length?' · ':'')+fc+' flashcards to review':''}</div>`:'<div class="s">Nothing due. Add a skill to learn.</div>'}</div>`;
+  h+=`<div class="mod cut"><div class="mh"><span class="lbl">Focus</span></div><div class="v" id="ftime">${fmtClock(Math.ceil(focusLeft()))}</div><div class="row" style="gap:6px;margin-top:8px"><button class="btn sm" data-focus="toggle">${focus.run?'Pause':'Start'}</button>${focus.run?'':`<button class="btn ghost sm" data-fmins="${focus.mins===25?50:25}">${focus.mins===25?50:25}m</button>`}</div></div>`;
+  h+=`</div>`;
+  return h}
+setInterval(()=>{if(S.route==='home'&&!busyField()&&!$('scrim').classList.contains('open')){const el=document.querySelector('.mod .lbl[style*="ffb27a"]');const nu=nextUp();if(el&&nu)el.textContent='T-minus '+tminus(nu)}},30000);
 
 /* Claude API (optional, paid by the user's own key) */
 const API_TOOLS=TOOLS.map(t=>({name:t.name,description:t.description,input_schema:t.inputSchema}));
