@@ -339,7 +339,7 @@ img,canvas,svg,video{max-width:100%}
 <div class="app">
   <header class="top">
     <div class="mark" aria-hidden="true" style="overflow:hidden;padding:0"><img src="icons/mra-192.png" alt="" width="38" height="38" style="width:100%;height:100%;display:block"></div>
-    <div class="brand">Mr Avenir<small id="sub">Your personal chief of staff · v15</small></div>
+    <div class="brand">Mr Avenir<small id="sub">Your personal chief of staff · v16</small></div>
     <div class="sync hide" id="sync"><i></i><span>On this device</span></div><a href="#settings" aria-label="Settings" style="margin-left:auto;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);color:var(--mut)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a>
   </header>
   <div id="alerts"></div>
@@ -898,7 +898,7 @@ document.addEventListener('click',e=>{if(swMoved&&e.target.closest('[data-swipe]
   size();let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{size();if(RM)draw(0)},150)});go();
   document.addEventListener('visibilitychange',go);window.__bgGo=go})();
 
-const APP_VERSION='15';
+const APP_VERSION='16';
 document.addEventListener('change',e=>{const id=e.target.id;if(id==='s_vrate'||id==='s_vpitch'){const st=settings();put({...st,[id==='s_vrate'?'vrate':'vpitch']:e.target.value},1);render();if(tts){const n=st.name;tts.speak(`Very good${n?', '+n:''}. How does this sound?`,st.voiceName?{voice:st.voiceName}:undefined)}}});
 function applyLite(){const on=!!(typeof settings==='function'&&settings().lite);document.body.classList.toggle('lite',on);window.__lite=on;if(!on)window.__bgGo&&window.__bgGo()}
 /* ---------- standalone app: key, speech, Claude API, free local assistant ---------- */
@@ -954,6 +954,26 @@ function money(n){try{return(+n||0).toLocaleString(undefined,{style:'currency',c
 const num=s=>parseFloat(String(s).replace(/[^\d.,-]/g,'').replace(',','.'))||0;
 const CATS=[['food','Food & drink'],['groceries','Groceries'],['transport','Transport'],['home','Home & bills'],['shopping','Shopping'],['health','Health'],['fun','Fun'],['work','Work & business'],['other','Other']];
 function guessCat(s){s=s.toLowerCase();return/grocer|supermarket|market/.test(s)?'groceries':/lunch|dinner|breakfast|coffee|restaurant|food|pizza|burger|drink|snack/.test(s)?'food':/gas|fuel|uber|taxi|bus|train|metro|parking|car/.test(s)?'transport':/rent|electric|water bill|internet|phone|bill|insurance/.test(s)?'home':/doctor|pharma|medic|gym|dentist/.test(s)?'health':/movie|cinema|game|netflix|spotify|concert|bar|party/.test(s)?'fun':/camera|software|course|ads|equipment|youtube/.test(s)?'work':/clothes|shoes|amazon|gift/.test(s)?'shopping':'other'}
+function parseHealth(t){t=String(t||'');if(!/mravenir|steps|sleep/i.test(t))return null;const o={};
+  const n=re=>{const m=t.match(re);return m?parseFloat(m[1].replace(/[\s,](?=\d{3}\b)/g,'').replace(',','.')):null};
+  const st=n(/steps?\D{0,3}([\d][\d.,\s]*)/i);if(st!=null&&st>=0)o.steps=String(Math.round(st));
+  let sm=t.match(/sleep\D{0,3}(\d+(?:[.,]\d+)?)\s*(h|hr|hrs|hours?|m|min|mins|minutes?|s|sec)?(?:\D{0,3}(\d+)\s*(?:m|min))?/i);
+  if(sm){let v=parseFloat(sm[1].replace(',','.')),u=(sm[2]||'').toLowerCase();if(/^s/.test(u))v=v/3600;else if(/^m/.test(u))v=v/60;else if(!u&&v>24)v=v>1440?v/3600:v/60;if(sm[3]&&/^h/.test(u))v+=+sm[3]/60;if(v>0&&v<24)o.sleep=String(Math.round(v*10)/10)}
+  const di=n(/(?:distance|walk(?:ed|ing)?)\D{0,3}(\d+(?:[.,]\d+)?)/i);if(di!=null)o.dist=String(Math.round(di*100)/100);
+  return Object.keys(o).length?o:null}
+function importHealth(o,src){if(!o)return false;const d=healthDoc();put({...d,...o,synced:Date.now()},1);if(S.route==='life')render();
+  toast(`Health synced${o.steps?' · '+Number(o.steps).toLocaleString()+' steps':''}${o.sleep?' · '+o.sleep+' h sleep':''}`);return true}
+async function syncHealthClipboard(){try{const t=await navigator.clipboard.readText();if(!importHealth(parseHealth(t)))toast('No health data found. Run your “Mr Avenir Health” shortcut first.')}catch(_){toast('Allow Paste when iPhone asks, then try again.')}}
+function healthHelp(){openSheet(`<h2>Sleep and steps, automatically</h2><p class="mut small">iPhone keeps your sleep and steps in the Health app. Web apps can’t read it directly, so a free Shortcut sends it to Mr Avenir. Set it up once:</p>
+  <ol class="small" style="padding-left:18px;line-height:1.6">
+  <li>Open <b>Shortcuts</b> › <b>Automation</b> › <b>+</b> › <b>Time of Day</b>. Pick <b>9:00 AM, Daily</b>, choose <b>Run Immediately</b>, tap <b>Next</b> › <b>New Blank Automation</b>.</li>
+  <li>Add <b>Find Health Samples</b>: Type <b>Steps</b>, Start Date <b>is today</b>. Add <b>Calculate Statistics</b> › <b>Sum</b>.</li>
+  <li>Add <b>Find Health Samples</b>: Type <b>Sleep Analysis</b>, Start Date <b>is in the last 1 day</b>. Add <b>Get Details of Health Samples</b> › <b>Duration</b>, then <b>Calculate Statistics</b> › <b>Sum</b>.</li>
+  <li>Add <b>Text</b> and type: <code>MRAVENIR steps [first Sum] sleep [second Sum]</code> (tap the blue variables to insert them).</li>
+  <li>Add <b>Copy to Clipboard</b>, then <b>Show Notification</b>: “Health ready, open Mr Avenir”.</li></ol>
+  <p class="mut small">Then open Mr Avenir and tap <b>Sync from Health</b> (or say “sync health”). iPhone asks once to allow Paste.</p>
+  <div class="acts"><button class="btn grow" data-act="close">Got it</button></div>`,()=>{})}
+document.addEventListener('click',e=>{if(e.target.closest('[data-hsync]'))syncHealthClipboard();else if(e.target.closest('[data-hhelp]'))healthHelp()});
 function healthDoc(d){d=d||today();return get('hl_'+d)||{id:'hl_'+d,kind:'health',date:d,water:0,sleep:'',workout:0,weight:'',steps:''}}
 function mealDoc(d){return get('ml_'+d)||{id:'ml_'+d,kind:'meal',date:d,b:'',l:'',d:''}}
 function nextBday(p){if(!p.birthday)return null;const md=p.birthday.slice(-5);const y=new Date().getFullYear();let s=`${y}-${md}`;if(s<today())s=`${y+1}-${md}`;return s}
@@ -1010,6 +1030,8 @@ function lifeView(){
   if(seg==='health'){
     const d=healthDoc(t),days=[...Array(7)].map((_,i)=>addDays(t,i-6));
     const tile=(k,l,v,u,inc)=>`<div class="card" style="margin:0;padding:12px;text-align:center"><div class="meta" style="justify-content:center">${l}</div><b style="font:700 24px Sora;display:block;margin:4px 0">${v===''||v==null?'–':esc(v)}<small style="font:500 12px Inter;color:var(--mut)"> ${u}</small></b>${inc?`<div class="row" style="justify-content:center;gap:6px"><button class="btn ghost sm" data-hdec="${k}">−</button><button class="btn sm" data-hinc="${k}">+</button></div>`:`<button class="btn ghost sm" data-hset="${k}">Set</button>`}</div>`;
+    h+=`<section class="card"><div class="row"><h2 class="grow" style="margin:0">Sleep and steps</h2><span class="meta">${d.synced?'synced '+new Date(d.synced).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'}):'from Apple Health'}</span></div>
+      <div class="row wrap" style="gap:8px;margin-top:10px"><button class="btn sm" data-hsync="1">🔄 Sync from Health</button><button class="btn ghost sm" data-hhelp="1">Set up automatic sync</button></div>${d.dist?`<p class="meta" style="margin:8px 0 0">Walked ${esc(d.dist)} km today</p>`:''}</section>`;
     h+=`<section class="card"><h2>Today</h2><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px">
       ${tile('water','Water',d.water||0,'/ 8 glasses',1)}${tile('workout','Exercise',d.workout||0,'min',1)}${tile('sleep','Sleep',d.sleep,'h')}${tile('weight','Weight',d.weight,'')}${tile('steps','Steps',d.steps,'')}</div></section>`;
     h+=`<section class="card"><h2>Last 7 days</h2>${days.map(x=>{const hd=get('hl_'+x);return`<div class="kv"><span>${esc(fmtDay(x))}</span><span class="meta">💧${hd?.water||0} · 😴${hd?.sleep||'–'}h · 🏃${hd?.workout||0}m${hd?.weight?' · ⚖️'+esc(hd.weight):''}</span></div>`}).join('')}</section>`;
@@ -1102,6 +1124,7 @@ function lifeAnswer(s,l){
     return`This month you’ve spent **${money(ms.out)}**${ms.budget?` of ${money(ms.budget)} (${money(Math.max(0,ms.budget-ms.out))} left)`:''}${ms.inc?` and earned ${money(ms.inc)}`:''}.`+(top.length?'\n\nBiggest categories:\n'+top.map(([k,v])=>`- ${catName(k)}: ${money(v)}`).join('\n'):'')+(unpaid.length?`\n\nUnpaid bills: ${unpaid.map(b=>`${b.title} (${money(b.amount)}, ${fmtDay(billDue(b))})`).join(', ')}.`:'')}
   if((m=s.match(new RegExp('^(?:new\\s+|add\\s+(?:a\\s+)?)?bill\\s*:?\\s+(.+?)\\s+'+AMT+'(?:\\s*(?:on the|on|due(?: on)?(?: the)?|every)\\s*(\\d{1,2})(?:st|nd|rd|th)?)?','i')))){
     const o={id:uid('b'),kind:'bill',from:billStart({day:m[3]||String(new Date().getDate())}),title:cap(m[1]),type:guessBillType(m[1]),amount:num(m[2]),day:m[3]||String(new Date().getDate()),remind:'3',paid:{}};put(o,1);did.push('New bill: '+o.title);outLinks=[{label:'📅 Add reminder to Calendar',cal:o.id}];return`Added the bill **${o.title}** (${billTypeName(o.type)}), ${money(o.amount)}, next due ${fmtDay(billDue(o))}. Tap **Add reminder to Calendar** below and your iPhone will alert you 3 days before, with the amount, even when the app is closed.`}
+  if(/\b(sync|import|update) (my )?(health|sleep|steps)\b/.test(l)){S.seg.life='health';setTimeout(()=>go('life'),600);return'Opening Health. Tap **Sync from Health** to bring in your sleep and steps. If you haven’t yet, tap **Set up automatic sync** once.'}
   if(/\b(my bills|all (my )?bills|bills? total|total (of )?(my )?bills|list (my )?bills|what bills)\b/.test(l)){const bt=billTotals();if(!bt.bs.length)return'You have no bills yet. Say “bill rent 1200 on the 1st”.';const ms=monthStats();
     return`**Your bills: ${money(bt.total)} a month**\n\n`+bt.bs.slice().sort((a,b)=>(+a.day||0)-(+b.day||0)).map(b=>`- ${b.title}: ${money(b.amount)}, day ${b.day}${billPaid(b)?' (paid)':''}`).join('\n')+`\n\nPaid ${money(bt.paid)}, still to pay ${money(bt.left)}.`+(ms.inc?` Income ${money(ms.inc)}, spending ${money(ms.out)}, so ${ms.inc-ms.out-bt.total>=0?'left over':'short by'} **${money(Math.abs(ms.inc-ms.out-bt.total))}**.`:'')}
   if((m=l.match(/^(?:i\s+)?paid\s+(?:the\s+|my\s+)?([a-z].*?)(?:\s+bill)?$/))){const b=best(list('bill'),m[1]);if(b){const p={...(b.paid||{})};p[billDue(b).slice(0,7)]=true;put({...b,paid:p},1);did.push('Paid: '+b.title);return`Marked **${b.title}** as paid for this month.`}}
@@ -2087,6 +2110,7 @@ function start(){
   fromHash();animateIn();checkReminders();setTimeout(nudges,4000);
   if(location.hash==='#talk'||(settings().greet!==false&&!sessionStorage.getItem('mr-avenir.greeted'))){try{sessionStorage.setItem('mr-avenir.greeted','1')}catch(_){}if(location.hash==='#talk')history.replaceState(null,'','#assistant');showHud(true)}
   for(const b of list('bill'))if(!b.from)put({...b,from:billStart({day:b.day})},1);
+  try{const q=new URLSearchParams(location.search);if(q.has('steps')||q.has('sleep')){importHealth(parseHealth('mravenir steps '+(q.get('steps')||'')+' sleep '+(q.get('sleep')||'')+(q.get('distance')?' distance '+q.get('distance'):'')));history.replaceState(null,'',location.pathname+location.hash)}}catch(_){}
   applyLite();
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;let reloaded=false;
     navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!reloaded){reloaded=true;location.reload()}});
