@@ -9,9 +9,9 @@
 <title>Mr Avenir</title>
 <meta name="apple-mobile-web-app-title" content="Mr Avenir">
 <meta name="description" content="Mr Avenir, your personal AI chief of staff: tasks, calendar, reminders, goals, habits, notes and journal.">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icons/icon-180.png">
-<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest?v=8">
+<link rel="apple-touch-icon" href="icons/mra-180.png">
+<link rel="icon" type="image/png" href="icons/mra-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -304,7 +304,7 @@ background:radial-gradient(circle at 50% 45%,#ffffff 0,#bfe0ff 10%,#4da3ff 28%,#
 <canvas id="bg" aria-hidden="true"></canvas>
 <div class="app">
   <header class="top">
-    <div class="mark" aria-hidden="true" style="overflow:hidden;padding:0"><img src="icons/icon-192.png" alt="" width="38" height="38" style="width:100%;height:100%;display:block"></div>
+    <div class="mark" aria-hidden="true" style="overflow:hidden;padding:0"><img src="icons/mra-192.png" alt="" width="38" height="38" style="width:100%;height:100%;display:block"></div>
     <div class="brand">Mr Avenir<small id="sub">Your personal chief of staff</small></div>
     <div class="sync hide" id="sync"><i></i><span>On this device</span></div><a href="#settings" aria-label="Settings" style="margin-left:auto;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);color:var(--mut)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a>
   </header>
@@ -631,7 +631,7 @@ function mdLite(s){let h=esc(s);h=h.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replac
 function assistantView(){
   const msgs=chatDoc().msgs;
   return `<div class="orbwrap"><div class="orb" id="orb"><i></i><i></i><i></i></div><div class="orbst" id="orbst">${readyText()}</div></div>${convoBtn()}
-  <div class="msgs" id="msgs">${msgs.length?msgs.map(m=>`<div class="msg ${m.r==='user'?'u':'a'}">${m.r==='user'?esc(m.c):mdLite(m.c)}${m.did?`<span class="did">${esc(m.did)}</span>`:''}</div>`).join(''):
+  <div class="msgs" id="msgs">${msgs.length?msgs.map(m=>`<div class="msg ${m.r==='user'?'u':'a'}">${m.r==='user'?esc(m.c):mdLite(m.c)}${m.did?`<span class="did">${esc(m.did)}</span>`:''}${linksHtml2(m.links)}</div>`).join(''):
   `<div class="msg a">Good to see you${settings().name?', '+esc(settings().name):''}. ${apiKey()?'I can see your tasks, calendar, goals, habits and notes, and I can add or update them for you.':'I’m running free and offline. I can add tasks and reminders, brief you and plan your day.'} Try one of these:</div>
   <div class="chips">${(apiKey()?['Brief me on today','Add “call the dentist” tomorrow at 10am','Remind me about the team meeting Friday 3pm','Help me set a fitness goal','Plan my week']:['Brief me','Plan my day','Add call the dentist tomorrow at 10am','Remind me to stretch in 30 minutes','Help']).map(s=>`<button class="chip" data-ask="${esc(s)}">${esc(s)}</button>`).join('')}</div>`}</div>
   ${msgs.length?'<div class="row" style="justify-content:center;margin:-90px 0 100px"><button class="btn ghost sm" id="clearchat">New conversation</button></div>':''}`}
@@ -683,7 +683,7 @@ async function ask(text){
   const cd=chatDoc();const msgs=[...cd.msgs,{r:'user',c:text,t:Date.now()}];
   put({...cd,msgs},1);renderView();
   const box=document.createElement('div');box.className='msg a';box.innerHTML='<span class="dots"><b></b><b></b><b></b></span>';$('msgs').appendChild(box);scrollEnd();
-  busy=true;orb('busy','Thinking…');did.length=0;ctl=new AbortController();
+  busy=true;orb('busy','Thinking…');did.length=0;outLinks=[];ctl=new AbortController();
   const st=settings(),key=apiKey();
   let out='';
   try{
@@ -691,6 +691,7 @@ async function ask(text){
       const sys=`You are Mr Avenir, a refined, Jarvis-style personal AI chief of staff${st.name?' for '+st.name:''}. Polished, calm, quietly witty. You manage their life OS: tasks, calendar, projects, goals, habits, notes and journal shown below. When they ask you to add, schedule, remind, complete or change something, use the tools (use exact ids from the data), then confirm briefly what you did. For a reminder at a set time, use add_event with remind_minutes_before 0. Resolve relative dates from "Now". Give real, specific advice grounded in their data. ${STYLE[st.style]||STYLE.concise} ${aset('confirm')?'Before you change anything, first tell the user exactly what you will change and ask for a yes. Only call tools after they confirm. ':''}Format for a phone: plain sentences and short "- " bullets, **bold** sparingly, no tables, no headings.\n\n<life_data>\n${context()}
 ${lifeContext()}
 TRADING: watchlist ${list('watch').map(w=>w.title).join(', ')||'none'}; ${tradeStats().n} closed trades. Never give personalised financial advice; you may explain concepts.
+GYM: goal ${settings().fitGoal||'recomp'}; ${gymAnalysis().stats.join('; ')}; PRs ${prs().slice(0,4).map(x=>x.l.title+' '+x.l.weight+'x'+x.l.reps).join(', ')||'none'}
 LEARNING: ${list('skill').map(k=>k.title).join(', ')||'none'}
 WEATHER: ${weatherLine()||'unknown'}\n</life_data>`;
       const hist=msgs.slice(-16).map(m=>({role:m.r==='user'?'user':'assistant',content:m.c||'…'}));
@@ -708,7 +709,7 @@ WEATHER: ${weatherLine()||'unknown'}\n</life_data>`;
   }
   if(!out)out=did.length?'Done.':'Done.';
   busy=false;
-  const m2=[...chatDoc().msgs,{r:'assistant',c:out,t:Date.now(),did:did.length?did.join(' · '):''}].slice(-60);
+  const m2=[...chatDoc().msgs,{r:'assistant',c:out,t:Date.now(),did:did.length?did.join(' · '):'',links:outLinks.length?outLinks.slice():undefined}].slice(-60);
   put({...chatDoc(),msgs:m2},1);
   if(S.route==='assistant')renderView();scrollEnd();
   afterReply(out);
@@ -900,7 +901,7 @@ function makeDict(){
 
 /* ---------- LIFE: money, health, food, people, home, growth ---------- */
 const ym=d=>d.slice(0,7);
-const LIFESEG=[['money','Money'],['trade','Trading'],['health','Health'],['food','Food'],['people','People'],['home','Home'],['learn','Learn'],['design','Design'],['travel','Travel']];
+const LIFESEG=[['money','Money'],['trade','Trading'],['health','Health'],['gym','Gym'],['food','Food'],['people','People'],['home','Home'],['learn','Learn'],['design','Design'],['travel','Travel']];
 function curGuess(){const r=((navigator.language||'en-US').split('-')[1]||'US').toUpperCase();
   return{US:'USD',GB:'GBP',CA:'CAD',HT:'HTG',CH:'CHF',AU:'AUD',JP:'JPY',IN:'INR',BR:'BRL',MX:'MXN',DO:'DOP'}[r]||(['FR','BE','DE','ES','IT','NL','PT','IE','AT','FI','GR','LU'].includes(r)?'EUR':'USD')}
 const cur=()=>settings().currency||curGuess();
@@ -925,6 +926,7 @@ function lifeView(){
   const seg=S.seg.life||'money';
   let h=`<div class="seg segx">${LIFESEG.map(([k,l])=>`<button data-seg="${k}" data-for="life" class="${seg===k?'on':''}">${l}</button>`).join('')}</div>`;
   const t=today();
+  if(seg==='gym')return h+gymView();
   if(['trade','design','learn','travel'].includes(seg))return h+extraView(seg);
   if(seg==='money'){
     const ms=monthStats(),pct=ms.budget?Math.min(100,Math.round(100*ms.out/ms.budget)):0;
@@ -987,7 +989,7 @@ function editHealth(k){const d=healthDoc();const L={sleep:'Hours slept last nigh
   openSheet(`<h2>${L[k]}</h2>${field({k:'v',label:L[k],type:'number'},d[k])}<div class="acts"><button class="btn grow" data-act="save">Save</button><button class="btn ghost" data-act="close">Cancel</button></div>`,()=>{put({...healthDoc(),[k]:$('f_v').value.trim()},1);closeSheet();render()})}
 function editMeal(d){const m=mealDoc(d);form('Meals · '+fmtDay(d),[{k:'b',label:'Breakfast'},{k:'l',label:'Lunch'},{k:'d',label:'Dinner'}],{...m,created:m.created||0},o=>{put({...o,created:m.created||Date.now()})})}
 function editPerson(p){p=p||{id:uid('pp'),kind:'person',every:''};
-  form('Person',[{k:'title',label:'Name'},{k:'rel',label:'Relationship',ph:'Friend, mum, client…'},{k:'birthday',label:'Birthday',type:'date'},{k:'phone',label:'Phone',type:'tel'},{k:'every',label:'Keep in touch every (days)',type:'number',ph:'e.g. 14'},{k:'note',label:'Notes',type:'textarea',ph:'Gift ideas, kids’ names, favourite food…'}],p,saveForm,'Person')}
+  form('Person',[{k:'title',label:'Name'},{k:'rel',label:'Relationship',ph:'Friend, mum, client…'},{k:'birthday',label:'Birthday',type:'date'},{k:'phone',label:'Phone',type:'tel'},{k:'email',label:'Email',type:'email'},{k:'every',label:'Keep in touch every (days)',type:'number',ph:'e.g. 14'},{k:'note',label:'Notes',type:'textarea',ph:'Gift ideas, kids’ names, favourite food…'}],p,saveForm,'Person')}
 function editChore(c){c=c||{id:uid('c'),kind:'chore',every:'7',last:''};
   form('Chore',[{k:'title',label:'Chore',ph:'Vacuum, laundry, plants…'},{k:'every',label:'Every how many days',type:'number'},{k:'last',label:'Last done',type:'date'}],c,saveForm,'Chore')}
 function editBook(b){b=b||{id:uid('bk'),kind:'book',status:'reading',progress:0};
@@ -995,8 +997,8 @@ function editBook(b){b=b||{id:uid('bk'),kind:'book',status:'reading',progress:0}
 function editTrip(x){x=x||{id:uid('tr'),kind:'trip',date:'',packing:[]};
   form('Trip',[{k:'title',label:'Destination'},{k:'date',label:'Leaving',type:'date'},{k:'end',label:'Back',type:'date'},{k:'notes',label:'Notes',type:'textarea',ph:'Flight, hotel, plans…'}],x,o=>{if(!(o.packing||[]).length)o.packing=PACK.map(t=>({t,done:false}));saveForm(o)},'Trip')}
 const PACK=['Passport / ID','Tickets and bookings','Phone charger','Clothes','Toiletries','Medication','Wallet and cards','Headphones'];
-function lifeEdit(id){const o=get(id);if(!o)return;if(['watch','trade','dproj','skill','card'].includes(o.kind))return lifeEdit2(o);({txn:editTxn,bill:editBill,person:editPerson,chore:editChore,book:editBook,trip:editTrip}[o.kind]||(()=>{}))(o)}
-function lifeAdd(){const s=S.seg.life||'money';({money:()=>editTxn(),health:()=>editHealth('sleep'),food:()=>editMeal(today()),people:()=>editPerson(),home:()=>editChore(),growth:()=>editBook(),learn:()=>editSkill(),trade:()=>editTrade(),design:()=>editDproj(),travel:()=>editTrip()}[s])()}
+function lifeEdit(id){const o=get(id);if(!o)return;if(['watch','trade','dproj','skill','card'].includes(o.kind))return lifeEdit2(o);if(o.kind==='lift')return editLift(o);({txn:editTxn,bill:editBill,person:editPerson,chore:editChore,book:editBook,trip:editTrip}[o.kind]||(()=>{}))(o)}
+function lifeAdd(){const s=S.seg.life||'money';({money:()=>editTxn(),health:()=>editHealth('sleep'),food:()=>editMeal(today()),people:()=>editPerson(),home:()=>editChore(),growth:()=>editBook(),learn:()=>editSkill(),gym:()=>editLift(),trade:()=>editTrade(),design:()=>editDproj(),travel:()=>editTrip()}[s])()}
 function addShop(txt){const items=String(txt).split(/,|\band\b|\+|\n/i).map(x=>cap(x.trim().replace(/^(some|a|an)\s+/i,''))).filter(Boolean);
   for(const t of items){if(!list('shop').some(x=>!x.done&&x.title.toLowerCase()===t.toLowerCase()))put({id:uid('s'),kind:'shop',title:t,done:false},1)}return items}
 function hInc(k,n){const d=healthDoc();put({...d,[k]:Math.max(0,(+d[k]||0)+n)},1)}
@@ -1231,6 +1233,7 @@ function extraAnswer(s,l){let m;const t=today();
   if((m=s.match(/^flashcard\s*:?\s*(.+?)\s*(?:::|=|\|)\s*(.+)$/i))){put({id:uid('fc'),kind:'card',front:m[1],back:m[2],box:0,due:t},1);did.push('Flashcard');return`Flashcard saved. Review it in Life, Learn.`}
   return null}
 function extraBriefLines(){const out=[];const sk=list('skill').filter(k=>daysTo(skillDue(k))<=0);if(sk.length)out.push('**Practice**: '+sk.map(k=>k.title).join(', ')+'.');
+  {const wd=workoutDays(7);if(list('lift').length||list('photo').length)out.push(`**Gym**: ${wd} training day${wd===1?'':'s'} this week.`)}
   const fc=reviewDue().length;if(fc)out.push(`**Flashcards**: ${fc} to review.`);
   const dp=list('dproj').filter(p=>p.status!=='done'&&p.deadline&&daysTo(p.deadline)<=2&&daysTo(p.deadline)>=0);if(dp.length)out.push('**Design deadlines**: '+dp.map(p=>`${p.title} ${fmtDay(p.deadline).toLowerCase()}`).join(', ')+'.');return out}
 TOOLS.push({name:'log_trade',description:'Record a trade in the trading journal (not financial advice).',inputSchema:{type:'object',properties:{symbol:{type:'string'},side:{type:'string',enum:['long','short']},entry:{type:'number'},exit:{type:'number'},size:{type:'number'},setup:{type:'string'},notes:{type:'string'}},required:['symbol','side','entry']},
@@ -1382,6 +1385,155 @@ function home(){
   h+=`</div>`;
   return h}
 setInterval(()=>{if(S.route==='home'&&!busyField()&&!$('scrim').classList.contains('open')){const el=document.querySelector('.mod .lbl[style*="ffb27a"]');const nu=nextUp();if(el&&nu)el.textContent='T-minus '+tminus(nu)}},30000);
+
+function linksHtml2(L){return(L||[]).length?'<div class="row wrap" style="gap:8px;margin-top:10px">'+L.map(k=>k.cancel?`<button class="btn ghost sm" data-sendcancel="1">${esc(k.label)}</button>`:k.copy!=null?`<button class="btn ghost sm" data-copy="${esc(k.copy)}">${esc(k.label)}</button>`:`<a class="btn sm${k.ghost?' ghost':''}" data-sendgo="1" href="${esc(k.href)}"${/^https/.test(k.href)?' target="_blank" rel="noopener"':''}>${esc(k.label)}</a>`).join('')+'</div>':''}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-sendgo],[data-sendcancel]');if(!a)return;if(a.dataset.sendcancel){pendingSend=null;toast('Cancelled. Nothing was sent.');a.closest('.row')?.remove()}else{const ps=pendingSend;pendingSend=null;if(ps){const who=findPerson(ps.who);if(who)put({...who,last:today()},1)}}});
+/* ---------- messages & email (opens Messages / WhatsApp / Mail ready to send) ---------- */
+let outLinks=[],pendingSend=null;
+const enc=encodeURIComponent;
+function smsLink(phone,body){const p=(phone||'').replace(/[^\d+]/g,'');return`sms:${p}${/iPhone|iPad|Mac/.test(navigator.userAgent)?'&':'?'}body=${enc(body)}`}
+function waLink(phone,body){const p=(phone||'').replace(/[^\d]/g,'');return`https://wa.me/${p}?text=${enc(body)}`}
+function mailLink(to,subj,body){return`mailto:${enc(to||'').replace(/%40/g,'@')}?subject=${enc(subj||'')}&body=${enc(body||'')}`}
+function findPerson(name){name=String(name||'').trim();if(!name)return null;const al={mom:'mum',mother:'mum',mum:'mom',dad:'father',father:'dad'};
+  return best(list('person'),name)||(al[name.toLowerCase()]?best(list('person'),al[name.toLowerCase()]):null)||list('person').find(p=>(p.rel||'').toLowerCase()===name.toLowerCase())||null}
+function draftText(to,body,channel){const p=findPerson(to);const who=p?p.title:cap(to);const phone=p&&p.phone||'';body=cap(body.trim());
+  const app=channel==='whatsapp'?'WhatsApp':'Messages',href=channel==='whatsapp'?waLink(phone,body):smsLink(phone,body);
+  outLinks=[{label:'Yes, open '+app,href},{label:'Cancel',cancel:1},{label:'Copy',copy:body}];pendingSend={href,app,who};
+  return`Here is your ${channel==='whatsapp'?'WhatsApp':'text'} to **${who}**${phone?'':' (no number saved, you’ll pick the contact)'}:\n\n“${body}”\n\n**Do you want me to send it?** Say **yes** or tap the button and I’ll open ${app} with it ready. You still press Send yourself. Say **no** to cancel.${!phone&&p?` Tip: say “${p.title}’s number is …” so it’s addressed automatically next time.`:''}`}
+function draftEmail(to,about,body){const p=findPerson(to);const addr=/@/.test(to)?to.trim():(p&&p.email)||'';const who=p?p.title:(/@/.test(to)?to.trim():cap(to));
+  const first=(p?p.title:who).split(/[ @]/)[0];const me=settings().name||'';
+  const subject=cap(about||'Quick note');const text=body?cap(body.trim()):`I wanted to reach out about ${about||'something'}. Let me know when works for you.`;
+  const full=`Hi ${first},\n\n${text}\n\nBest regards,${me?'\n'+me:''}`;
+  const href=mailLink(addr,subject,full);outLinks=[{label:'Yes, open Mail',href},{label:'Gmail app',href:`googlegmail:///co?to=${enc(addr)}&subject=${enc(subject)}&body=${enc(full)}`,ghost:1},{label:'Cancel',cancel:1},{label:'Copy',copy:full}];pendingSend={href,app:'Mail',who};
+  return`Here is your email to **${who}**${addr?' ('+addr+')':' (no email saved, you’ll add it in Mail)'}\n\n**Subject:** ${subject}\n\n${full}\n\n**Do you want me to send it?** Say **yes** or tap the button and I’ll open Mail with it ready. You still press Send yourself. Say **no** to cancel.`}
+function msgAnswer(s,l){let m;
+  if((m=s.match(/^(.+?)'?s\s+(?:phone\s+)?(?:number|phone|cell|mobile)\s+(?:is\s+)?([+\d][\d\s().-]{5,})$/i))){const name=m[1].replace(/^(my\s+)/i,'');let p=findPerson(name);if(!p)put(p={id:uid('pp'),kind:'person',title:cap(name),every:''},1);put({...get(p.id),phone:m[2].trim()},1);did.push('Phone: '+p.title);return`Saved **${p.title}**’s number: ${m[2].trim()}.`}
+  if((m=s.match(/^(.+?)'?s\s+e-?mail\s+(?:address\s+)?(?:is\s+)?(\S+@\S+)$/i))){const name=m[1].replace(/^(my\s+)/i,'');let p=findPerson(name);if(!p)put(p={id:uid('pp'),kind:'person',title:cap(name),every:''},1);put({...get(p.id),email:m[2].trim()},1);did.push('Email: '+p.title);return`Saved **${p.title}**’s email: ${m[2].trim()}.`}
+  if((m=s.match(/^(?:send\s+(?:a\s+)?)?(text|sms|message|msg|imessage|whatsapp)\s+(?:to\s+)?(.+?)(?:\s*[:,]\s*|\s+(?:saying|that says|that|to say|and say)\s+)(.+)$/i))||(m=s.match(/^(?:send\s+)?(text|message|whatsapp)\s+(mom|mum|dad|[a-z]+)\s+(.+)$/i))||(m=s.match(/^(?:tell|ask)\s+(?!me\b|us\b|you\b|for\b|about\b)(.+?)\s+(?:that\s+)?(.+)$/i))&&(m=['',/^ask/i.test(s)?'message':'message',m[1],(/^ask/i.test(s)?'can you ':'')+m[2]])){
+    const channel=/whatsapp/i.test(m[1])?'whatsapp':'sms';return draftText(m[2],m[3],channel)}
+  if((m=s.match(/^(?:send\s+(?:an?\s+)?)?(?:e-?mail|mail)\s+(?:to\s+)?(\S+@\S+|.+?)(?:\s+(?:about|regarding|re|subject)\s+(.+?))?(?:\s*(?::|saying|that says|that)\s+(.+))?$/i))){
+    return draftEmail(m[1],m[2]||'',m[3]||'')}
+  if(/^(write|draft|compose)\s+(an?\s+)?(e-?mail|message|text)\b/.test(l))return'Who is it for and what should it say? For example: “email Sam about Monday: can we move the call to 3pm?” or “text mum I’m on my way”.';
+  return null}
+TOOLS.push({name:'compose_message',description:'Prepare a text, WhatsApp or email for the user to send. It shows buttons that open Messages, WhatsApp or Mail prefilled. Use the recipient name as the user said it.',inputSchema:{type:'object',properties:{channel:{type:'string',enum:['sms','whatsapp','email']},to:{type:'string'},subject:{type:'string'},body:{type:'string'}},required:['channel','to','body']},
+  execute(i){const r=i.channel==='email'?draftEmail(i.to,i.subject||'',i.body):draftText(i.to,i.body,i.channel);return{ok:true,note:'Draft prepared. Nothing is sent yet. Show the user the recipient and full text and ask them to confirm: they say yes or tap the button, then press Send in the app themselves.'}}});
+
+/* ---------- GYM: progress photos (private, on device), measurements, lifts, analysis ---------- */
+const PDB={d:null,open(){return this.d||(this.d=new Promise((res,rej)=>{const r=indexedDB.open('mr-avenir-photos',1);r.onupgradeneeded=()=>r.result.createObjectStore('p');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}))},
+  async tx(mode,fn){const d=await this.open();return new Promise((res,rej)=>{const t=d.transaction('p',mode);const st=t.objectStore('p');const q=fn(st);t.oncomplete=()=>res(q&&q.result);t.onerror=()=>rej(t.error)})},
+  put(k,v){return this.tx('readwrite',s=>s.put(v,k))},get(k){return this.tx('readonly',s=>s.get(k))},del(k){return this.tx('readwrite',s=>s.delete(k))}};
+const purl=new Map();
+async function photoURL(id){if(purl.has(id))return purl.get(id);const b=await PDB.get(id);if(!b)return'';const u=URL.createObjectURL(b);purl.set(id,u);return u}
+function hydratePhotos(){document.querySelectorAll('img[data-pid]:not([src])').forEach(async im=>{const u=await photoURL(im.dataset.pid).catch(()=>'');if(u)im.src=u})}
+async function shrink(file,max=1080){const url=URL.createObjectURL(file);try{const im=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=url});
+  const k=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight));const c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+  return await new Promise(r=>c.toBlob(r,'image/jpeg',.82))}finally{URL.revokeObjectURL(url)}}
+const POSES=[['front','Front'],['side','Side'],['back','Back'],['other','Other']];
+let gymPose='front',gymSel=[];
+const GOALS=[['lose','Lose fat'],['gain','Build muscle'],['recomp','Recomposition'],['strength','Get stronger'],['maintain','Stay fit']];
+const LEGS=/squat|deadlift|leg|lunge|rdl|calf|hip thrust|glute|split/i,PUSH=/bench|press|ohp|dip|push|incline|fly|chest|tricep/i,PULL=/row|pull|chin|lat|curl|face pull|shrug/i;
+const e1rm=(w,r)=>num(w)*(1+(num(r)||1)/30);
+function weights(){const a=[];for(const h of list('health'))if(h.weight&&num(h.weight))a.push([h.date,num(h.weight)]);for(const m of list('measure'))if(m.weight)a.push([m.date,num(m.weight)]);
+  const by={};a.forEach(([d,w])=>by[d]=w);return Object.entries(by).sort((x,y)=>x[0].localeCompare(y[0]))}
+function prs(){const by={};for(const l of list('lift')){const k=l.title.toLowerCase();const v=e1rm(l.weight,l.reps);if(!by[k]||v>by[k].v)by[k]={v,l}}return Object.values(by).sort((a,b)=>b.v-a.v)}
+function workoutDays(n){const t=today(),from=addDays(t,-n+1);const s=new Set(list('lift').filter(l=>l.date>=from).map(l=>l.date));for(const h of list('health'))if(h.date>=from&&(+h.workout||0)>=20)s.add(h.date);return s.size}
+function gymAnalysis(){const keep=[],change=[],stats=[];const goal=settings().fitGoal||'recomp',t=today();
+  const ws=weights();if(ws.length>=2){const [d0,w0]=ws[0],[d1,w1]=ws[ws.length-1];const wk=Math.max(1,daysTo(d1)-daysTo(d0))/7;const rate=(w1-w0)/wk;stats.push(`Weight ${w0} → ${w1} (${rate>=0?'+':''}${rate.toFixed(2)} per week over ${Math.round(wk)} weeks)`);
+    if(goal==='lose'){if(rate<-0.2&&rate>-1.2)keep.push('Your weight is dropping at a healthy pace. Keep the same eating and training.');else if(rate>=-0.2)change.push('Weight is not going down. Trim about 300 calories a day or add 20 to 30 minutes of walking.');else change.push('You are losing weight very fast. Eat a bit more protein and calories to protect your muscle.')}
+    if(goal==='gain'){if(rate>0.1&&rate<0.6)keep.push('You are gaining at a lean pace. Keep eating like this.');else if(rate<=0.1)change.push('Weight is flat. Add about 250 to 300 calories a day, mostly from protein and carbs.');else change.push('You are gaining fast, likely extra fat. Pull calories back slightly.')}
+    if(goal==='recomp'||goal==='maintain'){Math.abs(rate)<0.3?keep.push('Your weight is stable, which fits your goal.'):change.push('Your weight is moving more than expected for your goal. Check your portions.')}}
+  else stats.push(ws.length?`Weight ${ws[0][1]} (log it again on another day to see your trend)`:'Log your weight a few times a week (say “weight 72”) to see trends.');
+  const ms=list('measure').filter(m=>m.waist).sort((a,b)=>a.date.localeCompare(b.date));if(ms.length>=2){const a=num(ms[0].waist),b=num(ms[ms.length-1].waist);stats.push(`Waist ${a} → ${b}`);if(b<a)keep.push('Your waist is shrinking, a great sign of fat loss.');else if(b>a&&goal!=='gain')change.push('Your waist is growing. Tighten nutrition, especially late snacks and drinks.')}
+  const d14=workoutDays(14);stats.push(`${d14} training day${d14===1?'':'s'} in the last 2 weeks`);
+  if(d14>=6)keep.push(`Great consistency: ${d14} sessions in two weeks.`);else if(d14>=3)change.push(`${d14} sessions in two weeks. Aim for 3 to 4 a week for faster progress.`);else change.push('Training is irregular. Pick 3 fixed days a week and put them in your calendar.');
+  const recent=list('lift').filter(l=>l.date>=addDays(t,-14));if(recent.length){const legs=recent.some(l=>LEGS.test(l.title)),push=recent.some(l=>PUSH.test(l.title)),pull=recent.some(l=>PULL.test(l.title));
+    if(!legs)change.push('No leg training in 2 weeks. Add squats, lunges or leg press.');if(!pull&&push)change.push('Lots of pushing but no pulling. Add rows and pull-ups for balance and posture.');if(!push&&pull)change.push('Add a pressing movement such as bench or overhead press.');if(legs&&push&&pull)keep.push('Your training is balanced across legs, push and pull.')}
+  const byEx={};for(const l of list('lift')){(byEx[l.title.toLowerCase()]=byEx[l.title.toLowerCase()]||[]).push(l)}
+  for(const [k,arr] of Object.entries(byEx)){if(arr.length<3)continue;arr.sort((a,b)=>a.date.localeCompare(b.date));const last=arr[arr.length-1],old=arr.filter(x=>x.date<=addDays(last.date,-21));
+    if(!old.length)continue;const best=Math.max(...arr.map(x=>e1rm(x.weight,x.reps))),bestOld=Math.max(...old.map(x=>e1rm(x.weight,x.reps)));
+    if(best>bestOld*1.02)keep.push(`${cap(k)} is getting stronger (+${Math.round((best/bestOld-1)*100)}% in 3 weeks).`);else change.push(`${cap(k)} has stalled for 3 weeks. Add one rep or 2.5 kg each session, or take a lighter deload week.`)}
+  const hs=list('health').filter(h=>h.date>=addDays(t,-7));const sl=hs.filter(h=>h.sleep).map(h=>num(h.sleep));if(sl.length>=3){const av=sl.reduce((a,b)=>a+b,0)/sl.length;av<7?change.push(`You average ${av.toFixed(1)} hours of sleep. Muscle is built while you sleep, so aim for 7 to 9.`):keep.push(`Sleep is solid (${av.toFixed(1)} hours on average).`)}
+  const wa=hs.map(h=>+h.water||0);if(wa.length>=3){const av=wa.reduce((a,b)=>a+b,0)/wa.length;if(av<6)change.push('Drink more water, at least 8 glasses on training days.')}
+  const ph=list('photo').sort((a,b)=>a.date.localeCompare(b.date));if(ph.length){const lastP=ph[ph.length-1];const dl=-daysTo(lastP.date);if(dl>14)change.push(`Your last progress photo was ${dl} days ago. Take one every 2 weeks, same light and pose.`);else keep.push('You are taking regular progress photos. Keep the same pose, light and time of day.')}else change.push('Take your first progress photos (front, side, back) so we can compare later.');
+  change.push(goal==='gain'||goal==='recomp'||goal==='strength'?'Hit about 1.6 to 2 g of protein per kg of body weight every day.':'Keep protein high (about 1.6 g per kg) to hold muscle while you lean out.');
+  return{keep,change,stats,goal}}
+function gymReport(){const a=gymAnalysis();return`**Gym progress report** (goal: ${(GOALS.find(g=>g[0]===a.goal)||[,''])[1].toLowerCase()})\n\n${a.stats.map(x=>'- '+x).join('\n')}\n\n**Keep doing**\n${a.keep.length?a.keep.map(x=>'- '+x).join('\n'):'- Keep logging, I need a bit more data.'}\n\n**Change**\n${a.change.map(x=>'- '+x).join('\n')}`}
+function gymView(){const t=today();const ph=list('photo').filter(p=>gymPose==='all'||p.pose===gymPose).sort((a,b)=>a.date.localeCompare(b.date));
+  const sel=gymSel.length===2?gymSel.map(get).filter(Boolean):ph.length>=2?[ph[0],ph[ph.length-1]]:[];
+  let h=`<section class="card"><div class="row"><h2 class="grow" style="margin:0">Progress photos</h2><span class="meta">🔒 private · only you can share</span></div>
+    <div class="row wrap" style="gap:6px;margin:10px 0">${[...POSES,['all','All']].map(([k,l])=>`<button class="btn ${gymPose===k?'':'ghost '}sm" data-gpose="${k}">${l}</button>`).join('')}</div>
+    <label class="btn sm" style="display:inline-flex;align-items:center;gap:6px;cursor:pointer">📸 Add ${gymPose==='all'?'':POSES.find(p=>p[0]===gymPose)?.[1].toLowerCase()+' '}photo<input type="file" accept="image/*" id="gymPhoto" style="display:none"></label>
+    ${sel.length===2?`<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px">${sel.map((p,i)=>`<figure style="margin:0"><img data-pid="${p.id}" alt="${i?'After':'Before'} photo" style="width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px;background:#0a1120;border:1px solid var(--line)"><figcaption class="meta" style="justify-content:center;margin-top:4px">${i?'After':'Before'} · ${esc(fmtDay(p.date))}${p.weight?' · '+esc(p.weight):''}</figcaption></figure>`).join('')}</div><p class="mut small" style="text-align:center">${Math.abs(daysTo(sel[1].date)-daysTo(sel[0].date))} days apart. Tap two photos below to compare them.</p>`:''}
+    ${ph.length?`<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px">${ph.slice().reverse().map(p=>`<button data-gsel="${p.id}" style="position:relative;padding:0;border-radius:10px;overflow:hidden;border:2px solid ${gymSel.includes(p.id)?'var(--gold)':'transparent'}"><img data-pid="${p.id}" alt="Photo ${esc(fmtDay(p.date))}" style="width:100%;aspect-ratio:3/4;object-fit:cover;display:block;background:#0a1120"><span style="position:absolute;left:0;right:0;bottom:0;font:600 9px Inter;background:#000a;padding:2px">${esc(pd(p.date).toLocaleDateString(undefined,{month:'short',day:'numeric'}))}</span></button>`).join('')}</div>
+      <div class="row wrap" style="gap:8px;margin-top:10px">${sel.length===2||gymSel.length?`<button class="btn sm" data-gshare="1">📤 Share ${gymSel.length===1?'photo':'before/after'}</button>`:''}${gymSel.length?`<button class="btn ghost sm" data-gdel="1">Delete selected</button><button class="btn ghost sm" data-gclear="1">Clear selection</button>`:''}</div>`:'<p class="mut small">Take a front, side and back photo every two weeks in the same light. Photos never leave your phone.</p>'}</section>`;
+  const a=gymAnalysis();
+  h+=`<section class="card"><div class="row"><h2 class="grow" style="margin:0">Coach analysis</h2><select class="f" id="s_fitgoal" style="width:auto;margin:0;padding:6px 10px">${GOALS.map(([k,l])=>`<option value="${k}"${(settings().fitGoal||'recomp')===k?' selected':''}>${l}</option>`).join('')}</select></div>
+    <p class="meta" style="margin:8px 0 0">${a.stats.map(esc).join(' · ')}</p>
+    <h3 style="margin:12px 0 4px;color:var(--ok)">Keep doing</h3><ul style="margin:0;padding-left:18px">${(a.keep.length?a.keep:['Keep logging, I need a bit more data.']).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+    <h3 style="margin:12px 0 4px;color:var(--gold2)">Change</h3><ul style="margin:0;padding-left:18px">${a.change.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+    <div class="row wrap" style="gap:8px;margin-top:12px">${apiKey()?`<button class="btn sm" data-gai="1">🤖 AI photo analysis</button>`:''}<button class="btn ghost sm" data-ask="gym report">Read it to me</button></div>
+    ${apiKey()?'':'<p class="mut small">Free analysis uses your logged numbers. For an AI look at your photos, add a Claude API key in Settings (paid per use by Anthropic, about a cent or two per analysis).</p>'}
+    ${list('fitnote').sort((x,y)=>y.created-x.created).slice(0,1).map(n=>`<div class="card" style="margin:12px 0 0;padding:12px"><div class="meta">AI analysis · ${esc(fmtDay(n.date))}</div><div style="margin-top:6px">${mdLite(n.body)}</div></div>`).join('')}</section>`;
+  const p=prs();
+  h+=`<section class="card"><h2>Lifts and PRs</h2>${p.length?p.slice(0,8).map(x=>`<div class="kv tap" data-ledit="${x.l.id}"><span><b>${esc(cap(x.l.title))}</b><span class="meta"> · ${esc(x.l.weight)} × ${esc(x.l.reps)}${x.l.sets?' × '+esc(x.l.sets):''} · ${esc(fmtDay(x.l.date))}</span></span><span class="gold">~${Math.round(x.v)} 1RM</span></div>`).join(''):'<p class="mut small">Say “bench 80 kg 5 reps 3 sets” or “squat 100 x 5”.</p>'}
+    <div class="row wrap" style="gap:8px;margin-top:10px">${lifeBtn('lift','+ Lift')}${lifeBtn('measure','+ Measurements')}</div></section>`;
+  const mm=list('measure').sort((a,b)=>b.date.localeCompare(a.date));
+  if(mm.length){const f=mm[mm.length-1],l=mm[0];h+=`<section class="card"><h2>Measurements</h2>${['weight','waist','chest','arms','thighs','hips','bodyfat'].filter(k=>l[k]).map(k=>`<div class="kv"><span>${cap(k==='bodyfat'?'body fat':k)}</span><span>${esc(l[k])}${f!==l&&f[k]&&num(f[k])!==num(l[k])?` <span class="meta">(${num(l[k])-num(f[k])>0?'+':''}${(num(l[k])-num(f[k])).toFixed(1)} since ${esc(fmtDay(f.date))})</span>`:''}</span></div>`).join('')}</section>`}
+  setTimeout(hydratePhotos,0);return h}
+function editLift(x){x=x||{id:uid('lf'),kind:'lift',date:today(),sets:'3'};form('Lift',[{k:'title',label:'Exercise',ph:'Bench press, squat…'},{k:'weight',label:'Weight',type:'number'},{k:'reps',label:'Reps',type:'number'},{k:'sets',label:'Sets',type:'number'},{k:'date',label:'Date',type:'date'}],x,saveForm,'Lift')}
+function editMeasure(m){m=m||get('ms_'+today())||{id:'ms_'+today(),kind:'measure',date:today()};form('Measurements',[{k:'weight',label:'Weight',type:'number'},{k:'waist',label:'Waist',type:'number'},{k:'chest',label:'Chest',type:'number'},{k:'arms',label:'Arms',type:'number'},{k:'thighs',label:'Thighs',type:'number'},{k:'hips',label:'Hips',type:'number'},{k:'bodyfat',label:'Body fat %',type:'number'}],{...m,created:m.created||0},o=>{put({...o,created:m.created||Date.now()})})}
+document.addEventListener('change',async e=>{if(e.target.id==='s_fitgoal'){put({...settings(),fitGoal:e.target.value},1);render()}
+  if(e.target.id==='gymPhoto'&&e.target.files[0]){const f=e.target.files[0];toast('Saving photo…');try{const blob=await shrink(f);const id=uid('ph');await PDB.put(id,blob);
+    const w=weights();const fd=f.lastModified?new Date(f.lastModified):null;const pdt=fd&&!isNaN(fd)&&fd<=new Date()&&fd.getFullYear()>2000?fd.getFullYear()+'-'+String(fd.getMonth()+1).padStart(2,'0')+'-'+String(fd.getDate()).padStart(2,'0'):today();put({id,kind:'photo',date:pdt,pose:gymPose==='all'?'front':gymPose,weight:w.length?String(w[w.length-1][1]):''});toast('Progress photo saved privately')}catch(err){toast('Couldn’t save that photo.')}}});
+document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.lnew==='lift')editLift();else if(d.lnew==='measure')editMeasure();
+  else if(d.gpose){gymPose=d.gpose;gymSel=[];render()}
+  else if(d.gsel){gymSel=gymSel.includes(d.gsel)?gymSel.filter(x=>x!==d.gsel):[...gymSel.slice(-1),d.gsel];render()}
+  else if(d.gclear){gymSel=[];render()}
+  else if(d.gdel){const ids=gymSel.slice();confirmBox(`Delete ${ids.length} photo${ids.length>1?'s':''}? This can’t be undone.`,'Delete',async()=>{for(const id of ids){S.items.delete(id);await PDB.del(id).catch(()=>{});purl.delete(id)}saveLocal();gymSel=[];render();toast('Deleted')})}
+  else if(d.gai){gymAI()}
+  else if(d.gshare){gymShare()}});
+async function gymShare(){const ph=list('photo').filter(p=>gymPose==='all'||p.pose===gymPose).sort((a,b)=>a.date.localeCompare(b.date));
+  const pick=gymSel.length?gymSel.map(get).filter(Boolean):ph.length>=2?[ph[0],ph[ph.length-1]]:[];if(!pick.length)return;
+  confirmBox(`Share ${pick.length===1?'this photo':'this before/after'}? It only leaves your phone if you pick an app to send it with.`,'Share',async()=>{
+  try{const imgs=[];for(const p of pick){const b=await PDB.get(p.id);if(!b)continue;imgs.push({p,img:await createImageBitmap(b)})}
+    if(!imgs.length)return toast('Photo not found.');
+    const H=1200,W0=900,pad=24,lab=70,c=document.createElement('canvas');c.width=imgs.length*W0+(imgs.length+1)*pad;c.height=H+pad*2+lab;const x=c.getContext('2d');
+    x.fillStyle='#050a16';x.fillRect(0,0,c.width,c.height);
+    imgs.forEach(({p,img},i)=>{const dx=pad+i*(W0+pad),r=Math.max(W0/img.width,H/img.height),sw=W0/r,sh=H/r;x.drawImage(img,(img.width-sw)/2,(img.height-sh)/2,sw,sh,dx,pad,W0,H);
+      x.fillStyle='#e8f1ff';x.font='600 34px Inter,system-ui,sans-serif';x.textAlign='center';x.fillText((imgs.length>1?(i?'After':'Before')+' · ':'')+fmtDay(p.date)+(p.weight?' · '+p.weight:''),dx+W0/2,pad+H+50)});
+    x.fillStyle='#ff8a3d';x.font='700 22px Orbitron,system-ui,sans-serif';x.textAlign='right';x.fillText('MRAVENIR',c.width-pad-10,pad+36);
+    const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.9));const file=new File([blob],'progress.jpg',{type:'image/jpeg'});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'My progress'}).catch(()=>{})}
+    else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='progress.jpg';a.click();toast('Saved the image')}
+  }catch(err){toast('Couldn’t make the image.')}})}
+async function blobB64(b){return new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(String(fr.result).split(',')[1]);fr.readAsDataURL(b)})}
+async function gymAI(){if(!apiKey())return toast('Add a Claude API key in Settings first.');
+  const ph=list('photo').sort((a,b)=>a.date.localeCompare(b.date));const pick2=gymSel.length===2?gymSel.map(get):ph.length>=2?[ph[0],ph[ph.length-1]]:ph.slice(-1);
+  if(!pick2.length)return toast('Add a progress photo first.');toast('Analysing… this takes a few seconds');
+  try{const imgs=[];for(const p of pick2){const b=await PDB.get(p.id);if(b)imgs.push({type:'text',text:`Photo from ${p.date} (${p.pose}${p.weight?', weight '+p.weight:''}):`},{type:'image',source:{type:'base64',media_type:'image/jpeg',data:await blobB64(b)}})}
+    const a=gymAnalysis();const prompt=`You are a supportive, expert fitness coach. The user's goal: ${a.goal}. Their logged data: ${a.stats.join('; ')}. Top lifts: ${prs().slice(0,5).map(x=>x.l.title+' '+x.l.weight+'x'+x.l.reps).join(', ')||'none'}.
+Look at the progress photo(s)${imgs.length>2?' (earliest first, latest second)':''} and give honest, encouraging, practical feedback: visible changes, which muscle groups look strong, which to prioritise, posture notes, and a short "Keep doing" and "Change" list for the next 4 weeks. No medical claims, no body-shaming, don't guess body fat precisely. Under 180 words, phone-friendly, "- " bullets.`;
+    const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':apiKey(),'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:settings().model||'claude-opus-5-5',max_tokens:2048,output_config:{effort:'low'},messages:[{role:'user',content:[...imgs,{type:'text',text:prompt}]}]})});
+    const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j?.error?.message||('HTTP '+r.status));
+    const text=(j.content||[]).filter(b=>b.type==='text').map(b=>b.text).join('').trim();if(!text)throw new Error('empty');
+    put({id:uid('fn'),kind:'fitnote',date:today(),body:text});toast('AI analysis ready');if(tts&&settings().voice)tts.speak(text.replace(/\*\*/g,'').replace(/^[-•] /gm,'').slice(0,1500),vopt()).catch(()=>{})}
+  catch(err){toast('AI analysis failed: '+String(err.message||err).slice(0,80))}}
+function gymAnswer(s,l){let m;
+  if((m=l.match(/^(?:log\s+|did\s+)?([a-z][a-z' -]{1,30}?)\s+(\d+(?:[.,]\d+)?)\s*(kg|kgs|kilos?|lb|lbs|pounds)?\s*(?:x|×|for|at)\s*(\d+)\s*(?:reps?)?(?:\s*(?:x|×)\s*(\d+)\s*(?:sets?)?)?$/))||(m=l.match(/^(?:log\s+|did\s+)?([a-z][a-z' -]{1,30}?)\s+(\d+(?:[.,]\d+)?)\s*(kg|kgs|kilos?|lb|lbs|pounds)?\s+(\d+)\s*reps?(?:\s*(?:,|and)?\s*(\d+)\s*sets?)?$/))){
+    if(/^(spent|earned|budget|weight|water|slept|ran|timer|alarm|text|email)/.test(m[1]))return null;
+    const ex=cap(m[1].trim()),w=m[2].replace(',','.')+(m[3]?' '+m[3].replace(/kilos?|kgs/,'kg').replace(/pounds|lbs/,'lb'):''),reps=m[4],sets=m[5]||'';
+    const before=prs().find(x=>x.l.title.toLowerCase()===ex.toLowerCase());const o={id:uid('lf'),kind:'lift',title:ex,weight:w,reps,sets,date:today()};put(o,1);did.push('Lift: '+ex);
+    const v=e1rm(num(w),reps);const pr=!before||v>before.v;if(pr)burst(innerWidth/2,innerHeight/2,30);
+    return`Logged **${ex}** ${w} × ${reps}${sets?' × '+sets:''}.${pr&&before?` 🏆 New personal record! Estimated 1-rep max ~${Math.round(v)}.`:pr?` First entry for ${ex}, that’s your baseline.`:` Your best is still ~${Math.round(before.v)} (1RM).`}`}
+  if((m=l.match(/^(?:my\s+)?(waist|chest|arms?|biceps?|thighs?|hips?|body ?fat|bf)\s*(?:is|:)?\s*(\d+(?:[.,]\d+)?)\s*(cm|in|inches|%)?$/))){const k={arm:'arms',arms:'arms',bicep:'arms',biceps:'arms',thigh:'thighs',thighs:'thighs',hip:'hips',hips:'hips',bodyfat:'bodyfat','body fat':'bodyfat',bf:'bodyfat',waist:'waist',chest:'chest'}[m[1]]||m[1];
+    const md=get('ms_'+today())||{id:'ms_'+today(),kind:'measure',date:today()};put({...md,[k]:m[2].replace(',','.')+(m[3]&&m[3]!=='%'?' '+m[3].replace('inches','in'):'')},1);did.push('Measure: '+k);return`Saved your ${k==='bodyfat'?'body fat':k}: **${m[2]}${m[3]==='%'||k==='bodyfat'?'%':m[3]?' '+m[3]:''}**.`}
+  if(/\b(my )?(prs?|personal records?|best lifts?)\b/.test(l)){const p=prs();return p.length?'Your personal records:\n\n'+p.slice(0,8).map(x=>`- ${cap(x.l.title)}: ${x.l.weight} × ${x.l.reps} (~${Math.round(x.v)} 1RM, ${fmtDay(x.l.date)})`).join('\n'):'No lifts logged yet. Say “bench 80 kg 5 reps”.'}
+  if(/\b(gym|fitness|workout|training|body|physique) (report|analysis|progress|review)\b|\bhow (is|am) (my|i) (progress|progressing|doing at the gym)\b|\banaly[sz]e my (progress|gym|body|training)\b/.test(l))return gymReport();
+  if(/\b(progress photo|take (a )?photo|gym photo)\b/.test(l)){S.seg.life='gym';setTimeout(()=>go('life'),600);return'Opening your gym page. Tap **Add photo** to take or choose one. It stays private on this phone.'}
+  return null}
+TOOLS.push({name:'log_lift',description:'Log a strength exercise set in the gym log.',inputSchema:{type:'object',properties:{exercise:{type:'string'},weight:{type:'string',description:'e.g. "80 kg"'},reps:{type:'number'},sets:{type:'number'}},required:['exercise','weight','reps']},
+  execute(i){put({id:uid('lf'),kind:'lift',title:cap(i.exercise),weight:String(i.weight),reps:String(i.reps),sets:i.sets?String(i.sets):'',date:today()},1);did.push('Lift: '+i.exercise);return{ok:true}}});
 
 /* Claude API (optional, paid by the user's own key) */
 const API_TOOLS=TOOLS.map(t=>({name:t.name,description:t.description,input_schema:t.inputSchema}));
@@ -1558,6 +1710,14 @@ const HELP=`I’m the free built-in Mr Avenir. I work offline. Try:\n
 - **Give me a palette** · **font pairing** · **design challenge** · **new design project** logo for Sam
 - **I want to learn** Photoshop · **practiced** Photoshop 30 minutes · **what should I practice** · **flashcard** Undo :: Cmd+Z
 
+**Gym**
+- **Bench** 80 kg 5 reps 3 sets · **squat** 100 x 5 · **my PRs** · **waist** 82 cm · **gym report** · **progress photo**
+
+**Messages and email**
+- **Text** mum I’m on my way · **WhatsApp** Sarah: see you at 8 · **tell** Sam the video is live
+- **Email** John **about** Monday: can we move the call to 3pm?
+- **Sarah’s number is** +1 555 123 4567 · **Sarah’s email is** sarah@mail.com
+
 **Jarvis skills**
 - **Weather** / weather tomorrow · **news**
 - **Who is** Nikola Tesla · **define** serendipity · **translate** good morning **to** Spanish
@@ -1574,7 +1734,7 @@ function localAnswer(raw){
   if(/^apply( the)? plan/.test(l)){if(!lastPlan||!lastPlan.assign.length)return'Ask me to **plan my day** first.';
     for(const[id,tm]of lastPlan.assign){const o=get(id);if(o)T('update_task').execute({id,time:tm,due:lastPlan.date})}
     return`Done. ${lastPlan.assign.length} task${lastPlan.assign.length>1?'s are':' is'} now on your timeline.`}
-  {const jr=jarvisAnswer(s,l);if(jr)return jr;const xr=extraAnswer(s,l);if(xr)return xr;const lr=lifeAnswer(s,l);if(lr)return lr}
+  {const mr=msgAnswer(s,l);if(mr)return mr;const jr=jarvisAnswer(s,l);if(jr)return jr;const xr=extraAnswer(s,l);if(xr)return xr;const gr=gymAnswer(s,l);if(gr)return gr;const lr=lifeAnswer(s,l);if(lr)return lr}
   if(/^(remind me|set (a )?reminder|reminder)\b/.test(l)){
     const w=parseWhen(s.replace(/^(remind me|set (a )?reminder( for me)?|reminder)\s*(to|about|of|that|for)?\s*/i,''));
     if(!w.rest)return'What should I remind you about? For example: remind me to call mum Friday at 7pm.';
@@ -1642,7 +1802,7 @@ function localAnswer(raw){
 /* reminders & calendar */
 async function notify(title,body){
   try{if(!('Notification' in window)||Notification.permission!=='granted')return;
-    const reg=await navigator.serviceWorker?.getRegistration();if(reg)reg.showNotification(title,{body,icon:'icons/icon-192.png',badge:'icons/icon-192.png'});else new Notification(title,{body})}catch(_){}
+    const reg=await navigator.serviceWorker?.getRegistration();if(reg)reg.showNotification(title,{body,icon:'icons/mra-192.png',badge:'icons/mra-192.png'});else new Notification(title,{body})}catch(_){}
 }
 function icsExport(){
   const t=today();const ev=list('event').filter(e=>e.date>=t).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
@@ -1680,18 +1840,18 @@ addEventListener('touchend',function unlock(){try{if(tts){const u=new SpeechSynt
 
 /* ---------- hands-free conversation ---------- */
 let convo=false,sendT=null,misses=0,speaking=false;
-function talkCard(){return dict?`<section class="card" style="display:flex;align-items:center;gap:14px"><div class="orb" style="width:54px;height:54px;flex:none"><i></i><i></i><i></i></div><div class="grow"><b>Talk to Mr Avenir</b><div class="meta">Hands-free: speak, hear the answer, keep talking</div></div><button class="btn sm" data-convo="1">${convo?'End':'Talk'}</button></section>`:''}
+function talkCard(){return dict?`<section class="card" style="display:flex;align-items:center;gap:14px;overflow:hidden"><div class="orb" style="width:54px;height:54px;flex:none"><i></i><i></i><i></i></div><div class="grow"><b>Talk to Mr Avenir</b><div class="meta">Hands-free: speak, hear the answer, keep talking</div></div><button class="btn sm" data-convo="1">${convo?'End':'Talk'}</button></section>`:''}
 function convoBtn(){return dict?`<div class="row" style="justify-content:center;margin:-6px 0 14px"><button class="btn${convo?' ghost':''} sm" data-convo="1">${convo?'End conversation':'🎙 Start talking'}</button></div>`:''}
-function setConvoUI(){document.querySelectorAll('[data-convo]').forEach(b=>{b.textContent=b.closest('.card')?(convo?'End':'Talk'):(convo?'End conversation':'🎙 Start talking');b.classList.toggle('ghost',convo&&!b.closest('.card'))});$('mic').classList.toggle('live',convo||listening)}
+function setConvoUI(){document.querySelectorAll('[data-convo]').forEach(b=>{if(b.dataset.keep){b.innerHTML='<span class="dot"></span>'+(convo?'Disengage voice':'Engage voice');return}b.textContent=b.closest('.card')?(convo?'End':'Talk'):(convo?'End conversation':'🎙 Start talking');b.classList.toggle('ghost',convo&&!b.closest('.card'))});$('mic').classList.toggle('live',convo||listening)}
 function startConvo(){if(!dict){toast('Voice input isn’t available here. Use the keyboard mic instead.');return}
-  convo=true;misses=0;if(S.route!=='assistant')go('assistant');setConvoUI();
-  const n=settings().name;
-  if(tts){speaking=true;orb('talk','Speaking…');tts.speak(`Yes${n?', '+n:''}? I’m listening.`,vopt()).finally(()=>{speaking=false;listenTurn()})}else listenTurn()}
-function stopConvo(silent){convo=false;clearTimeout(sendT);try{dict&&dict.stop()}catch(_){}if(!silent&&tts)tts.stop();orb('',readyText());setConvoUI()}
+  convo=true;misses=0;if(S.route!=='assistant')go('assistant');setConvoUI();showHud(false);chime(true);
+  const n=settings().name;$('hudme').textContent='';
+  if(tts){speaking=true;orb('talk','Speaking…');tts.speak(`Yes${n?', '+n:''}?`,vopt()).finally(()=>{speaking=false;listenTurn()})}else listenTurn()}
+function stopConvo(silent){convo=false;if(hudOn)setTimeout(hideHud,silent?1600:0);clearTimeout(sendT);try{dict&&dict.stop()}catch(_){}if(!silent&&tts)tts.stop();orb('',readyText());setConvoUI()}
 function listenTurn(){if(!convo||!dict||busy)return;baseTxt='';askEl.value='';askEl.style.height='auto';
   dict.start().catch(err=>{stopConvo();toast(err&&err.code==='not_granted'?'Microphone access was refused. Allow it in iPhone Settings, then Safari.':'I couldn’t start listening. Tap Talk to try again.')})}
 function vopt(){return settings().voiceName?{voice:settings().voiceName}:undefined}
-function afterReply(out){
+function afterReply(out){if(hudOn)$('hudme').innerHTML=mdLite(String(out||'').slice(0,600))+linksHtml2(outLinks);
   const say=String(out||'').replace(/\*\*/g,'').replace(/^[-•] /gm,'').replace(/[📅☕🎙]/gu,'').slice(0,2000);
   if(tts&&(settings().voice||convo)&&say){speaking=true;orb('talk','Speaking…');
     tts.speak(say,vopt()).catch(()=>{}).finally(()=>{speaking=false;if(convo)setTimeout(listenTurn,250);else orb('',readyText())})}
@@ -1700,12 +1860,13 @@ function afterReply(out){
 const STOPW=/^(stop|stop listening|goodbye|good bye|bye|that'?s all|that is all|thanks,? that'?s all|end conversation|nothing|never ?mind)\W*$/i;
 document.addEventListener('click',e=>{const b=e.target.closest('[data-convo],#orb');if(!b)return;convo?stopConvo():startConvo()});
 
+
 /* ---------- autopilot with full user control ---------- */
 const LG='mr-avenir.log',ADEF={auto:'act',confirm:false,autoRoll:true,autoPlan:false,autoNudge:true};
 const aset=k=>{const v=settings()[k];return v===undefined?ADEF[k]:v};
 let pending=null,suggestions=[],autoNotes=[];
 const MUT=/^(?:(?:hey |ok |okay )?(?:mr\.? avenir|jarvis)[,!:]?\s*)?(?:please\s+|can you\s+|could you\s+)?(add|new|remind|set (a )?reminder|reminder|schedule|book|meeting|appointment|done|did|finished|complete|i (did|finished|completed)|mark|check off|tick off|note|save|take (a )?note|write down|remember|journal|diary|track|start|create|set (a )?goal|goal|apply|todo|to-?do|task|i need to|i have to|i must|i should|don'?t forget|need to)\b/i;
-const CTRL=/^(undo|undo that|revert|yes|yeah|yep|sure|ok|okay|go ahead|do it|confirm|please do|no|nope|cancel)\b|\b(autopilot|autonomy)\b|\bwhat (did|have) you (do|done)\b|\bactivity log\b/i;
+const CTRL=/^(undo|undo that|revert|send it|yes|yeah|yep|sure|ok|okay|go ahead|do it|confirm|please do|no|nope|cancel)\b|\b(autopilot|autonomy)\b|\bwhat (did|have) you (do|done)\b|\bactivity log\b/i;
 function snap(){const m=new Map();for(const[id,o]of S.items)if(o.kind!=='chat'&&o.kind!=='settings')m.set(id,JSON.stringify(o));return m}
 function diff(b){const ch={};const ids=new Set(b.keys());for(const[id,o]of S.items)if(o.kind!=='chat'&&o.kind!=='settings')ids.add(id);
   for(const id of ids){const a=b.has(id)?b.get(id):null,c=get(id)?JSON.stringify(get(id)):null;if(a!==c)ch[id]=a}return ch}
@@ -1717,6 +1878,9 @@ function undoLog(id){const l=logs();const i=id?l.findIndex(x=>x.id===id):0;if(i<
 function tracked(label,fn,auto){const b=snap();const r=fn();const ch=diff(b);if(Object.keys(ch).length)addLog(typeof label==='function'?label():label,ch,auto);return r}
 function controlAnswer(text){
   const l=text.trim().toLowerCase().replace(/^(hey |ok |okay )?(mr\.? avenir|jarvis)[,!:]?\s*/,'');
+  if(pendingSend&&/^(yes|yeah|yep|sure|ok|okay|go ahead|do it|send it|send|confirm|please do)\b/.test(l)){const ps=pendingSend;pendingSend=null;const who=findPerson(ps.who);if(who)put({...who,last:today()},1);did.push('Opened '+ps.app+' for '+ps.who);setTimeout(()=>{location.href=ps.href},900);return`Opening ${ps.app} now. Press Send to deliver it to ${ps.who}.`}
+  if(pendingSend&&/^(no|nope|cancel|don'?t|stop|never ?mind)\b/.test(l)){pendingSend=null;return'Cancelled. Nothing was sent.'}
+  pendingSend=null;
   if(/^(undo|undo that|revert)\b/.test(l)){const lab=undoLog();return lab?`Undone: ${lab}.`:'There is nothing to undo.'}
   if(pending&&/^(yes|yeah|yep|sure|ok|okay|go ahead|do it|confirm|please do|correct)\b/.test(l)){const p=pending;pending=null;did.length=0;return tracked(()=>did.join(' · ')||p,()=>localAnswer(p))}
   if(pending&&/^(no|nope|cancel|don'?t|stop)\b/.test(l)){pending=null;return'Cancelled. Nothing was changed.'}
@@ -1727,8 +1891,9 @@ function controlAnswer(text){
   return null}
 function localWithControl(text){
   const c=controlAnswer(text);if(c!=null)return c;
+  {const q=text.trim().replace(/\?+$/,''),ql=q.toLowerCase();let r=jarvisAnswer(q,ql);if(!r)r=extraAnswer(q,ql);if(r&&typeof r.then==='function')return r}
   if(aset('confirm')&&MUT.test(text)){const b=snap();did.length=0;const out=localAnswer(text);const ch=diff(b);if(!Object.keys(ch).length)return out;
-    restore(ch);const plan=did.slice();did.length=0;pending=text;render();
+    restore(ch);const plan=did.map(x=>x.replace(/^Added/,'Add').replace(/^Scheduled/,'Schedule').replace(/^Completed/,'Complete').replace(/^Saved note/,'Save note').replace(/^Logged habit/,'Log habit').replace(/^Updated/,'Update').replace(/^New /,'Create new ').replace(/^Journal updated/,'Add to journal'));did.length=0;pending=text;render();
     return`Here is what I’ll do:\n\n${plan.map(x=>'- '+x).join('\n')}\n\nShall I go ahead? Say **yes** or **no**.`}
   did.length=0;return tracked(()=>did.join(' · ')||text,()=>localAnswer(text));
 }
@@ -1749,7 +1914,6 @@ function nudges(){
     toast(msg);notify('Mr Avenir',msg);if(tts&&settings().voice&&!busy&&!speaking&&!listening)tts.speak(msg,vopt()).catch(()=>{})};
   if(now.getHours()>=20){const h=list('habit').filter(x=>!x.log?.[t]);if(h.length)fire('h'+t,`A gentle reminder: ${h.map(x=>x.title).join(', ')} still to do today.`)}
   for(const g of list('goal'))if(g.target&&goalPct(g)<100&&g.target>=t&&g.target<=addDays(t,3))fire('g'+g.id+t,`Heads up: your goal “${g.title}” is due ${fmtDay(g.target).toLowerCase()} and is ${goalPct(g)}% done.`);
-  lifeNudges(fire,t,now);
   for(const p of list('project'))if(p.deadline&&p.status!=='done'&&p.deadline===addDays(t,1))fire('p'+p.id+t,`Your project “${p.title}” is due tomorrow.`);
 }
 setInterval(nudges,60000);
@@ -1814,6 +1978,7 @@ function greeting(){const st=settings(),t=today(),h=new Date().getHours();
   s+=lifeGreet();
   s+=tk?`You have ${tk} task${tk>1?'s':''} for today. `:'Your task list for today is clear. ';
   if(next)s+=`Next up, ${next.title} at ${fmtTime(next.time)}. `;
+  if(autoNotes.length){s+='While you were away, I '+autoNotes.map(x=>x.charAt(0).toLowerCase()+x.slice(1)).join(', and ')+'. Say undo if you’d rather I hadn’t. ';autoNotes=[]}
   return s+'How can I help?'}
 function wake(){showHud(false);chime(true);convo=true;misses=0;setConvoUI();
   const g=greeting();$('hudme').textContent=g;
