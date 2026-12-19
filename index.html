@@ -255,6 +255,7 @@ background:radial-gradient(circle at 50% 45%,#ffffff 0,#bfe0ff 10%,#4da3ff 28%,#
 .hudme{font-size:16px;line-height:1.45;max-width:520px;max-height:28vh;overflow:auto;z-index:1;color:#dfe9f7}
 .hudacts{display:flex;gap:10px;z-index:1;margin-top:6px}
 .hud .tap{color:var(--mut);font-size:13px;z-index:1}
+.seg.segx{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.seg.segx::-webkit-scrollbar{display:none}.seg.segx button{flex:0 0 auto;min-width:auto;padding-left:14px;padding-right:14px}
 </style>
 </head>
 <body>
@@ -263,7 +264,7 @@ background:radial-gradient(circle at 50% 45%,#ffffff 0,#bfe0ff 10%,#4da3ff 28%,#
   <header class="top">
     <div class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#ffb27a" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg></div>
     <div class="brand">Mr Avenir<small id="sub">Your personal chief of staff</small></div>
-    <div class="sync" id="sync"><i></i><span>On this device</span></div>
+    <div class="sync hide" id="sync"><i></i><span>On this device</span></div><a href="#settings" aria-label="Settings" style="margin-left:auto;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);color:var(--mut)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a>
   </header>
   <div id="alerts"></div>
   <main id="view"><p class="mut">Loading Mr Avenir…</p></main>
@@ -311,17 +312,18 @@ const fmtTime=t=>{if(!t)return'';const[h,m]=t.split(':').map(Number);const d=new
 const I={
 home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
 assistant:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.5"/><path d="M12 3.5v2M12 18.5v2M3.5 12h2M18.5 12h2"/>',
+life:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/><path d="M7.5 11.5h2.5l1.2-2 1.8 4 1.2-2h2.3"/>',
 tasks:'<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
 goals:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',
 notes:'<path d="M6 3h9l4 4v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v5h5M8.5 13h7M8.5 17h5"/>',
 settings:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>'
 };
-const ROUTES=[['home','Home'],['assistant','Assistant'],['tasks','Tasks'],['goals','Goals'],['notes','Notes'],['settings','Settings']];
+const ROUTES=[['home','Home'],['assistant','Assistant'],['tasks','Tasks'],['life','Life'],['goals','Goals'],['notes','Notes']];
 $('tabs').innerHTML=ROUTES.map(([k,l])=>`<a href="#${k}" data-r="${k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${I[k]}</svg>${l}</a>`).join('');
 
 /* ---------- store ---------- */
 const LK='mr-avenir.v1';
-const S={items:new Map(),route:'home',seg:{tasks:'planner',goals:'goals',notes:'notes'},cal:null,sel:today(),proj:'',q:''};
+const S={items:new Map(),route:'home',seg:{tasks:'planner',goals:'goals',notes:'notes',life:'money'},cal:null,sel:today(),proj:'',q:''};
 let db=null,colPath=null,syncState='local';
 const writing=new Map();
 function loadLocal(){try{JSON.parse(localStorage.getItem(LK)||'[]').forEach(o=>o&&o.id&&S.items.set(o.id,o))}catch(e){}}
@@ -422,7 +424,8 @@ function taskRow(t){const ov=!t.done&&t.due&&t.due<today();
   return `<div class="item${t.done?' done':''}" data-swipe="${t.id}"><button class="chk-hit" data-toggle="${t.id}" aria-label="Complete ${esc(t.title)}"><span class="chk${t.done?' on':''}"></span></button>
   <button class="tap" data-edit="${t.id}"><div class="t">${esc(t.title)}</div><div class="meta"><span><i class="pri p-${esc(t.priority||'med')}"></i>${({high:'High',med:'Medium',low:'Low'})[t.priority]||'Medium'}</span>${t.due?`<span class="${ov?'over':''}">${esc(fmtDay(t.due))}${t.time?' · '+esc(fmtTime(t.time)):''}</span>`:''}${t.projectId&&projName(t.projectId)?`<span class="gold">${esc(projName(t.projectId))}</span>`:''}</div></button></div>`}
 
-function home(){return talkCard()+autopilotCard()+home0()}
+function wxCard(){return wxLine?`<section class="card" style="padding:12px 16px"><div class="meta">Weather</div><div>${esc(wxLine)}</div></section>`:""}
+function home(){return talkCard()+timersCard()+wxCard()+autopilotCard()+home0()}
 function home0(){
   const st=settings(),d=new Date(),h=d.getHours(),t=today(),ds=dayStats();
   const greet=h<5?'Good evening':h<12?'Good morning':h<18?'Good afternoon':'Good evening';
@@ -545,6 +548,7 @@ function settingsView(){
     <label class="l" for="s_name">What should Mr Avenir call you?</label><input class="f" id="s_name" value="${esc(st.name)}" placeholder="Your name">
     <label class="l" for="s_style">Assistant style</label><select class="f" id="s_style">${[['concise','Concise and sharp'],['warm','Warm and encouraging'],['detailed','Detailed and thorough']].map(([a,b])=>`<option value="${a}"${st.style===a?' selected':''}>${b}</option>`).join('')}</select>
   </section>
+  <section class="card"><h2>Weather</h2><label class="l" for="s_city">Your city (optional)</label><input class="f" id="s_city" value="${esc(st.city||'')}" placeholder="Leave empty to use your location"><p class="mut small">Used for weather in your briefings. Free, no account needed.</p></section>
   <section class="card"><h2>Assistant brain</h2>
     <div class="kv"><span>Now using</span><span class="gold">${key?'Claude AI (your API key)':'Free built-in assistant'}</span></div>
     <p class="mut small">The free assistant works offline and costs nothing. It adds tasks, reminders, events, notes, goals and habits, briefs you, and plans your day and week. Say <b>help</b> in Assistant to see everything it understands.</p>
@@ -644,7 +648,11 @@ async function ask(text){
   let out='';
   try{
     if(key&&navigator.onLine!==false&&!CTRL.test(text)){
-      const sys=`You are Mr Avenir, a refined, Jarvis-style personal AI chief of staff${st.name?' for '+st.name:''}. Polished, calm, quietly witty. You manage their life OS: tasks, calendar, projects, goals, habits, notes and journal shown below. When they ask you to add, schedule, remind, complete or change something, use the tools (use exact ids from the data), then confirm briefly what you did. For a reminder at a set time, use add_event with remind_minutes_before 0. Resolve relative dates from "Now". Give real, specific advice grounded in their data. ${STYLE[st.style]||STYLE.concise} ${aset('confirm')?'Before you change anything, first tell the user exactly what you will change and ask for a yes. Only call tools after they confirm. ':''}Format for a phone: plain sentences and short "- " bullets, **bold** sparingly, no tables, no headings.\n\n<life_data>\n${context()}\n</life_data>`;
+      const sys=`You are Mr Avenir, a refined, Jarvis-style personal AI chief of staff${st.name?' for '+st.name:''}. Polished, calm, quietly witty. You manage their life OS: tasks, calendar, projects, goals, habits, notes and journal shown below. When they ask you to add, schedule, remind, complete or change something, use the tools (use exact ids from the data), then confirm briefly what you did. For a reminder at a set time, use add_event with remind_minutes_before 0. Resolve relative dates from "Now". Give real, specific advice grounded in their data. ${STYLE[st.style]||STYLE.concise} ${aset('confirm')?'Before you change anything, first tell the user exactly what you will change and ask for a yes. Only call tools after they confirm. ':''}Format for a phone: plain sentences and short "- " bullets, **bold** sparingly, no tables, no headings.\n\n<life_data>\n${context()}
+${lifeContext()}
+TRADING: watchlist ${list('watch').map(w=>w.title).join(', ')||'none'}; ${tradeStats().n} closed trades. Never give personalised financial advice; you may explain concepts.
+LEARNING: ${list('skill').map(k=>k.title).join(', ')||'none'}
+WEATHER: ${weatherLine()||'unknown'}\n</life_data>`;
       const hist=msgs.slice(-16).map(m=>({role:m.r==='user'?'user':'assistant',content:m.c||'…'}));
       while(hist.length&&hist[0].role!=='user')hist.shift();
       const b0=snap();
@@ -652,7 +660,7 @@ async function ask(text){
       const ch=diff(b0);if(Object.keys(ch).length)addLog(did.join(' · ')||'Changes by Claude',ch,false);
     }else{
       await new Promise(r=>setTimeout(r,220));
-      out=localWithControl(text);
+      out=await localWithControl(text);
     }
   }catch(e){
     const why=(e&&e.text)||'I couldn’t reach Claude just now.';
@@ -673,17 +681,17 @@ let pend=false;
 function busyField(){const a=document.activeElement;return a&&$('view').contains(a)&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)}
 function renderView(){
   const r=S.route;
-  $('view').innerHTML=r==='home'?home():r==='tasks'?tasksView():r==='goals'?goalsView():r==='notes'?notesView():r==='settings'?settingsView():assistantView();
+  $('view').innerHTML=r==='home'?home():r==='tasks'?tasksView():r==='goals'?goalsView():r==='notes'?notesView():r==='life'?lifeView():r==='settings'?settingsView():assistantView();
   document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.r===r));moveInd();
   $('composer').classList.toggle('hide',r!=='assistant');
-  $('fab').classList.toggle('hide',!['tasks','goals','notes'].includes(r));
+  $('fab').classList.toggle('hide',!['tasks','goals','notes','life'].includes(r));
   $('mic').classList.toggle('hide',!dict);
   if(r==='assistant'&&busy)orb('busy','Thinking…');
 }
 function render(){if(busyField()||$('scrim').classList.contains('open')){pend=true;return}pend=false;renderView();checkReminders()}
 document.addEventListener('focusout',()=>setTimeout(()=>{if(pend&&!busyField())render()},150));
 function go(r,seg){S.route=r;if(seg)S.seg[r]=seg;if(location.hash!=='#'+r)history.replaceState(null,'','#'+r);renderView();animateIn();window.scrollTo(0,0);if(r==='assistant')scrollEnd()}
-function fromHash(){const h=location.hash.slice(1);go(ROUTES.some(x=>x[0]===h)?h:'home')}
+function fromHash(){const h=location.hash.slice(1);go(ROUTES.some(x=>x[0]===h)||h==='settings'?h:'home')}
 addEventListener('hashchange',fromHash);
 
 /* ---------- events ---------- */
@@ -763,7 +771,7 @@ function burst(x,y,n=18){if(RM||!x&&!y)return;const cs=['#ffb27a','#ff8a3d','#e8
     const a=Math.random()*Math.PI*2,dist=40+Math.random()*70;
     sp.animate([{transform:'translate(-50%,-50%) scale(1)',opacity:1},{transform:`translate(calc(-50% + ${Math.cos(a)*dist}px),calc(-50% + ${Math.sin(a)*dist+30}px)) scale(.2)`,opacity:0}],{duration:650+Math.random()*350,easing:'cubic-bezier(.2,.8,.2,1)'}).onfinish=()=>sp.remove()}}
 const ind=document.createElement('span');ind.className='ind';$('tabs').appendChild(ind);
-function moveInd(){const i=Math.max(0,ROUTES.findIndex(x=>x[0]===S.route));ind.style.transform=`translateX(${i*100}%)`}
+function moveInd(){const j=ROUTES.findIndex(x=>x[0]===S.route),i=Math.max(0,j);ind.style.transform=`translateX(${i*100}%)`;ind.style.opacity=j<0?0:1}
 
 /* focus timer */
 const focus={mins:25,run:false,end:0,left:25*60,sessions:0};
@@ -849,6 +857,443 @@ function makeDict(){
       try{rec.start()}catch(e){rej(e)}})},
     stop(){try{rec&&rec.stop()}catch(_){}return Promise.resolve()}}
 }
+
+/* ---------- LIFE: money, health, food, people, home, growth ---------- */
+const ym=d=>d.slice(0,7);
+const LIFESEG=[['money','Money'],['trade','Trading'],['health','Health'],['food','Food'],['people','People'],['home','Home'],['learn','Learn'],['design','Design'],['travel','Travel']];
+function curGuess(){const r=((navigator.language||'en-US').split('-')[1]||'US').toUpperCase();
+  return{US:'USD',GB:'GBP',CA:'CAD',HT:'HTG',CH:'CHF',AU:'AUD',JP:'JPY',IN:'INR',BR:'BRL',MX:'MXN',DO:'DOP'}[r]||(['FR','BE','DE','ES','IT','NL','PT','IE','AT','FI','GR','LU'].includes(r)?'EUR':'USD')}
+const cur=()=>settings().currency||curGuess();
+function money(n){try{return(+n||0).toLocaleString(undefined,{style:'currency',currency:cur(),maximumFractionDigits:2})}catch(_){return(+n||0).toFixed(2)}}
+const num=s=>parseFloat(String(s).replace(/[^\d.,-]/g,'').replace(',','.'))||0;
+const CATS=[['food','Food & drink'],['groceries','Groceries'],['transport','Transport'],['home','Home & bills'],['shopping','Shopping'],['health','Health'],['fun','Fun'],['work','Work & business'],['other','Other']];
+function guessCat(s){s=s.toLowerCase();return/grocer|supermarket|market/.test(s)?'groceries':/lunch|dinner|breakfast|coffee|restaurant|food|pizza|burger|drink|snack/.test(s)?'food':/gas|fuel|uber|taxi|bus|train|metro|parking|car/.test(s)?'transport':/rent|electric|water bill|internet|phone|bill|insurance/.test(s)?'home':/doctor|pharma|medic|gym|dentist/.test(s)?'health':/movie|cinema|game|netflix|spotify|concert|bar|party/.test(s)?'fun':/camera|software|course|ads|equipment|youtube/.test(s)?'work':/clothes|shoes|amazon|gift/.test(s)?'shopping':'other'}
+function healthDoc(d){d=d||today();return get('hl_'+d)||{id:'hl_'+d,kind:'health',date:d,water:0,sleep:'',workout:0,weight:'',steps:''}}
+function mealDoc(d){return get('ml_'+d)||{id:'ml_'+d,kind:'meal',date:d,b:'',l:'',d:''}}
+function nextBday(p){if(!p.birthday)return null;const md=p.birthday.slice(-5);const y=new Date().getFullYear();let s=`${y}-${md}`;if(s<today())s=`${y+1}-${md}`;return s}
+function daysTo(s){return Math.round((pd(s)-pd(today()))/864e5)}
+function choreDue(c){return c.last?addDays(c.last,+c.every||7):today()}
+function billDue(b){const t=today(),y=+t.slice(0,4),m=+t.slice(5,7);const dim=new Date(y,m,0).getDate();return`${y}-${pad(m)}-${pad(Math.min(+b.day||1,dim))}`}
+function billPaid(b,mo){return!!(b.paid||{})[mo||ym(today())]}
+function monthStats(){const mo=ym(today());const tx=list('txn').filter(x=>ym(x.date||'')===mo);
+  const out=tx.filter(x=>x.type!=='in').reduce((a,x)=>a+(+x.amount||0),0),inc=tx.filter(x=>x.type==='in').reduce((a,x)=>a+(+x.amount||0),0);
+  const cats={};tx.filter(x=>x.type!=='in').forEach(x=>cats[x.cat||'other']=(cats[x.cat||'other']||0)+(+x.amount||0));return{tx,out,inc,cats,budget:+settings().budget||0}}
+const catName=k=>(CATS.find(c=>c[0]===k)||[k,k])[1];
+const lifeBtn=(k,l)=>`<button class="btn ghost sm" data-lnew="${k}">${l}</button>`;
+
+function lifeView(){
+  const seg=S.seg.life||'money';
+  let h=`<div class="seg segx">${LIFESEG.map(([k,l])=>`<button data-seg="${k}" data-for="life" class="${seg===k?'on':''}">${l}</button>`).join('')}</div>`;
+  const t=today();
+  if(['trade','design','learn','travel'].includes(seg))return h+extraView(seg);
+  if(seg==='money'){
+    const ms=monthStats(),pct=ms.budget?Math.min(100,Math.round(100*ms.out/ms.budget)):0;
+    h+=`<section class="card"><div class="row"><h2 class="grow" style="margin:0">This month</h2><b class="gold" style="font:700 22px Sora">${money(ms.out)}</b></div>
+      ${ms.budget?`<div class="bar"><i style="width:${pct}%${pct>=100?';background:var(--red)':''}"></i></div><div class="meta"><span>${pct}% of ${money(ms.budget)} budget</span><span>${money(Math.max(0,ms.budget-ms.out))} left</span></div>`:'<p class="mut small">Set a monthly budget to track how much is left.</p>'}
+      ${ms.inc?`<div class="kv"><span>Income</span><span class="gold">${money(ms.inc)}</span></div>`:''}
+      <div class="row wrap" style="gap:8px;margin-top:10px">${lifeBtn('out','+ Expense')}${lifeBtn('in','+ Income')}${lifeBtn('bill','+ Bill')}${lifeBtn('budget','Budget')}</div></section>`;
+    const bills=list('bill').sort((a,b)=>(+a.day||0)-(+b.day||0));
+    h+=`<section class="card"><h2>Bills</h2>${bills.length?bills.map(b=>{const due=billDue(b),pd_=billPaid(b),dl=daysTo(due);
+      return`<div class="kv"><span class="tap" data-ledit="${b.id}"><b>${esc(b.title)}</b><span class="meta"> · ${money(b.amount)} · ${pd_?'paid':dl<0?'<span class="over">overdue</span>':dl===0?'due today':'due '+fmtDay(due)}</span></span><button class="btn ${pd_?'ghost ':''}sm" data-billpay="${b.id}">${pd_?'Paid ✓':'Mark paid'}</button></div>`}).join(''):'<p class="mut small">Add your rent, phone and subscriptions. Mr Avenir reminds you before each one is due.</p>'}</section>`;
+    const top=Object.entries(ms.cats).sort((a,b)=>b[1]-a[1]);
+    if(top.length)h+=`<section class="card"><h2>Where it went</h2>${top.map(([k,v])=>`<div class="kv"><span>${esc(catName(k))}</span><span>${money(v)}</span></div>`).join('')}</section>`;
+    const rec=list('txn').sort((a,b)=>(b.date+b.created).localeCompare(a.date+a.created)).slice(0,12);
+    if(rec.length)h+=`<section class="card"><h2>Recent</h2>${rec.map(x=>`<div class="kv tap" data-ledit="${x.id}"><span>${esc(x.note||catName(x.cat))}<span class="meta"> · ${esc(fmtDay(x.date))}</span></span><span class="${x.type==='in'?'gold':''}">${x.type==='in'?'+':'−'}${money(x.amount)}</span></div>`).join('')}</section>`;
+  }
+  if(seg==='health'){
+    const d=healthDoc(t),days=[...Array(7)].map((_,i)=>addDays(t,i-6));
+    const tile=(k,l,v,u,inc)=>`<div class="card" style="margin:0;padding:12px;text-align:center"><div class="meta" style="justify-content:center">${l}</div><b style="font:700 24px Sora;display:block;margin:4px 0">${v===''||v==null?'–':esc(v)}<small style="font:500 12px Inter;color:var(--mut)"> ${u}</small></b>${inc?`<div class="row" style="justify-content:center;gap:6px"><button class="btn ghost sm" data-hdec="${k}">−</button><button class="btn sm" data-hinc="${k}">+</button></div>`:`<button class="btn ghost sm" data-hset="${k}">Set</button>`}</div>`;
+    h+=`<section class="card"><h2>Today</h2><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px">
+      ${tile('water','Water',d.water||0,'/ 8 glasses',1)}${tile('workout','Exercise',d.workout||0,'min',1)}${tile('sleep','Sleep',d.sleep,'h')}${tile('weight','Weight',d.weight,'')}${tile('steps','Steps',d.steps,'')}</div></section>`;
+    h+=`<section class="card"><h2>Last 7 days</h2>${days.map(x=>{const hd=get('hl_'+x);return`<div class="kv"><span>${esc(fmtDay(x))}</span><span class="meta">💧${hd?.water||0} · 😴${hd?.sleep||'–'}h · 🏃${hd?.workout||0}m${hd?.weight?' · ⚖️'+esc(hd.weight):''}</span></div>`}).join('')}</section>`;
+  }
+  if(seg==='food'){
+    const items=list('shop').sort((a,b)=>(a.done-b.done)||(a.created-b.created));
+    h+=`<section class="card"><h2>Shopping list</h2><form id="shopF" class="row" style="gap:8px;margin:10px 0"><input class="f grow" id="shopI" placeholder="Add items, separated by commas" style="margin:0"><button class="btn sm">Add</button></form>
+      ${items.length?`<div class="list">${items.map(x=>`<div class="item${x.done?' done':''}"><button class="chk-hit" data-shop="${x.id}" aria-label="Toggle"><span class="chk${x.done?' on':''}"></span></button><div class="t">${esc(x.title)}</div></div>`).join('')}</div>`+(items.some(x=>x.done)?'<button class="btn ghost sm" data-shopclear="1" style="margin-top:8px">Clear checked</button>':''):'<p class="mut small">Say “add milk and eggs to my shopping list”.</p>'}</section>`;
+    h+=`<section class="card"><h2>Meal plan</h2>${[...Array(7)].map((_,i)=>{const d=addDays(t,i),m=get('ml_'+d);return`<div class="kv tap" data-mealday="${d}"><span><b>${esc(fmtDay(d))}</b></span><span class="meta" style="text-align:right">${m&&(m.b||m.l||m.d)?esc([m.b&&'B: '+m.b,m.l&&'L: '+m.l,m.d&&'D: '+m.d].filter(Boolean).join(' · ')):'Tap to plan'}</span></div>`}).join('')}</section>`;
+  }
+  if(seg==='people'){
+    const ps=list('person');const up=ps.filter(p=>p.birthday).map(p=>[p,nextBday(p)]).filter(([,d])=>daysTo(d)<=30).sort((a,b)=>a[1].localeCompare(b[1]));
+    const touch=ps.filter(p=>+p.every&&(!p.last||daysTo(addDays(p.last,+p.every))<=0));
+    h+=`<section class="card"><h2>Coming up</h2>${up.length||touch.length?up.map(([p,d])=>`<div class="kv"><span>🎂 <b>${esc(p.title)}</b></span><span class="meta">${daysTo(d)===0?'today!':esc(fmtDay(d))}</span></div>`).join('')+touch.map(p=>`<div class="kv"><span>💬 Catch up with <b>${esc(p.title)}</b></span><button class="btn ghost sm" data-touch="${p.id}">Done</button></div>`).join(''):'<p class="mut small">No birthdays in the next 30 days and nobody to catch up with.</p>'}
+      <div class="row wrap" style="gap:8px;margin-top:10px">${lifeBtn('person','+ Person')}</div></section>`;
+    if(ps.length)h+=`<section class="card"><h2>Your people</h2>${ps.sort((a,b)=>a.title.localeCompare(b.title)).map(p=>`<div class="kv tap" data-ledit="${p.id}"><span><b>${esc(p.title)}</b>${p.rel?`<span class="meta"> · ${esc(p.rel)}</span>`:''}</span><span class="meta">${p.birthday?'🎂 '+esc(pd('2000-'+p.birthday.slice(-5)).toLocaleDateString(undefined,{month:'short',day:'numeric'})):''}${p.last?' · last '+esc(fmtDay(p.last)):''}</span></div>`).join('')}</section>`;
+  }
+  if(seg==='home'){
+    const cs=list('chore').sort((a,b)=>choreDue(a).localeCompare(choreDue(b)));
+    h+=`<section class="card"><h2>Chores</h2>${cs.length?cs.map(c=>{const d=choreDue(c),dl=daysTo(d);return`<div class="kv"><span class="tap" data-ledit="${c.id}"><b>${esc(c.title)}</b><span class="meta"> · every ${+c.every||7} days · ${dl<0?'<span class="over">'+Math.abs(dl)+' days late</span>':dl===0?'due today':'in '+dl+' days'}</span></span><button class="btn ${dl<=0?'':'ghost '}sm" data-chore="${c.id}">Done</button></div>`}).join(''):'<p class="mut small">Add recurring chores like “vacuum every 7 days”. Mr Avenir tracks when each one is due.</p>'}
+      <div class="row wrap" style="gap:8px;margin-top:10px">${lifeBtn('chore','+ Chore')}</div></section>`;
+  }
+  if(seg==='growth'){
+    const bs=list('book').sort((a,b)=>({reading:0,want:1,done:2}[a.status]-{reading:0,want:1,done:2}[b.status]));
+    h+=`<section class="card"><h2>Reading and learning</h2>${bs.length?bs.map(b=>`<div class="kv tap" data-ledit="${b.id}"><span><b>${esc(b.title)}</b>${b.author?`<span class="meta"> · ${esc(b.author)}</span>`:''}</span><span class="meta">${b.status==='done'?'finished ✓':b.status==='reading'?(+b.progress||0)+'%':'to read'}</span></div>`).join(''):'<p class="mut small">Add books, courses or skills you are learning.</p>'}
+      <div class="row wrap" style="gap:8px;margin-top:10px">${lifeBtn('book','+ Book or course')}</div></section>`;
+    const tr=list('trip').sort((a,b)=>(a.date||'9').localeCompare(b.date||'9'));
+    h+=`<section class="card"><h2>Trips</h2>${tr.length?tr.map(x=>{const dl=x.date?daysTo(x.date):null,pk=x.packing||[];return`<div style="margin:10px 0"><div class="kv tap" data-ledit="${x.id}"><span><b>✈️ ${esc(x.title)}</b></span><span class="meta">${dl==null?'':dl>0?'in '+dl+' days':dl===0?'today!':'done'}</span></div>
+      ${pk.length?`<div class="list">${pk.map((p,i)=>`<div class="item${p.done?' done':''}"><button class="chk-hit" data-pack="${x.id}" data-i="${i}" aria-label="Toggle"><span class="chk${p.done?' on':''}"></span></button><div class="t">${esc(p.t)}</div></div>`).join('')}</div>`:''}</div>`}).join(''):'<p class="mut small">Say “trip to Paris on January 5” and I’ll build a packing list.</p>'}
+      <div class="row wrap" style="gap:8px;margin-top:10px">${lifeBtn('trip','+ Trip')}</div></section>`;
+  }
+  return h}
+
+/* forms */
+function saveForm(o){put(o)}
+function editTxn(x){x=x||{id:uid('x'),kind:'txn',type:'out',date:today(),cat:'other'};
+  form(x.type==='in'?'Income':'Expense',[{k:'amount',label:'Amount',type:'number',ph:'0.00'},{k:'note',label:'What for',ph:'Lunch, salary…'},{k:'cat',label:'Category',type:'select',opts:CATS},{k:'date',label:'Date',type:'date'}],x,o=>{o.amount=num(o.amount);if(!o.cat||o.cat==='other')o.cat=guessCat(o.note||'');saveForm(o)},'Entry')}
+function editBill(b){b=b||{id:uid('b'),kind:'bill',day:'1',paid:{}};
+  form('Bill',[{k:'title',label:'Name',ph:'Rent, phone, Netflix…'},{k:'amount',label:'Amount',type:'number'},{k:'day',label:'Due day of the month',type:'number',ph:'1'}],b,o=>{o.amount=num(o.amount);saveForm(o)},'Bill')}
+function editBudget(){const st=settings();openSheet(`<h2>Monthly budget</h2>${field({k:'budget',label:'Budget per month',type:'number'},st.budget||'')}${field({k:'currency',label:'Currency',type:'select',opts:['USD','EUR','GBP','CAD','HTG','CHF','AUD','JPY','INR','BRL','MXN','DOP','XOF','XAF'].map(c=>[c,c])},cur())}<div class="acts"><button class="btn grow" data-act="save">Save</button><button class="btn ghost" data-act="close">Cancel</button></div>`,()=>{put({...settings(),budget:num($('f_budget').value),currency:$('f_currency').value},1);closeSheet();render()})}
+function editHealth(k){const d=healthDoc();const L={sleep:'Hours slept last night',weight:'Weight',steps:'Steps today'};
+  openSheet(`<h2>${L[k]}</h2>${field({k:'v',label:L[k],type:'number'},d[k])}<div class="acts"><button class="btn grow" data-act="save">Save</button><button class="btn ghost" data-act="close">Cancel</button></div>`,()=>{put({...healthDoc(),[k]:$('f_v').value.trim()},1);closeSheet();render()})}
+function editMeal(d){const m=mealDoc(d);form('Meals · '+fmtDay(d),[{k:'b',label:'Breakfast'},{k:'l',label:'Lunch'},{k:'d',label:'Dinner'}],{...m,created:m.created||0},o=>{put({...o,created:m.created||Date.now()})})}
+function editPerson(p){p=p||{id:uid('pp'),kind:'person',every:''};
+  form('Person',[{k:'title',label:'Name'},{k:'rel',label:'Relationship',ph:'Friend, mum, client…'},{k:'birthday',label:'Birthday',type:'date'},{k:'phone',label:'Phone',type:'tel'},{k:'every',label:'Keep in touch every (days)',type:'number',ph:'e.g. 14'},{k:'note',label:'Notes',type:'textarea',ph:'Gift ideas, kids’ names, favourite food…'}],p,saveForm,'Person')}
+function editChore(c){c=c||{id:uid('c'),kind:'chore',every:'7',last:''};
+  form('Chore',[{k:'title',label:'Chore',ph:'Vacuum, laundry, plants…'},{k:'every',label:'Every how many days',type:'number'},{k:'last',label:'Last done',type:'date'}],c,saveForm,'Chore')}
+function editBook(b){b=b||{id:uid('bk'),kind:'book',status:'reading',progress:0};
+  form('Book or course',[{k:'title',label:'Title'},{k:'author',label:'Author or teacher'},{k:'status',label:'Status',type:'select',opts:[['reading','In progress'],['want','Want to start'],['done','Finished']]},{k:'progress',label:'Progress',type:'range'}],b,saveForm,'Book')}
+function editTrip(x){x=x||{id:uid('tr'),kind:'trip',date:'',packing:[]};
+  form('Trip',[{k:'title',label:'Destination'},{k:'date',label:'Leaving',type:'date'},{k:'end',label:'Back',type:'date'},{k:'notes',label:'Notes',type:'textarea',ph:'Flight, hotel, plans…'}],x,o=>{if(!(o.packing||[]).length)o.packing=PACK.map(t=>({t,done:false}));saveForm(o)},'Trip')}
+const PACK=['Passport / ID','Tickets and bookings','Phone charger','Clothes','Toiletries','Medication','Wallet and cards','Headphones'];
+function lifeEdit(id){const o=get(id);if(!o)return;if(['watch','trade','dproj','skill','card'].includes(o.kind))return lifeEdit2(o);({txn:editTxn,bill:editBill,person:editPerson,chore:editChore,book:editBook,trip:editTrip}[o.kind]||(()=>{}))(o)}
+function lifeAdd(){const s=S.seg.life||'money';({money:()=>editTxn(),health:()=>editHealth('sleep'),food:()=>editMeal(today()),people:()=>editPerson(),home:()=>editChore(),growth:()=>editBook(),learn:()=>editSkill(),trade:()=>editTrade(),design:()=>editDproj(),travel:()=>editTrip()}[s])()}
+function addShop(txt){const items=String(txt).split(/,|\band\b|\+|\n/i).map(x=>cap(x.trim().replace(/^(some|a|an)\s+/i,''))).filter(Boolean);
+  for(const t of items){if(!list('shop').some(x=>!x.done&&x.title.toLowerCase()===t.toLowerCase()))put({id:uid('s'),kind:'shop',title:t,done:false},1)}return items}
+function hInc(k,n){const d=healthDoc();put({...d,[k]:Math.max(0,(+d[k]||0)+n)},1)}
+
+document.addEventListener('click',e=>{const b=e.target.closest('button,[data-ledit],[data-mealday]');if(!b)return;const d=b.dataset;
+  if(d.lnew){({out:()=>editTxn(),in:()=>editTxn({id:uid('x'),kind:'txn',type:'in',date:today(),cat:'work'}),bill:()=>editBill(),budget:editBudget,person:()=>editPerson(),chore:()=>editChore(),book:()=>editBook(),trip:()=>editTrip()}[d.lnew]||(()=>{}))()}
+  else if(d.ledit)lifeEdit(d.ledit);
+  else if(d.mealday)editMeal(d.mealday);
+  else if(d.hinc){hInc(d.hinc,d.hinc==='water'?1:10);buzz();render()}
+  else if(d.hdec){hInc(d.hdec,d.hdec==='water'?-1:-10);render()}
+  else if(d.hset)editHealth(d.hset);
+  else if(d.billpay){const x=get(d.billpay);if(x){const p={...(x.paid||{})},m=ym(today());if(p[m])delete p[m];else{p[m]=true;burst(e.clientX,e.clientY,10)}put({...x,paid:p})}}
+  else if(d.shop){const x=get(d.shop);if(x)put({...x,done:!x.done})}
+  else if(d.shopclear){list('shop').filter(x=>x.done).forEach(x=>{S.items.delete(x.id)});saveLocal();render()}
+  else if(d.touch){const x=get(d.touch);if(x){put({...x,last:today()});toast('Nice. Logged that you caught up with '+x.title)}}
+  else if(d.chore){const x=get(d.chore);if(x){put({...x,last:today()});burst(e.clientX,e.clientY,10);toast(x.title+' done')}}
+  else if(d.pack){const x=get(d.pack);if(x)put({...x,packing:x.packing.map((p,i)=>i===+d.i?{...p,done:!p.done}:p)})}
+  else if(b.id==='fab'&&S.route==='life')lifeAdd();
+});
+document.addEventListener('submit',e=>{if(e.target.id==='shopF'){e.preventDefault();const v=$('shopI').value.trim();if(!v)return;addShop(v);render();setTimeout(()=>$('shopI')?.focus(),50)}});
+
+/* assistant: life commands */
+const AMT='([$€£]?\\s*\\d+(?:[.,]\\d{1,2})?)\\s*(?:\\$|€|£|usd|eur|euros?|dollars?|bucks|gourdes?|htg|gbp|pounds?)?';
+function lifeAnswer(s,l){
+  let m;const t=today();
+  if((m=s.match(new RegExp('^(?:i\\s+)?(?:just\\s+)?(?:spent|spend|paid|expense|bought\\s+.+?\\s+for)\\s+'+AMT+'\\s*(?:on|for|at)?\\s*(.*)$','i')))){
+    const amount=num(m[1]);const w=parseWhen(m[2]||'');const note=cap(w.rest)||'Expense';
+    const o={id:uid('x'),kind:'txn',type:'out',amount,note,cat:guessCat(note),date:w.date||t};put(o,1);did.push('Expense: '+money(amount)+' '+note);
+    const ms=monthStats();return`Logged **${money(amount)}** for ${note.toLowerCase()} (${catName(o.cat).toLowerCase()}).`+(ms.budget?` You’ve spent ${money(ms.out)} of your ${money(ms.budget)} budget this month.`:'')}
+  if((m=s.match(new RegExp('^(?:i\\s+)?(?:earned|made|got paid|received|income)\\s+'+AMT+'\\s*(?:from|for)?\\s*(.*)$','i')))){
+    const amount=num(m[1]);const note=cap(m[2])||'Income';put({id:uid('x'),kind:'txn',type:'in',amount,note,cat:'work',date:t},1);did.push('Income: '+money(amount));return`Logged **${money(amount)}** income${m[2]?' from '+m[2]:''}. Well done.`}
+  if((m=s.match(new RegExp('^(?:set\\s+)?(?:my\\s+)?(?:monthly\\s+)?budget\\s*(?:to|is|of|at|:)?\\s*'+AMT+'\\s*$','i')))){put({...settings(),budget:num(m[1])},1);did.push('Budget: '+money(num(m[1])));return`Your monthly budget is now **${money(num(m[1]))}**.`}
+  if(/how much (did|have) i (spend|spent)|\bmy (spending|budget|money|finances)\b|\bmoney (summary|status|report)\b/.test(l)){const ms=monthStats();
+    const top=Object.entries(ms.cats).sort((a,b)=>b[1]-a[1]).slice(0,3);const unpaid=list('bill').filter(b=>!billPaid(b));
+    return`This month you’ve spent **${money(ms.out)}**${ms.budget?` of ${money(ms.budget)} (${money(Math.max(0,ms.budget-ms.out))} left)`:''}${ms.inc?` and earned ${money(ms.inc)}`:''}.`+(top.length?'\n\nBiggest categories:\n'+top.map(([k,v])=>`- ${catName(k)}: ${money(v)}`).join('\n'):'')+(unpaid.length?`\n\nUnpaid bills: ${unpaid.map(b=>`${b.title} (${money(b.amount)}, ${fmtDay(billDue(b))})`).join(', ')}.`:'')}
+  if((m=s.match(new RegExp('^(?:new\\s+|add\\s+(?:a\\s+)?)?bill\\s*:?\\s+(.+?)\\s+'+AMT+'(?:\\s*(?:on the|on|due(?: on)?(?: the)?|every)\\s*(\\d{1,2})(?:st|nd|rd|th)?)?','i')))){
+    const o={id:uid('b'),kind:'bill',title:cap(m[1]),amount:num(m[2]),day:m[3]||String(new Date().getDate()),paid:{}};put(o,1);did.push('New bill: '+o.title);return`Added the bill **${o.title}**, ${money(o.amount)} due on day ${o.day} of each month. I’ll remind you the day before.`}
+  if((m=l.match(/^(?:i\s+)?paid\s+(?:the\s+|my\s+)?([a-z].*?)(?:\s+bill)?$/))){const b=best(list('bill'),m[1]);if(b){const p={...(b.paid||{})};p[ym(t)]=true;put({...b,paid:p},1);did.push('Paid: '+b.title);return`Marked **${b.title}** as paid for this month.`}}
+  // health
+  if((m=l.match(/(?:(\d+|a|one|two|three|four)\s*(?:glass(?:es)?|cups?|bottles?)\s+of\s+water)|\b(?:drank|drink|had)\b.*\bwater\b|^water\b/))){const mm=l.match(/(\d+|a|one|two|three|four|five)\s*(?:glass|cup|bottle)/);const n=mm?({a:1,one:1,two:2,three:3,four:4,five:5}[mm[1]]||+mm[1]||1):1;hInc('water',n);did.push('Water +'+n);const w=healthDoc().water;return`Logged ${n} glass${n>1?'es':''} of water. You’re at **${w}/8** today.${w>=8?' Goal reached!':''}`}
+  if((m=l.match(/\bslept\s+(?:for\s+)?(\d+(?:[.,]\d)?)\s*(?:h|hrs?|hours?)?/))){put({...healthDoc(),sleep:m[1].replace(',','.')},1);did.push('Sleep '+m[1]+'h');const h=num(m[1]);return`Logged **${m[1]} hours** of sleep. ${h<6?'That’s short. Go easy today and aim for an earlier night.':h>=7?'Well rested.':'Not bad.'}`}
+  if((m=l.match(/\b(worked out|workout|exercised|ran|run|walked|walk|gym|trained|training|yoga|swam|cycled|biked|lifted)\b(?:.*?(\d+)\s*(min|mins|minutes|h|hr|hrs|hours?))?/))&&!/^(add|remind|schedule)/.test(l)){
+    const mins=m[2]?(/^h/.test(m[3])?+m[2]*60:+m[2]):30;hInc('workout',mins);did.push('Exercise +'+mins+'m');return`Logged **${mins} minutes** of exercise (${m[1]}). Total today: ${healthDoc().workout} min. Strong work.`}
+  if((m=l.match(/^(?:my\s+)?(?:weight|i weigh)\s*(?:is|:)?\s*(\d+(?:[.,]\d)?)\s*(kg|kgs|lbs?|pounds)?/))){put({...healthDoc(),weight:m[1].replace(',','.')+(m[2]?' '+m[2]:'')},1);did.push('Weight '+m[1]);return`Weight logged: **${m[1]}${m[2]?' '+m[2]:''}**.`}
+  if((m=l.match(/(\d[\d,.]*)\s*steps/))){put({...healthDoc(),steps:m[1].replace(/[,.]/g,'')},1);did.push('Steps');return`Logged **${m[1]} steps** today.`}
+  if(/\b(my )?health\b|\bhow (did|have) i sleep/.test(l)&&!/^(add|new)/.test(l)){const d=healthDoc(),y=get('hl_'+addDays(t,-1));
+    return`Today: 💧 ${d.water||0}/8 glasses, 🏃 ${d.workout||0} min exercise${d.sleep?`, 😴 ${d.sleep}h sleep`:''}${d.weight?`, ⚖️ ${d.weight}`:''}${d.steps?`, 👣 ${d.steps} steps`:''}.`+(y?`\n\nYesterday: ${y.water||0} glasses, ${y.workout||0} min exercise.`:'')+((d.water||0)<4&&new Date().getHours()>=13?'\n\nDrink some water, you’re behind today.':'')}
+  // shopping & meals
+  if((m=s.match(/^(?:please\s+)?(?:add\s+|put\s+)?(.+?)\s+(?:to|on)\s+(?:the\s+|my\s+)?(?:shopping|grocery|groceries)(?:\s+list)?$/i))||(m=s.match(/^(?:buy|we need|i need to buy|need to buy|shopping\s*:)\s+(.+)$/i))){
+    const it=addShop(m[1]);did.push('Shopping: '+it.join(', '));return`Added to your shopping list: **${it.join(', ')}**. ${list('shop').filter(x=>!x.done).length} items to get.`}
+  if(/\b(shopping|grocery) list\b|what (do|should) i (need to )?buy/.test(l)){const it=list('shop').filter(x=>!x.done);return it.length?`Your shopping list:\n\n${it.map(x=>'- '+x.title).join('\n')}`:'Your shopping list is empty.'}
+  if((m=l.match(/^(?:i\s+)?(?:got|bought|picked up)\s+(.+)$/))){const names=m[1].split(/,|\band\b/).map(x=>x.trim()).filter(Boolean);const hit=[];
+    for(const n of names){const x=best(list('shop').filter(x=>!x.done),n);if(x){put({...x,done:true},1);hit.push(x.title)}}if(hit.length){did.push('Bought: '+hit.join(', '));return`Ticked off ${hit.join(', ')}. ${list('shop').filter(x=>!x.done).length} left.`}}
+  if((m=s.match(/^(breakfast|lunch|dinner)\s+(today|tonight|tomorrow|on\s+\w+)?\s*(?:is|will be|:|=)?\s*(.+)$/i))&&!/^(breakfast|lunch|dinner)\s*\??$/i.test(s)){
+    const w=parseWhen(m[2]||'');const d=w.date||t;const k={breakfast:'b',lunch:'l',dinner:'d'}[m[1].toLowerCase()];const md=mealDoc(d);put({...md,[k]:cap(m[3])},1);did.push('Meal plan');const fd=fmtDay(d);return`${cap(m[1])} ${/^(Today|Tomorrow)$/.test(fd)?fd.toLowerCase():fd}: **${cap(m[3])}**.`}
+  if(/what'?s for (breakfast|lunch|dinner)|\bmeal plan\b|what (am i|are we) eating/.test(l)){const w=parseWhen(s);const d=w.date||t;const md=get('ml_'+d);return md&&(md.b||md.l||md.d)?`${fmtDay(d)}: ${[md.b&&'breakfast '+md.b,md.l&&'lunch '+md.l,md.d&&'dinner '+md.d].filter(Boolean).join(', ')}.`:`Nothing planned for ${fmtDay(d).toLowerCase()} yet. Say “dinner ${fmtDay(d).toLowerCase()} pasta”.`}
+  // people
+  if((m=s.match(/^(.+?)'?s\s+birthday\s+(?:is\s+)?(?:on\s+)?(.+)$/i))||(m=s.match(/^birthday\s+(?:of\s+|for\s+)?(.+?)\s+(?:on|is)\s+(.+)$/i))){
+    const w=parseWhen(m[2]);if(w.date){const name=cap(m[1].replace(/^(add|my)\s+/i,''));let p=best(list('person'),name);const bd=w.date.slice(5);
+      if(p)put({...p,birthday:'2000-'+bd},1);else put(p={id:uid('pp'),kind:'person',title:name,birthday:'2000-'+bd,every:''},1);did.push('Birthday: '+name);
+      return`Saved: **${name}**’s birthday is ${pd('2000-'+bd).toLocaleDateString(undefined,{month:'long',day:'numeric'})}. I’ll remind you the day before.`}}
+  if((m=s.match(/^(?:add|new)\s+(?:contact|person|friend)\s*:?\s+(.+)$/i))){const name=cap(m[1]);put({id:uid('pp'),kind:'person',title:name,every:''},1);did.push('New person: '+name);return`Added **${name}** to your people. Tell me their birthday any time.`}
+  if((m=l.match(/keep in touch with\s+(.+?)\s+every\s+(\d+)?\s*(day|days|week|weeks|month|months)/))){const n=(+m[2]||1)*(/^w/.test(m[3])?7:/^m/.test(m[3])?30:1);let p=best(list('person'),m[1]);
+    if(p)put({...p,every:String(n),last:p.last||t},1);else put(p={id:uid('pp'),kind:'person',title:cap(m[1]),every:String(n),last:t},1);did.push('Keep in touch: '+p.title);return`I’ll nudge you to catch up with **${cap(m[1])}** every ${n} days.`}
+  if((m=l.match(/^(?:i\s+)?(?:called|texted|met|saw|visited|talked to|spoke to|spoke with|messaged|caught up with)\s+(.+)$/))){const p=best(list('person'),m[1]);if(p){put({...p,last:t},1);did.push('Caught up: '+p.title);return`Noted, you caught up with **${p.title}** today.`}}
+  if(/\bbirthdays?\b/.test(l)){const up=list('person').filter(p=>p.birthday).map(p=>[p,nextBday(p)]).sort((a,b)=>a[1].localeCompare(b[1])).slice(0,6);return up.length?'Upcoming birthdays:\n\n'+up.map(([p,d])=>`- ${p.title}: ${daysTo(d)===0?'today!':fmtDay(d)+' (in '+daysTo(d)+' days)'}`).join('\n'):'No birthdays saved yet. Say “Sarah’s birthday is March 3”.'}
+  // chores
+  if((m=s.match(/^(?:new\s+|add\s+(?:a\s+)?)?chore\s*:?\s+(.+?)(?:\s+every\s+(\d+)?\s*(day|days|week|weeks|month|months))?$/i))){const n=m[3]?(+m[2]||1)*(/^w/i.test(m[3])?7:/^m/i.test(m[3])?30:1):7;const o={id:uid('c'),kind:'chore',title:cap(m[1]),every:String(n),last:''};put(o,1);did.push('New chore: '+o.title);return`Added the chore **${o.title}**, every ${n} days. It’s due today.`}
+  if(/\bchores?\b/.test(l)){const due=list('chore').filter(c=>daysTo(choreDue(c))<=0);return due.length?'Chores due:\n\n'+due.map(c=>`- ${c.title}${daysTo(choreDue(c))<0?' ('+Math.abs(daysTo(choreDue(c)))+' days late)':''}`).join('\n'):'No chores due. The house is under control.'}
+  // books & trips
+  if((m=s.match(/^(?:i'?m\s+|i am\s+)?(?:reading|start(?:ed|ing)? reading|learning|start(?:ed|ing)? learning)\s+(.+)$/i))&&!/^(reading|learning)\s+list/i.test(s)){const b={id:uid('bk'),kind:'book',title:cap(m[1].replace(/^(the book|the course)\s+/i,'')),status:'reading',progress:0};put(b,1);did.push('Reading: '+b.title);return`Added **${b.title}** to what you’re reading and learning.`}
+  if((m=s.match(/^(?:add\s+(?:a\s+)?)?(?:book|course)\s*:?\s+(.+)$/i))){const b={id:uid('bk'),kind:'book',title:cap(m[1]),status:'want',progress:0};put(b,1);did.push('Book: '+b.title);return`Added **${b.title}** to your reading list.`}
+  if((m=l.match(/^finished\s+(?:reading\s+)?(?:the book\s+|the course\s+)?(.+)$/))){const b=best(list('book').filter(x=>x.status!=='done'),m[1]);if(b){put({...b,status:'done',progress:100},1);did.push('Finished: '+b.title);return`Congratulations on finishing **${b.title}**.`}}
+  if((m=s.match(/^(?:(?:new|add|plan|planning)\s+(?:a\s+)?)?trip\s+to\s+(.+)$/i))){const w=parseWhen(m[1]);const o={id:uid('tr'),kind:'trip',title:cap(w.rest),date:w.date||'',packing:PACK.map(t=>({t,done:false}))};put(o,1);did.push('Trip: '+o.title);return`Trip to **${o.title}** saved${o.date?', leaving '+fmtDay(o.date)+' (in '+daysTo(o.date)+' days)':''}. I made a packing list for you in Life, Travel.`}
+  if(/\b(my )?(trips?|travel)\b/.test(l)&&!/^(add|new|plan)/.test(l)){const tr=list('trip').filter(x=>!x.date||x.date>=t);return tr.length?'Your trips:\n\n'+tr.map(x=>`- ${x.title}${x.date?': '+fmtDay(x.date)+' (in '+daysTo(x.date)+' days)':''}`).join('\n'):'No trips planned. Say “trip to Paris on January 5”.'}
+  // chore done via "did/done"
+  if((m=l.match(/^(?:done|did|finished|completed?|i (?:did|finished|completed|cleaned|washed))\s+(?:the\s+)?(.+)$/))){const q=m[1];const c=best(list('chore'),q);
+    if(c&&!best(openTasks(),q)&&!best(list('habit'),q)){put({...c,last:t},1);did.push('Chore done: '+c.title);return`**${c.title}** done. Next time: ${fmtDay(addDays(t,+c.every||7))}.`}}
+  if(/\b(life (summary|overview|report)|how'?s my life|everything)\b/.test(l))return lifeBriefLines(true).join('\n\n')||'Everything is calm across your life right now.';
+  return null}
+
+function lifeBriefLines(all){const t=today(),out=[];
+  const bills=list('bill').filter(b=>!billPaid(b)&&daysTo(billDue(b))<=3);if(bills.length)out.push('**Bills**: '+bills.map(b=>`${b.title} ${money(b.amount)} ${daysTo(billDue(b))<0?'(overdue)':'('+fmtDay(billDue(b)).toLowerCase()+')'}`).join(', ')+'.');
+  const bd=list('person').filter(p=>p.birthday&&daysTo(nextBday(p))<=7);if(bd.length)out.push('**Birthdays**: '+bd.map(p=>`${p.title} ${daysTo(nextBday(p))===0?'today 🎂':fmtDay(nextBday(p))}`).join(', ')+'.');
+  const ch=list('chore').filter(c=>daysTo(choreDue(c))<=0);if(ch.length)out.push('**Chores due**: '+ch.map(c=>c.title).join(', ')+'.');
+  const tr=list('trip').filter(x=>x.date&&daysTo(x.date)>=0&&daysTo(x.date)<=14);if(tr.length)out.push('**Travel**: '+tr.map(x=>`${x.title} in ${daysTo(x.date)} days`).join(', ')+'.');
+  const sh=list('shop').filter(x=>!x.done).length;if(sh)out.push(`**Shopping**: ${sh} item${sh>1?'s':''} on your list.`);
+  if(all){const ms=monthStats();out.unshift(`**Money**: ${money(ms.out)} spent this month${ms.budget?' of '+money(ms.budget):''}.`);const d=healthDoc();out.splice(1,0,`**Health today**: ${d.water||0}/8 water, ${d.workout||0} min exercise${d.sleep?', '+d.sleep+'h sleep':''}.`)}
+  return out}
+function lifeGreet(){const t=today();let s='';
+  const bd=list('person').filter(p=>p.birthday&&daysTo(nextBday(p))===0);if(bd.length)s+=`It’s ${bd.map(p=>p.title).join(' and ')}’s birthday today. `;
+  const bills=list('bill').filter(b=>!billPaid(b)&&daysTo(billDue(b))<=1&&daysTo(billDue(b))>=0);if(bills.length)s+=`${bills.map(b=>b.title).join(' and ')} ${bills.length>1?'are':'is'} due ${daysTo(billDue(bills[0]))===0?'today':'tomorrow'}. `;
+  return s}
+function lifeNudges(fire,t,now){
+  for(const p of list('person')){if(!p.birthday)continue;const dl=daysTo(nextBday(p));if(dl===1)fire('bd1'+p.id+t,`Tomorrow is ${p.title}’s birthday. Time to plan a message or gift.`);if(dl===0)fire('bd0'+p.id+t,`Today is ${p.title}’s birthday 🎂. Send your wishes.`)}
+  for(const b of list('bill')){if(billPaid(b))continue;const dl=daysTo(billDue(b));if(dl===1)fire('bl'+b.id+t,`${b.title} (${money(b.amount)}) is due tomorrow.`);if(dl===0)fire('bl0'+b.id+t,`${b.title} (${money(b.amount)}) is due today.`)}
+  const ch=list('chore').filter(c=>daysTo(choreDue(c))<0);if(ch.length&&now.getHours()>=10)fire('ch'+t,`Chores waiting: ${ch.map(c=>c.title).join(', ')}.`);
+  if(now.getHours()>=15&&(healthDoc().water||0)<4&&list('health').length)fire('wa'+t,'Hydration check: you’re under 4 glasses of water today.');
+  for(const p of list('person'))if(+p.every&&p.last&&daysTo(addDays(p.last,+p.every))===0)fire('kt'+p.id+t,`It’s been ${p.every} days. Maybe catch up with ${p.title}?`);
+  for(const x of list('trip'))if(x.date&&daysTo(x.date)===1){const left=(x.packing||[]).filter(p=>!p.done).length;fire('tr'+x.id+t,`You leave for ${x.title} tomorrow.${left?' '+left+' things still to pack.':''}`)}
+}
+function lifeContext(){const ms=monthStats(),d=healthDoc();
+  return`MONEY (${cur()}): spent this month ${ms.out}, income ${ms.inc}, budget ${ms.budget||'none'}; bills: ${list('bill').map(b=>`${b.title} ${b.amount} day ${b.day} ${billPaid(b)?'paid':'unpaid'}`).join('; ')||'none'}
+HEALTH TODAY: water ${d.water||0}/8, exercise ${d.workout||0} min, sleep ${d.sleep||'?'}h, weight ${d.weight||'?'}
+SHOPPING LIST: ${list('shop').filter(x=>!x.done).map(x=>x.title).join(', ')||'empty'}
+PEOPLE: ${list('person').map(p=>`${p.title}${p.birthday?' (birthday '+p.birthday.slice(5)+')':''}`).join(', ')||'none'}
+CHORES DUE: ${list('chore').filter(c=>daysTo(choreDue(c))<=0).map(c=>c.title).join(', ')||'none'}
+READING: ${list('book').filter(b=>b.status!=='done').map(b=>b.title).join(', ')||'none'}; TRIPS: ${list('trip').map(x=>x.title+' '+(x.date||'')).join(', ')||'none'}`}
+TOOLS.push(
+ {name:'log_money',description:'Log an expense or income in the money tracker.',inputSchema:{type:'object',properties:{type:{type:'string',enum:['expense','income']},amount:{type:'number'},note:{type:'string'},category:{type:'string',enum:CATS.map(c=>c[0])}},required:['type','amount']},
+  execute(i){const o={id:uid('x'),kind:'txn',type:i.type==='income'?'in':'out',amount:+i.amount||0,note:i.note||'',cat:i.category||guessCat(i.note||''),date:today()};put(o,1);did.push((o.type==='in'?'Income: ':'Expense: ')+money(o.amount));return{ok:true}}},
+ {name:'add_bill',description:'Add a recurring monthly bill.',inputSchema:{type:'object',properties:{title:{type:'string'},amount:{type:'number'},due_day:{type:'number'}},required:['title','amount']},
+  execute(i){put({id:uid('b'),kind:'bill',title:i.title,amount:+i.amount||0,day:String(i.due_day||1),paid:{}},1);did.push('New bill: '+i.title);return{ok:true}}},
+ {name:'add_shopping',description:'Add items to the shopping list.',inputSchema:{type:'object',properties:{items:{type:'array',items:{type:'string'}}},required:['items']},
+  execute(i){const it=addShop((i.items||[]).join(','));did.push('Shopping: '+it.join(', '));return{ok:true}}},
+ {name:'log_health',description:'Log today’s health data. water_glasses is added to today’s count.',inputSchema:{type:'object',properties:{water_glasses:{type:'number'},sleep_hours:{type:'number'},exercise_minutes:{type:'number'},weight:{type:'string'},steps:{type:'number'}}},
+  execute(i){const d=healthDoc();put({...d,water:(+d.water||0)+(+i.water_glasses||0),workout:(+d.workout||0)+(+i.exercise_minutes||0),sleep:i.sleep_hours!=null?String(i.sleep_hours):d.sleep,weight:i.weight||d.weight,steps:i.steps!=null?String(i.steps):d.steps},1);did.push('Health logged');return{ok:true}}},
+ {name:'add_person',description:'Add or update a person (contact) with optional birthday and keep-in-touch interval.',inputSchema:{type:'object',properties:{name:{type:'string'},birthday:{type:'string',description:'YYYY-MM-DD or MM-DD'},keep_in_touch_days:{type:'number'},relationship:{type:'string'}},required:['name']},
+  execute(i){const p=best(list('person'),i.name)||{id:uid('pp'),kind:'person',title:i.name,every:''};const bd=i.birthday?'2000-'+String(i.birthday).slice(-5):p.birthday;put({...p,birthday:bd||'',every:i.keep_in_touch_days?String(i.keep_in_touch_days):p.every,rel:i.relationship||p.rel||'',last:p.last||today()},1);did.push('Person: '+i.name);return{ok:true}}},
+ {name:'add_chore',description:'Add a recurring household chore.',inputSchema:{type:'object',properties:{title:{type:'string'},every_days:{type:'number'}},required:['title']},
+  execute(i){put({id:uid('c'),kind:'chore',title:i.title,every:String(i.every_days||7),last:''},1);did.push('New chore: '+i.title);return{ok:true}}}
+);
+
+/* ---------- Trading, Design, Learning ---------- */
+const COINS={btc:'bitcoin',bitcoin:'bitcoin',eth:'ethereum',ethereum:'ethereum',sol:'solana',solana:'solana',xrp:'ripple',ripple:'ripple',ada:'cardano',cardano:'cardano',doge:'dogecoin',dogecoin:'dogecoin',bnb:'binancecoin',dot:'polkadot',ltc:'litecoin',litecoin:'litecoin',avax:'avalanche-2',link:'chainlink',matic:'matic-network',trx:'tron',ton:'the-open-network',usdt:'tether',usdc:'usd-coin',shib:'shiba-inu',pepe:'pepe',sui:'sui'};
+let prices={};try{prices=JSON.parse(localStorage.getItem('mr-avenir.px')||'{}')}catch(_){}
+async function loadPrices(syms){const ids=[...new Set(syms.map(s=>COINS[s.toLowerCase()]).filter(Boolean))];if(!ids.length)return prices;
+  const vs=cur().toLowerCase();const j=await jget(`https://api.coingecko.com/api/v3/simple/price?ids=${ids.join(',')}&vs_currencies=${vs},usd&include_24hr_change=true`);
+  for(const s of syms){const id=COINS[s.toLowerCase()];if(id&&j[id]){const v=j[id][vs]!=null?j[id][vs]:j[id].usd;prices[s.toUpperCase()]={p:v,c:j[id][(j[id][vs]!=null?vs:'usd')+'_24h_change'],vs:j[id][vs]!=null?vs:'usd',t:Date.now()}}}
+  try{localStorage.setItem('mr-avenir.px',JSON.stringify(prices))}catch(_){}return prices}
+const pxFmt=(x)=>{try{return(+x.p).toLocaleString(undefined,{style:'currency',currency:x.vs.toUpperCase(),maximumFractionDigits:x.p<1?6:2})}catch(_){return x.p}};
+function tradePL(x){const e=+x.entry,xp=+x.exit,q=+x.size||1;if(!e||!xp)return null;return(x.side==='short'?e-xp:xp-e)*q}
+function tradeStats(){const tr=list('trade').filter(x=>tradePL(x)!=null);const pl=tr.map(tradePL);const wins=pl.filter(v=>v>0);
+  return{n:tr.length,open:list('trade').filter(x=>!x.exit).length,total:pl.reduce((a,b)=>a+b,0),win:tr.length?Math.round(100*wins.length/tr.length):0,avgW:wins.length?wins.reduce((a,b)=>a+b,0)/wins.length:0,avgL:(pl.length-wins.length)?pl.filter(v=>v<=0).reduce((a,b)=>a+b,0)/(pl.length-wins.length):0}}
+const TLINKS=[['TradingView charts','https://www.tradingview.com/chart/'],['Babypips school (free course)','https://www.babypips.com/learn/forex'],['Investopedia basics','https://www.investopedia.com/trading-4427765'],['CoinGecko markets','https://www.coingecko.com/']];
+const DLINKS=[['Coolors (palettes)','https://coolors.co/'],['Google Fonts','https://fonts.google.com/'],['Behance inspiration','https://www.behance.net/'],['Dribbble inspiration','https://dribbble.com/'],['Canva (free design)','https://www.canva.com/'],['Photopea (free Photoshop in the browser)','https://www.photopea.com/'],['Figma (free plan)','https://www.figma.com/']];
+const FONTS=[['Playfair Display','Source Sans 3','elegant, editorial'],['Montserrat','Merriweather','modern and readable'],['Bebas Neue','Inter','bold YouTube thumbnails'],['Poppins','Lora','friendly brand'],['Oswald','Roboto','sporty, strong'],['Space Grotesk','IBM Plex Sans','tech, futuristic'],['Anton','Open Sans','loud headlines'],['DM Serif Display','DM Sans','premium, luxury'],['Archivo Black','Work Sans','street, urban'],['Syne','Manrope','creative studio']];
+const DIDEAS=['Design a YouTube thumbnail using only two colors and one face.','Redesign your favourite app icon in a flat style.','Make a poster for a fictional tech conference called “Avenir 2030”.','Create a logo for a coffee shop named after your city.','Design 3 Instagram story templates with one consistent palette.','Make a minimalist movie poster with one shape only.','Design a business card with bold typography and no images.','Create a dark-mode dashboard with orange accents.','Turn a quote you love into a typographic poster.','Design a sticker pack of 5 emojis for your brand.','Remake an old thumbnail of yours and compare before and after.','Create a brand board: logo, 4 colors, 2 fonts, 1 pattern.'];
+function hsl2hex(h,s,l){s/=100;l/=100;const k=n=>(n+h/30)%12,a=s*Math.min(l,1-l),f=n=>l-a*Math.max(-1,Math.min(k(n)-3,Math.min(9-k(n),1)));return'#'+[f(0),f(8),f(4)].map(x=>Math.round(x*255).toString(16).padStart(2,'0')).join('')}
+function palette(mode){const h=Math.floor(Math.random()*360),M=mode||pick(['analogous','complementary','triad','mono','split']);
+  const hs={analogous:[h,h+25,h+50,h-25,h],complementary:[h,h,h+180,h+180,h+15],triad:[h,h+120,h+240,h,h+120],mono:[h,h,h,h,h],split:[h,h+150,h+210,h,h+30]}[M];
+  const ls=M==='mono'?[18,32,48,64,82]:[22,45,58,70,88],ss=[55,70,72,60,40];return{mode:M,colors:hs.map((x,i)=>hsl2hex(((x%360)+360)%360,ss[i],ls[i]))}}
+let curPal=null;
+function reviewDue(){const t=today();return list('card').filter(c=>(c.due||t)<=t)}
+const BOX=[1,2,4,7,15,30,60];
+function skillDue(k){return k.next||today()}
+function linksHtml(L){return L.map(([n,u])=>`<a class="btn ghost sm" href="${u}" target="_blank" rel="noopener">${esc(n)}</a>`).join('')}
+
+function extraView(seg){const t=today();let h='';
+  if(seg==='trade'){
+    const wl=list('watch');const ts=tradeStats();
+    h+=`<section class="card"><div class="row"><h2 class="grow" style="margin:0">Watchlist</h2><button class="btn ghost sm" data-pxrefresh="1">Refresh</button></div>
+      ${wl.length?wl.map(w=>{const x=prices[w.title.toUpperCase()];const ch=x&&x.c!=null?x.c:null;return`<div class="kv"><span class="tap" data-ledit="${w.id}"><b>${esc(w.title.toUpperCase())}</b>${w.note?`<span class="meta"> · ${esc(w.note)}</span>`:''}</span><span>${x?pxFmt(x):COINS[w.title.toLowerCase()]?'…':`<a href="https://www.tradingview.com/symbols/${encodeURIComponent(w.title.toUpperCase())}/" target="_blank" rel="noopener" class="meta">chart ↗</a>`}${ch!=null?` <span style="color:${ch>=0?'var(--ok)':'var(--red)'}">${ch>=0?'+':''}${ch.toFixed(2)}%</span>`:''}</span></div>`}).join(''):'<p class="mut small">Add symbols like BTC, ETH or AAPL. Crypto prices update live for free. Stocks open their free TradingView chart.</p>'}
+      <div class="row wrap" style="gap:8px;margin-top:10px">${lifeBtn('watch','+ Symbol')}${lifeBtn('trade','+ Trade')}${lifeBtn('rules','My rules')}</div></section>`;
+    h+=`<section class="card"><h2>Trade journal</h2><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;margin:10px 0">
+      <div><b style="font:700 20px Sora;color:${ts.total>=0?'var(--ok)':'var(--red)'}">${ts.total>=0?'+':''}${ts.total.toFixed(2)}</b><div class="meta" style="justify-content:center">Total P/L</div></div>
+      <div><b style="font:700 20px Sora">${ts.win}%</b><div class="meta" style="justify-content:center">Win rate</div></div>
+      <div><b style="font:700 20px Sora">${ts.n}</b><div class="meta" style="justify-content:center">Closed${ts.open?' · '+ts.open+' open':''}</div></div></div>
+      ${list('trade').sort((a,b)=>(b.date||'').localeCompare(a.date||'')).slice(0,15).map(x=>{const pl=tradePL(x);return`<div class="kv tap" data-ledit="${x.id}"><span><b>${esc((x.title||'').toUpperCase())}</b> <span class="meta">${esc(x.side||'long')} · ${esc(fmtDay(x.date))}${x.setup?' · '+esc(x.setup):''}</span></span><span style="color:${pl==null?'var(--mut)':pl>=0?'var(--ok)':'var(--red)'}">${pl==null?'open':(pl>=0?'+':'')+pl.toFixed(2)}</span></div>`}).join('')}</section>`;
+    const rules=(settings().rules||'').split('\n').filter(Boolean);
+    if(rules.length)h+=`<section class="card"><h2>My trading rules</h2><ul style="margin:6px 0 0;padding-left:18px">${rules.map(r=>`<li>${esc(r)}</li>`).join('')}</ul></section>`;
+    h+=`<section class="card"><h2>Learn trading for free</h2><div class="row wrap" style="gap:8px">${linksHtml(TLINKS)}</div><p class="mut small">Mr Avenir tracks prices and your journal. It never trades for you and is not financial advice.</p></section>`;
+  }
+  if(seg==='design'){
+    curPal=curPal||palette();
+    h+=`<section class="card"><div class="row"><h2 class="grow" style="margin:0">Palette</h2><span class="meta">${curPal.mode}</span></div>
+      <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:12px 0">${curPal.colors.map(c=>`<button data-copy="${c}" style="height:74px;border-radius:12px;background:${c};border:1px solid #fff2;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;font:600 10px Inter;color:#fff;text-shadow:0 1px 3px #000">${c}</button>`).join('')}</div>
+      <div class="row wrap" style="gap:8px"><button class="btn sm" data-newpal="1">New palette</button>${['analogous','complementary','triad','mono'].map(m=>`<button class="btn ghost sm" data-newpal="${m}">${m}</button>`).join('')}</div><p class="mut small">Tap a color to copy its hex code.</p></section>`;
+    const fp=FONTS[(new Date().getDate())%FONTS.length];
+    h+=`<section class="card"><h2>Font pairing of the day</h2><div class="kv"><span><b>${esc(fp[0])}</b> + ${esc(fp[1])}</span><span class="meta">${esc(fp[2])}</span></div><button class="btn ghost sm" data-ask="font pairing" style="margin-top:8px">Another pairing</button></section>`;
+    h+=`<section class="card"><h2>Today’s design challenge</h2><p style="margin:6px 0">${esc(DIDEAS[(new Date().getDate()+new Date().getMonth())%DIDEAS.length])}</p></section>`;
+    const pj=list('dproj').sort((a,b)=>(a.deadline||'9').localeCompare(b.deadline||'9'));
+    h+=`<section class="card"><h2>Design projects</h2>${pj.length?pj.map(p=>`<div class="kv tap" data-ledit="${p.id}"><span><b>${esc(p.title)}</b>${p.client?`<span class="meta"> · ${esc(p.client)}</span>`:''}</span><span class="meta">${esc(p.status||'idea')}${p.deadline?' · '+esc(fmtDay(p.deadline)):''}</span></div>`).join(''):'<p class="mut small">Track thumbnails, logos and client work with deadlines.</p>'}
+      <div class="row wrap" style="gap:8px;margin-top:10px">${lifeBtn('dproj','+ Project')}</div></section>`;
+    h+=`<section class="card"><h2>Free design tools</h2><div class="row wrap" style="gap:8px">${linksHtml(DLINKS)}</div></section>`;
+  }
+  if(seg==='learn'){
+    const sk=list('skill').sort((a,b)=>skillDue(a).localeCompare(skillDue(b)));const due=reviewDue();
+    h+=`<section class="card"><h2>Skills I’m learning</h2>${sk.length?sk.map(k=>{const hrs=((+k.mins||0)/60),tg=+k.target||20,p=Math.min(100,Math.round(100*hrs/tg)),dl=daysTo(skillDue(k));
+      return`<div style="margin:12px 0"><div class="row"><span class="grow tap" data-ledit="${k.id}"><b>${esc(k.title)}</b><span class="meta"> · ${hrs.toFixed(1)} of ${tg} h · ${dl<=0?'<span class="gold">practice today</span>':'next in '+dl+' days'}</span></span><button class="btn ${dl<=0?'':'ghost '}sm" data-practice="${k.id}">+30 min</button></div><div class="bar"><i style="width:${p}%"></i></div>${k.link?`<a class="meta" href="${esc(k.link)}" target="_blank" rel="noopener">Open course ↗</a>`:''}</div>`}).join(''):'<p class="mut small">Add skills like Photoshop, trading, editing or English. Log practice and Mr Avenir spaces your sessions so it sticks.</p>'}
+      <div class="row wrap" style="gap:8px;margin-top:10px">${lifeBtn('skill','+ Skill')}${lifeBtn('card','+ Flashcard')}</div></section>`;
+    h+=`<section class="card"><h2>Flashcards</h2>${due.length?`<div id="fc" class="card" style="margin:10px 0;text-align:center;padding:22px"><div class="meta" style="justify-content:center">${esc(due[0].skill||'Review')} · ${due.length} due</div><p style="font:600 18px Sora;margin:10px 0">${esc(due[0].front)}</p><p class="hide" id="fcback" style="color:var(--gold2)">${esc(due[0].back)}</p>
+      <div class="row" style="justify-content:center;gap:8px" id="fcacts"><button class="btn sm" data-fcshow="1">Show answer</button></div><div class="row hide" style="justify-content:center;gap:8px" id="fcgrade"><button class="btn ghost sm" data-fcgrade="0" data-id="${due[0].id}">Again</button><button class="btn sm" data-fcgrade="1" data-id="${due[0].id}">Got it</button></div></div>`:`<p class="mut small">${list('card').length?'All caught up. Come back tomorrow.':'Make cards for anything you want to remember: shortcuts, terms, vocabulary.'}</p>`}</section>`;
+    const bs=list('book').sort((a,b)=>({reading:0,want:1,done:2}[a.status]-{reading:0,want:1,done:2}[b.status]));
+    h+=`<section class="card"><h2>Books and courses</h2>${bs.length?bs.map(b=>`<div class="kv tap" data-ledit="${b.id}"><span><b>${esc(b.title)}</b>${b.author?`<span class="meta"> · ${esc(b.author)}</span>`:''}</span><span class="meta">${b.status==='done'?'finished ✓':b.status==='reading'?(+b.progress||0)+'%':'to read'}</span></div>`).join(''):''}<div class="row wrap" style="gap:8px;margin-top:10px">${lifeBtn('book','+ Book or course')}</div></section>`;
+  }
+  if(seg==='travel'){
+    const tr=list('trip').sort((a,b)=>(a.date||'9').localeCompare(b.date||'9'));
+    h+=`<section class="card"><h2>Trips</h2>${tr.length?tr.map(x=>{const dl=x.date?daysTo(x.date):null,pk=x.packing||[];return`<div style="margin:10px 0"><div class="kv tap" data-ledit="${x.id}"><span><b>✈️ ${esc(x.title)}</b></span><span class="meta">${dl==null?'':dl>0?'in '+dl+' days':dl===0?'today!':'done'}</span></div>
+      ${pk.length?`<div class="list">${pk.map((p,i)=>`<div class="item${p.done?' done':''}"><button class="chk-hit" data-pack="${x.id}" data-i="${i}" aria-label="Toggle"><span class="chk${p.done?' on':''}"></span></button><div class="t">${esc(p.t)}</div></div>`).join('')}</div>`:''}</div>`}).join(''):'<p class="mut small">Say “trip to Paris on January 5” and I’ll build a packing list.</p>'}
+      <div class="row wrap" style="gap:8px;margin-top:10px">${lifeBtn('trip','+ Trip')}</div></section>`;
+  }
+  return h}
+function editWatch(w){w=w||{id:uid('w'),kind:'watch'};form('Watchlist symbol',[{k:'title',label:'Symbol',ph:'BTC, ETH, AAPL, EURUSD…'},{k:'note',label:'Note',ph:'Why you watch it'}],w,o=>{o.title=o.title.toUpperCase();saveForm(o);loadPrices([o.title]).then(render).catch(()=>{})},'Symbol')}
+function editTrade(x){x=x||{id:uid('tr'),kind:'trade',side:'long',date:today()};
+  form('Trade',[{k:'title',label:'Symbol'},{k:'side',label:'Direction',type:'select',opts:[['long','Long (buy)'],['short','Short (sell)']]},{k:'entry',label:'Entry price',type:'number'},{k:'exit',label:'Exit price (empty if still open)',type:'number'},{k:'size',label:'Size (units)',type:'number'},{k:'setup',label:'Setup',ph:'Breakout, support bounce…'},{k:'date',label:'Date',type:'date'},{k:'notes',label:'What I learned',type:'textarea',ph:'Did I follow my rules? How did I feel?'}],x,o=>{o.title=(o.title||'').toUpperCase();saveForm(o)},'Trade')}
+function editRules(){const st=settings();openSheet(`<h2>My trading rules</h2>${field({k:'rules',label:'One rule per line',type:'textarea',ph:'Never risk more than 1% per trade\nAlways set a stop loss\nNo trading when tired or angry'},st.rules||'')}<div class="acts"><button class="btn grow" data-act="save">Save</button><button class="btn ghost" data-act="close">Cancel</button></div>`,()=>{put({...settings(),rules:$('f_rules').value},1);closeSheet();render()})}
+function editDproj(p){p=p||{id:uid('dp'),kind:'dproj',status:'idea'};form('Design project',[{k:'title',label:'Project'},{k:'client',label:'Client or channel'},{k:'status',label:'Status',type:'select',opts:[['idea','Idea'],['brief','Brief'],['designing','Designing'],['review','In review'],['done','Done']]},{k:'deadline',label:'Deadline',type:'date'},{k:'brief',label:'Brief',type:'textarea',ph:'Goal, size, colors, references…'}],p,saveForm,'Project')}
+function editSkill(k){k=k||{id:uid('sk'),kind:'skill',mins:0,target:'20',next:today(),step:0};form('Skill',[{k:'title',label:'Skill',ph:'Photoshop, trading, video editing…'},{k:'why',label:'Why I’m learning it'},{k:'target',label:'Goal in hours',type:'number'},{k:'link',label:'Course link (optional)',type:'url'}],k,saveForm,'Skill')}
+function editCard(c){c=c||{id:uid('fc'),kind:'card',box:0,due:today()};form('Flashcard',[{k:'front',label:'Question'},{k:'back',label:'Answer'},{k:'skill',label:'Topic',ph:'Photoshop shortcuts…'}],c,saveForm,'Card')}
+function practice(k,mins){const step=Math.min(BOX.length-1,(+k.step||0)+1);put({...k,mins:(+k.mins||0)+mins,step,last:today(),next:addDays(today(),BOX[step])},1)}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.lnew==='watch')editWatch();else if(d.lnew==='trade')editTrade();else if(d.lnew==='rules')editRules();else if(d.lnew==='dproj')editDproj();else if(d.lnew==='skill')editSkill();else if(d.lnew==='card')editCard();
+  else if(d.pxrefresh){loadPrices(list('watch').map(w=>w.title)).then(()=>{render();toast('Prices updated')}).catch(()=>toast('Couldn’t reach the price service.'))}
+  else if(d.newpal){curPal=palette(d.newpal==='1'?null:d.newpal);render()}
+  else if(d.copy){navigator.clipboard?.writeText(d.copy).then(()=>toast(d.copy+' copied'),()=>{})}
+  else if(d.practice){const k=get(d.practice);if(k){practice(k,30);render();toast('Logged 30 min of '+k.title)}}
+  else if(d.fcshow){$('fcback').classList.remove('hide');$('fcacts').classList.add('hide');$('fcgrade').classList.remove('hide')}
+  else if(d.fcgrade!=null&&d.id){const c=get(d.id);if(c){const box=d.fcgrade==='1'?Math.min(BOX.length-1,(+c.box||0)+1):0;put({...c,box,due:addDays(today(),d.fcgrade==='1'?BOX[box]:0)})}}
+});
+function lifeEdit2(o){({watch:editWatch,trade:editTrade,dproj:editDproj,skill:editSkill,card:editCard}[o.kind]||(()=>{}))(o)}
+function extraAnswer(s,l){let m;const t=today();
+  if((m=l.match(/(?:price of|how much is|what'?s|check)\s+([a-z]{2,10})(?:\s+(?:price|at|trading at|worth))?\??$/))&&COINS[m[1]]||(m=l.match(/^([a-z]{2,10})\s+price\??$/))&&COINS[m[1]]){const sy=m[1].toUpperCase();
+    return loadPrices([sy]).then(()=>{const x=prices[sy];return x?`**${sy}** is at **${pxFmt(x)}**${x.c!=null?`, ${x.c>=0?'up':'down'} ${Math.abs(x.c).toFixed(2)}% in 24 hours`:''}. (Not financial advice.)`:`I couldn’t get a price for ${sy}.`}).catch(()=>'I couldn’t reach the price service right now.')}
+  if((m=l.match(/^(?:add|watch)\s+([a-z0-9.]{1,12})\s+to\s+(?:my\s+)?watch ?list$/))){const o={id:uid('w'),kind:'watch',title:m[1].toUpperCase()};put(o,1);did.push('Watching '+o.title);return`Added **${o.title}** to your watchlist.${COINS[m[1]]?' I’ll show its live price.':' You can open its free chart from the Trading tab.'}`}
+  if(/\b(watch ?list|my (crypto|coins|market))\b/.test(l)){const wl=list('watch');if(!wl.length)return'Your watchlist is empty. Say “add BTC to my watchlist”.';
+    return loadPrices(wl.map(w=>w.title)).catch(()=>prices).then(()=>'Your watchlist:\n\n'+wl.map(w=>{const x=prices[w.title.toUpperCase()];return`- ${w.title.toUpperCase()}: ${x?pxFmt(x)+(x.c!=null?` (${x.c>=0?'+':''}${x.c.toFixed(2)}%)`:''):'chart in the Trading tab'}`}).join('\n')+'\n\n(Not financial advice.)')}
+  if((m=l.match(/^(?:log|journal|record)\s+(?:a\s+)?trade\s*:?\s+([a-z0-9.]+)\s+(long|short|buy|sell)\s+(?:at\s+)?(\d+(?:\.\d+)?)(?:\s+(?:exit|out|closed? at|to)?\s*(\d+(?:\.\d+)?))?(?:\s+(?:size|x|qty)?\s*(\d+(?:\.\d+)?))?/))){
+    const o={id:uid('tr'),kind:'trade',title:m[1].toUpperCase(),side:/short|sell/.test(m[2])?'short':'long',entry:m[3],exit:m[4]||'',size:m[5]||'1',date:t};put(o,1);did.push('Trade: '+o.title);const pl=tradePL(o);
+    return`Logged a ${o.side} trade on **${o.title}** at ${o.entry}${o.exit?`, closed at ${o.exit}: **${pl>=0?'+':''}${pl.toFixed(2)}**`:' (still open)'}. Add what you learned in the journal.`}
+  if(/\b(trading|trade) (stats|statistics|performance|journal|summary)\b|\bmy trades\b|\bwin rate\b/.test(l)){const ts=tradeStats();return ts.n||ts.open?`Closed trades: **${ts.n}**, win rate **${ts.win}%**, total P/L **${ts.total>=0?'+':''}${ts.total.toFixed(2)}**. Average win ${ts.avgW.toFixed(2)}, average loss ${ts.avgL.toFixed(2)}.${ts.open?` ${ts.open} still open.`:''}${ts.n>=5&&ts.win<40?'\n\nYour win rate is low. Review your rules and cut losers faster.':''}`:'No trades logged yet. Say “log trade BTC long 42000 43500 0.1”.'}
+  if(/\b(trading rules|my rules)\b/.test(l)){const r=(settings().rules||'').split('\n').filter(Boolean);return r.length?'Your rules:\n\n'+r.map(x=>'- '+x).join('\n'):'You haven’t written trading rules yet. Add them in Life, Trading.'}
+  if(/\b(colou?r palette|give me (a )?palette|palette)\b/.test(l)){curPal=palette();return`Here’s a ${curPal.mode} palette: **${curPal.colors.join(', ')}**. Open Life, Design to see and copy it.`}
+  if(/\bfont (pairing|pair|combo|combination)s?\b/.test(l)){const f=pick(FONTS);return`Try **${f[0]}** for headings with **${f[1]}** for body text. It feels ${f[2]}. Both are free on Google Fonts.`}
+  if(/\b(design (idea|challenge|prompt)|inspire my design|what should i design)\b/.test(l))return'Design challenge: '+pick(DIDEAS);
+  if((m=s.match(/^(?:new|add)\s+design\s+project\s*:?\s+(.+)$/i))){const w=parseWhen(m[1]);const o={id:uid('dp'),kind:'dproj',title:cap(w.rest),status:'idea',deadline:w.date||''};put(o,1);did.push('Design project: '+o.title);return`New design project: **${o.title}**${o.date?'':''}${w.date?', due '+fmtDay(w.date):''}.`}
+  if((m=s.match(/^(?:i\s+)?(?:want to\s+|need to\s+)?learn\s+(.+)$/i))&&!/^learn(ing)? (hub|list)/i.test(s)){const o={id:uid('sk'),kind:'skill',title:cap(m[1]),mins:0,target:'20',next:t,step:0};put(o,1);did.push('New skill: '+o.title);return`Added **${o.title}** to your skills. 20 focused hours gets you surprisingly far. Say “practiced ${o.title.toLowerCase()} 30 minutes” after each session.`}
+  if((m=l.match(/^(?:i\s+)?(?:practiced|practised|studied|learned|trained)\s+(.+?)\s+(?:for\s+)?(\d+)\s*(min|mins|minutes|h|hr|hrs|hours?)$/))){const k=best(list('skill'),m[1]);const mins=/^h/.test(m[3])?+m[2]*60:+m[2];
+    if(k){practice(k,mins);const k2=get(k.id);did.push('Practice: '+k.title);return`Logged **${mins} min** of ${k.title}. Total ${((+k2.mins||0)/60).toFixed(1)} h. Next session: ${fmtDay(k2.next)}.`}}
+  if(/\bwhat should i (practice|practise|study|learn)\b|\b(my skills|learning progress)\b/.test(l)){const due=list('skill').filter(k=>daysTo(skillDue(k))<=0);const fc=reviewDue().length;
+    return(due.length?'Practice today:\n\n'+due.map(k=>`- ${k.title} (${((+k.mins||0)/60).toFixed(1)} h so far)`).join('\n'):'No practice due today.')+(fc?`\n\nYou also have ${fc} flashcard${fc>1?'s':''} to review in Life, Learn.`:'')}
+  if((m=s.match(/^flashcard\s*:?\s*(.+?)\s*(?:::|=|\|)\s*(.+)$/i))){put({id:uid('fc'),kind:'card',front:m[1],back:m[2],box:0,due:t},1);did.push('Flashcard');return`Flashcard saved. Review it in Life, Learn.`}
+  return null}
+function extraBriefLines(){const out=[];const sk=list('skill').filter(k=>daysTo(skillDue(k))<=0);if(sk.length)out.push('**Practice**: '+sk.map(k=>k.title).join(', ')+'.');
+  const fc=reviewDue().length;if(fc)out.push(`**Flashcards**: ${fc} to review.`);
+  const dp=list('dproj').filter(p=>p.status!=='done'&&p.deadline&&daysTo(p.deadline)<=2&&daysTo(p.deadline)>=0);if(dp.length)out.push('**Design deadlines**: '+dp.map(p=>`${p.title} ${fmtDay(p.deadline).toLowerCase()}`).join(', ')+'.');return out}
+TOOLS.push({name:'log_trade',description:'Record a trade in the trading journal (not financial advice).',inputSchema:{type:'object',properties:{symbol:{type:'string'},side:{type:'string',enum:['long','short']},entry:{type:'number'},exit:{type:'number'},size:{type:'number'},setup:{type:'string'},notes:{type:'string'}},required:['symbol','side','entry']},
+  execute(i){put({id:uid('tr'),kind:'trade',title:String(i.symbol).toUpperCase(),side:i.side,entry:String(i.entry),exit:i.exit!=null?String(i.exit):'',size:String(i.size||1),setup:i.setup||'',notes:i.notes||'',date:today()},1);did.push('Trade: '+i.symbol);return{ok:true}}},
+ {name:'add_skill',description:'Add a skill to learn, or log practice minutes on an existing one.',inputSchema:{type:'object',properties:{skill:{type:'string'},practice_minutes:{type:'number'},target_hours:{type:'number'}},required:['skill']},
+  execute(i){let k=best(list('skill'),i.skill);if(!k){k={id:uid('sk'),kind:'skill',title:i.skill,mins:0,target:String(i.target_hours||20),next:today(),step:0};put(k,1)}if(i.practice_minutes)practice(get(k.id),+i.practice_minutes);did.push('Skill: '+i.skill);return{ok:true}}},
+ {name:'add_flashcard',description:'Create a spaced-repetition flashcard.',inputSchema:{type:'object',properties:{front:{type:'string'},back:{type:'string'},topic:{type:'string'}},required:['front','back']},
+  execute(i){put({id:uid('fc'),kind:'card',front:i.front,back:i.back,skill:i.topic||'',box:0,due:today()},1);did.push('Flashcard');return{ok:true}}});
+
+/* ---------- JARVIS skills: weather, news, knowledge, math, conversions, timers, translate, status ---------- */
+const WK='mr-avenir.wx',TK='mr-avenir.timers';
+const WXC={0:'clear skies',1:'mostly clear',2:'partly cloudy',3:'overcast',45:'fog',48:'freezing fog',51:'light drizzle',53:'drizzle',55:'heavy drizzle',61:'light rain',63:'rain',65:'heavy rain',66:'freezing rain',67:'freezing rain',71:'light snow',73:'snow',75:'heavy snow',77:'snow grains',80:'rain showers',81:'rain showers',82:'violent showers',85:'snow showers',86:'snow showers',95:'thunderstorms',96:'thunderstorms with hail',99:'thunderstorms with hail'};
+const FAH=/^en-US/i.test(navigator.language||'');
+async function jget(u){const r=await fetch(u);if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}
+function geo(){return new Promise((res,rej)=>{if(!navigator.geolocation)return rej(new Error('no geo'));navigator.geolocation.getCurrentPosition(p=>res({lat:p.coords.latitude,lon:p.coords.longitude,name:''}),rej,{timeout:9000,maximumAge:3600000})})}
+async function place(){const c=(settings().city||'').trim();
+  if(c){const g=await jget('https://geocoding-api.open-meteo.com/v1/search?count=1&name='+encodeURIComponent(c));const r=g.results&&g.results[0];if(!r)throw new Error('city');return{lat:r.latitude,lon:r.longitude,name:r.name}}
+  return geo()}
+async function weather(force){
+  try{const c=JSON.parse(localStorage.getItem(WK)||'null');if(c&&!force&&Date.now()-c.t<30*60000)return c}catch(_){}
+  const p=await place();const u=FAH?'&temperature_unit=fahrenheit&wind_speed_unit=mph':'';
+  const j=await jget(`https://api.open-meteo.com/v1/forecast?latitude=${p.lat}&longitude=${p.lon}&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,relative_humidity_2m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset&timezone=auto&forecast_days=3${u}`);
+  const w={t:Date.now(),name:p.name,unit:FAH?'°F':'°C',now:Math.round(j.current.temperature_2m),feels:Math.round(j.current.apparent_temperature),code:j.current.weather_code,wind:Math.round(j.current.wind_speed_10m),hum:j.current.relative_humidity_2m,
+    days:j.daily.time.map((d,i)=>({d,code:j.daily.weather_code[i],hi:Math.round(j.daily.temperature_2m_max[i]),lo:Math.round(j.daily.temperature_2m_min[i]),rain:j.daily.precipitation_probability_max[i],rise:j.daily.sunrise[i],set:j.daily.sunset[i]}))};
+  try{localStorage.setItem(WK,JSON.stringify(w))}catch(_){}return w}
+function wxCached(){try{const c=JSON.parse(localStorage.getItem(WK)||'null');return c&&Date.now()-c.t<6*3600000?c:null}catch(_){return null}}
+function weatherLine(w){w=w||wxCached();if(!w)return'';const d=w.days[0];return`${w.now}${w.unit} and ${WXC[w.code]||'mixed'}${w.name?' in '+w.name:''}, high ${d.hi}${w.unit}, low ${d.lo}${w.unit}${d.rain>=40?`, ${d.rain}% chance of rain, take an umbrella`:''}.`}
+function weatherText(w,day){if(day==='tomorrow'&&w.days[1]){const d=w.days[1];return`Tomorrow${w.name?' in '+w.name:''}: ${WXC[d.code]||'mixed'}, high ${d.hi}${w.unit}, low ${d.lo}${w.unit}, ${d.rain}% chance of rain.`}
+  return`Right now${w.name?' in '+w.name:''}: **${w.now}${w.unit}**, ${WXC[w.code]||'mixed'}, feels like ${w.feels}${w.unit}, wind ${w.wind} ${FAH?'mph':'km/h'}, humidity ${w.hum}%.\n\nToday: high ${w.days[0].hi}${w.unit}, low ${w.days[0].lo}${w.unit}, ${w.days[0].rain}% chance of rain. Sunset at ${new Date(w.days[0].set).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})}.`}
+async function news(){const n=new Date();const j=await jget(`https://en.wikipedia.org/api/rest_v1/feed/featured/${n.getFullYear()}/${pad(n.getMonth()+1)}/${pad(n.getDate())}`);
+  const items=(j.news||[]).slice(0,5).map(x=>String(x.story||'').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim()).filter(Boolean);
+  const otd=(j.onthisday||[])[0];
+  return(items.length?'Here are today’s world headlines:\n\n'+items.map(x=>'- '+x).join('\n'):'I couldn’t find headlines right now.')+(otd?`\n\nOn this day in ${otd.year}: ${otd.text}`:'')}
+async function wiki(q){const s=await jget('https://en.wikipedia.org/w/api.php?origin=*&action=opensearch&limit=1&namespace=0&format=json&search='+encodeURIComponent(q));
+  const title=s[1]&&s[1][0];if(!title)return`I couldn’t find anything on “${q}”.`;
+  const j=await jget('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(title.replace(/ /g,'_')));
+  const ex=(j.extract||'').split(/(?<=\.)\s/).slice(0,3).join(' ');return`**${j.title}**: ${ex}\n\n(Source: Wikipedia)`}
+async function define(w){const j=await jget('https://api.dictionaryapi.dev/api/v2/entries/en/'+encodeURIComponent(w));const e=j[0];const ms=(e.meanings||[]).slice(0,2);
+  return`**${e.word}**${e.phonetic?' '+e.phonetic:''}\n\n`+ms.map(m=>`- (${m.partOfSpeech}) ${m.definitions[0].definition}`).join('\n')}
+const LANGS={english:'en',french:'fr',spanish:'es',german:'de',italian:'it',portuguese:'pt',creole:'ht','haitian creole':'ht','haitian':'ht',arabic:'ar',chinese:'zh',japanese:'ja',russian:'ru',dutch:'nl',korean:'ko',hindi:'hi',turkish:'tr',swahili:'sw',polish:'pl',greek:'el'};
+async function translate(text,lang){const to=LANGS[lang.toLowerCase()]||lang.toLowerCase().slice(0,2);const from=/[àâçéèêëîïôûùüœ]/i.test(text)?'fr':'en';
+  const j=await jget(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${from==='fr'&&to==='fr'?'en':from}|${to}`);return`In ${cap(lang)}: **${j.responseData.translatedText}**`}
+async function fx(amt,a,b){const j=await jget('https://open.er-api.com/v6/latest/'+a.toUpperCase());const r=j.rates&&j.rates[b.toUpperCase()];if(!r)throw new Error('rate');
+  return`${amt} ${a.toUpperCase()} is about **${(amt*r).toLocaleString(undefined,{maximumFractionDigits:2})} ${b.toUpperCase()}** (rate ${r.toFixed(4)}).`}
+/* math */
+function calc(expr){let e=expr.toLowerCase().replace(/[×x]/g,'*').replace(/÷/g,'/').replace(/\bplus\b/g,'+').replace(/\bminus\b/g,'-').replace(/\b(times|multiplied by)\b/g,'*').replace(/\b(divided by|over)\b/g,'/').replace(/\bsquared\b/g,'**2').replace(/\bcubed\b/g,'**3').replace(/\bto the power of\b|\^/g,'**').replace(/,/g,'').replace(/=\s*$/,'');
+  let m;if((m=e.match(/^\s*(\d+(?:\.\d+)?)\s*%\s*of\s*(\d+(?:\.\d+)?)\s*$/)))return+m[1]/100*+m[2];
+  if((m=e.match(/^\s*square root of\s*(\d+(?:\.\d+)?)\s*$/)))return Math.sqrt(+m[1]);
+  e=e.replace(/(\d+(?:\.\d+)?)\s*%/g,'($1/100)');if(!/^[\d\s+\-*/().]+$/.test(e)||!/\d/.test(e)||!/[+\-*/]/.test(e))return null;
+  try{const v=Function('"use strict";return('+e+')')();return Number.isFinite(v)?v:null}catch(_){return null}}
+const UNITS={km:['len',1000],kilometer:['len',1000],kilometers:['len',1000],m:['len',1],meter:['len',1],meters:['len',1],cm:['len',.01],centimeters:['len',.01],mm:['len',.001],mi:['len',1609.344],mile:['len',1609.344],miles:['len',1609.344],ft:['len',.3048],foot:['len',.3048],feet:['len',.3048],in:['len',.0254],inch:['len',.0254],inches:['len',.0254],yd:['len',.9144],yards:['len',.9144],
+  kg:['mass',1],kilo:['mass',1],kilos:['mass',1],kilograms:['mass',1],g:['mass',.001],grams:['mass',.001],lb:['mass',.45359237],lbs:['mass',.45359237],pound:['mass',.45359237],pounds:['mass',.45359237],oz:['mass',.0283495],ounces:['mass',.0283495],
+  l:['vol',1],liter:['vol',1],liters:['vol',1],litres:['vol',1],ml:['vol',.001],gallon:['vol',3.78541],gallons:['vol',3.78541],gal:['vol',3.78541],cup:['vol',.24],cups:['vol',.24],
+  c:['temp'],celsius:['temp'],f:['temp'],fahrenheit:['temp']};
+function convert(n,a,b){a=a.toLowerCase().replace(/^°/,'');b=b.toLowerCase().replace(/^°/,'');const A=UNITS[a],B=UNITS[b];if(!A||!B||A[0]!==B[0])return null;
+  let v;if(A[0]==='temp'){const fa=/^f/.test(a),fb=/^f/.test(b);v=fa===fb?n:fa?(n-32)*5/9:n*9/5+32}else v=n*A[1]/B[1];
+  return`${n} ${a} is **${(+v.toFixed(3)).toLocaleString()} ${b}**.`}
+/* timers */
+let timers=[];try{timers=JSON.parse(localStorage.getItem(TK)||'[]').filter(x=>x.at>Date.now()-60000)}catch(_){}
+const saveT=()=>{try{localStorage.setItem(TK,JSON.stringify(timers))}catch(_){}};
+function addTimer(ms,label,alarm){const x={id:uid('tm'),at:Date.now()+ms,label:label||(alarm?'Alarm':'Timer'),alarm:!!alarm};timers.push(x);saveT();if(S.route==='home')render();return x}
+function fmtLeft(ms){ms=Math.max(0,ms);const s=Math.round(ms/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60),ss=s%60;return h?`${h}:${pad(m)}:${pad(ss)}`:`${m}:${pad(ss)}`}
+function timersCard(){if(!timers.length)return'';return`<section class="card"><h2>Timers</h2>${timers.map(x=>`<div class="kv"><span>${x.alarm?'⏰':'⏱'} <b>${esc(x.label)}</b>${x.alarm?`<span class="meta"> · ${new Date(x.at).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})}</span>`:''}</span><span class="row" style="gap:8px"><b data-tleft="${x.id}" class="gold">${fmtLeft(x.at-Date.now())}</b><button class="btn ghost sm" data-tcancel="${x.id}">Cancel</button></span></div>`).join('')}</section>`}
+setInterval(()=>{const now=Date.now();
+  document.querySelectorAll('[data-tleft]').forEach(el=>{const x=timers.find(y=>y.id===el.dataset.tleft);if(x)el.textContent=fmtLeft(x.at-now)});
+  const fired=timers.filter(x=>x.at<=now);if(!fired.length)return;timers=timers.filter(x=>x.at>now);saveT();
+  for(const x of fired){const msg=x.alarm?`${x.label}. It’s ${new Date().toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})}.`:`Your ${x.label.toLowerCase()==='timer'?'timer':x.label+' timer'} is done.`;
+    chime(true);setTimeout(()=>chime(true),700);setTimeout(()=>chime(true),1400);buzz();toast('⏰ '+msg);notify('Mr Avenir',msg);if(tts)setTimeout(()=>tts.speak(msg,vopt()).catch(()=>{}),1600)}
+  if(S.route==='home'&&!busyField())render()},1000);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-tcancel]');if(!b)return;timers=timers.filter(x=>x.id!==b.dataset.tcancel);saveT();render()});
+function durMs(n,u){n=+n||({a:1,an:1,one:1,two:2,three:3,five:5,ten:10,fifteen:15,twenty:20,thirty:30}[String(n).toLowerCase()]||1);return n*(/^h/i.test(u)?3600000:/^s/i.test(u)?1000:60000)}
+async function status(){let st='';try{const e=await navigator.storage?.estimate?.();if(e)st=`${(e.usage/1048576).toFixed(1)} MB used`}catch(_){}
+  const w=wxCached();return`**Systems report**\n\n- Network: ${navigator.onLine?'online':'offline (I still work)'}\n- Assistant: ${apiKey()?'Claude AI connected':'built-in, free and offline'}\n- Voice: ${tts?'speech ready':'no speech'}${dict?', listening ready':', keyboard dictation only'}\n- Autopilot: ${aset('auto')==='act'?'acting on its own':aset('auto')==='suggest'?'suggesting':'off'}${aset('confirm')?', asks before changes':''}\n- Memory: ${S.items.size} items saved on this device${st?' ('+st+')':''}\n- Timers running: ${timers.length}\n- Weather: ${w?weatherLine(w):'not loaded yet'}\n\nAll systems nominal.`}
+const QUOTES=['The secret of getting ahead is getting started. (Mark Twain)','Discipline is choosing between what you want now and what you want most. (Abraham Lincoln, attributed)','Small daily improvements are the key to staggering long-term results.','Do the hard thing first. The rest of the day gets lighter.','You don’t have to be great to start, but you have to start to be great. (Zig Ziglar)','Action is the foundational key to all success. (Pablo Picasso)','Focus on being productive instead of busy. (Tim Ferriss)','What gets measured gets managed. (Peter Drucker, attributed)'];
+const JOKES=['I would tell you a UDP joke, but you might not get it.','I asked my calendar for a break. It gave me a meeting about breaks.','Why did the scarecrow get promoted? He was outstanding in his field.','I’m reading a book on anti-gravity. It’s impossible to put down.','Parallel lines have so much in common. It’s a shame they’ll never meet.'];
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+function jarvisAnswer(s,l){let m;
+  const net=(p,fail)=>p.catch(()=>navigator.onLine===false?'I need an internet connection for that one. Everything else still works offline.':fail);
+  if(/\b(weather|temperature|forecast|will it rain|is it (cold|hot|raining)|umbrella)\b/.test(l)){const day=/tomorrow/.test(l)?'tomorrow':'';
+    return net(weather(true).then(w=>{refreshWxLine();return weatherText(w,day)}),'I couldn’t get your location. Allow location for Safari, or type your city in Settings, Assistant brain.')}
+  if(/\b(news|headlines|what'?s happening in the world|current events)\b/.test(l))return net(news(),'I couldn’t reach the news right now.');
+  if((m=l.match(/^(?:what is|what's|calculate|calc|compute|how much is)?\s*([\d\s+\-*/x×÷().,%^]+|.*\b(?:plus|minus|times|divided by|squared|cubed|percent|% of|square root of)\b.*)\??$/))){const e=m[1].replace(/percent/g,'%');const v=calc(e);if(v!=null)return`${e.trim()} = **${(+v.toFixed(6)).toLocaleString()}**`}
+  if((m=l.match(/^(?:convert\s+)?(\d+(?:[.,]\d+)?)\s*([a-z°]+)\s+(?:to|in|into)\s+([a-z°]+)\??$/))){const n=num(m[1]);const u=convert(n,m[2],m[3]);if(u)return u;
+    if(/^[a-z]{3}$/.test(m[2])&&/^[a-z]{3}$/.test(m[3]))return net(fx(n,m[2],m[3]),'I couldn’t get exchange rates right now.')}
+  if((m=l.match(/^(?:set\s+(?:a|an|the)?\s*)?timer\s+(?:for\s+)?(\d+|a|an|one|two|three|five|ten|fifteen|twenty|thirty)\s*(seconds?|secs?|minutes?|mins?|hours?|hrs?)(?:\s+(?:for|called|named)\s+(.+))?$/))||(m=l.match(/^(?:set\s+(?:a|an)\s+)?(\d+|a|an|one|two|three|five|ten|fifteen|twenty|thirty)\s*(seconds?|secs?|minutes?|mins?|hours?|hrs?)\s+timer(?:\s+(?:for|called|named)\s+(.+))?$/))){
+    const ms=durMs(m[1],m[2]);const x=addTimer(ms,m[3]?cap(m[3]):'Timer');did.push('Timer '+fmtLeft(ms));return`Timer set for **${fmtLeft(ms)}**${m[3]?' ('+cap(m[3])+')':''}. Keep Mr Avenir open and I’ll call you when it’s done.`}
+  if((m=l.match(/^(?:set\s+(?:an\s+)?alarm|alarm|wake me(?: up)?)\s+(?:for\s+|at\s+)?(.+)$/))){const w=parseWhen('at '+m[1].replace(/^at\s+/,''));if(w.time){const d=w.date||today();let at=pd(d);const[h,mi]=w.time.split(':').map(Number);at.setHours(h,mi,0,0);if(at<new Date())at=new Date(at.getTime()+864e5);
+    addTimer(at-Date.now(),/wake/.test(l)?'Good morning, time to wake up':'Alarm',true);did.push('Alarm '+fmtTime(w.time));return`Alarm set for **${at.toLocaleString(undefined,{weekday:'short',hour:'numeric',minute:'2-digit'})}**. It rings while Mr Avenir is open. For a guaranteed wake-up, also set one in the iPhone Clock app.`}}
+  if(/^(cancel|stop|clear)\s+(the\s+|my\s+|all\s+)?(timers?|alarms?)\b/.test(l)){const n=timers.length;timers=[];saveT();render();return n?`Cancelled ${n} timer${n>1?'s':''}.`:'No timers running.'}
+  if(/\b(how (long|much time) (is )?left|time left|my timers?)\b/.test(l))return timers.length?timers.map(x=>`- ${x.label}: ${fmtLeft(x.at-Date.now())} left`).join('\n'):'No timers running.';
+  if((m=s.match(/^translate\s+(.+?)\s+(?:to|into|in)\s+([a-z ]+)$/i))||(m=s.match(/^how do (?:you|i) say\s+(.+?)\s+in\s+([a-z ]+)\??$/i)))return net(translate(m[1].replace(/^["“]|["”]$/g,''),m[2].trim()),'I couldn’t reach the translator right now.');
+  if((m=l.match(/^(?:define|definition of|what does)\s+([a-z'-]+)(?:\s+mean)?\??$/)))return net(define(m[1]),`I couldn’t find a definition for “${m[1]}”.`);
+  if(/\b(system(s)? (status|report|check)|status report|diagnostics?|run diagnostics)\b/.test(l))return status();
+  if(/\b(motivate me|motivation|inspire me|quote)\b/.test(l))return pick(QUOTES);
+  if(/\b(tell me a joke|joke|make me laugh)\b/.test(l))return pick(JOKES);
+  if(/\bflip a coin\b/.test(l))return Math.random()<.5?'Heads.':'Tails.';
+  if((m=l.match(/\broll (?:a |the )?(?:dice|die)(?: (\d+))?/)))return`You rolled a **${1+Math.floor(Math.random()*6)}**.`;
+  if((m=l.match(/\bpick a (?:random )?number(?: between (\d+) and (\d+))?/))){const a=+m[1]||1,b=+m[2]||100;return`**${a+Math.floor(Math.random()*(b-a+1))}**.`}
+  if(/^(who are you|what are you|what'?s your name|introduce yourself)/.test(l))return`I’m Mr Avenir, your personal chief of staff. I run your tasks, calendar, money, health, people and home, I brief you each day, and I work for free, offline, right here on your phone.`;
+  if((m=s.match(/^(?:who (?:is|was|are|were)|tell me about|what (?:is|are|was|were) (?:a |an |the )?|search (?:for )?|look up |wiki(?:pedia)? )\s*(.+?)\??$/i))&&!/^(on|happening|up|the (time|date)|time|date|my|for|left|pending|open|today|tomorrow|next|it)\b/i.test(m[1]))return net(wiki(m[1]),'I couldn’t reach my knowledge source right now.');
+  return null}
+let wxLine='';function refreshWxLine(){wxLine=weatherLine()}
+function warmWeather(){if(navigator.onLine===false)return;weather(false).then(()=>{refreshWxLine();if(S.route==='home'&&!busyField())render()}).catch(()=>{})}
 
 /* Claude API (optional, paid by the user's own key) */
 const API_TOOLS=TOOLS.map(t=>({name:t.name,description:t.description,input_schema:t.inputSchema}));
@@ -941,6 +1386,8 @@ function brief(){
   if(gl)lines.push(`**Goal in focus**: ${gl.title}, ${goalPct(gl)}% done, target ${fmtDay(gl.target)}.`);
   const tm=list('event').filter(e=>e.date===addDays(t,1)).length;
   if(tm)lines.push(`Tomorrow you have ${tm} event${tm>1?'s':''}.`);
+  if(wxLine||weatherLine())lines.splice(1,0,'**Weather**: '+(wxLine||weatherLine()));
+  lines.push(...lifeBriefLines(),...extraBriefLines());
   lines.push(over.length?'My advice: clear one overdue item first, it will lighten everything else.':pr.length?`My advice: start with “${pr[0].title}”.`:'A light day. A good moment to move a goal forward.');
   return lines.join('\n\n');
 }
@@ -1009,7 +1456,26 @@ const HELP=`I’m the free built-in Mr Avenir. I work offline. Try:\n
 - **New habit** read 10 pages · **did** read 10 pages
 - **New goal** run a 10k by March 1 (milestones after “:” separated by “;”)
 - **New project** YouTube channel
-- **My tasks**, **my goals**, **my habits**\n
+- **My tasks**, **my goals**, **my habits**
+
+**Life**
+- **Spent** 12 on lunch · **earned** 500 · **budget** 1500 · **bill** rent 800 on the 1st · **paid** rent · **how much did I spend**
+- **Drank** 2 glasses of water · **slept** 7 hours · **ran** 30 minutes · **weight** 72 · **my health**
+- **Add** milk and eggs **to my shopping list** · **got** milk · **dinner tomorrow** pasta
+- **Sarah’s birthday is** March 3 · **called** Sarah · **keep in touch with** mum every week · **birthdays**
+- **Chore** vacuum every week · **did** vacuum · **chores** · **trip to** Paris on Jan 5
+
+**Trading, design and learning**
+- **Price of** BTC · **add** ETH **to my watchlist** · **log trade** BTC long 42000 43500 0.1 · **trading stats** · **my rules**
+- **Give me a palette** · **font pairing** · **design challenge** · **new design project** logo for Sam
+- **I want to learn** Photoshop · **practiced** Photoshop 30 minutes · **what should I practice** · **flashcard** Undo :: Cmd+Z
+
+**Jarvis skills**
+- **Weather** / weather tomorrow · **news**
+- **Who is** Nikola Tesla · **define** serendipity · **translate** good morning **to** Spanish
+- **15% of 230** · **12 x 7** · **10 km to miles** · **100 usd to eur**
+- **Timer** 10 minutes · **alarm** 7am · **system status**
+- **Motivate me** · **tell me a joke** · **flip a coin**\n
 For open-ended AI conversation, add a Claude API key in Settings.`;
 
 function localAnswer(raw){
@@ -1020,6 +1486,7 @@ function localAnswer(raw){
   if(/^apply( the)? plan/.test(l)){if(!lastPlan||!lastPlan.assign.length)return'Ask me to **plan my day** first.';
     for(const[id,tm]of lastPlan.assign){const o=get(id);if(o)T('update_task').execute({id,time:tm,due:lastPlan.date})}
     return`Done. ${lastPlan.assign.length} task${lastPlan.assign.length>1?'s are':' is'} now on your timeline.`}
+  {const jr=jarvisAnswer(s,l);if(jr)return jr;const xr=extraAnswer(s,l);if(xr)return xr;const lr=lifeAnswer(s,l);if(lr)return lr}
   if(/^(remind me|set (a )?reminder|reminder)\b/.test(l)){
     const w=parseWhen(s.replace(/^(remind me|set (a )?reminder( for me)?|reminder)\s*(to|about|of|that|for)?\s*/i,''));
     if(!w.rest)return'What should I remind you about? For example: remind me to call mum Friday at 7pm.';
@@ -1118,6 +1585,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 document.addEventListener('change',e=>{const st=settings();
   if(e.target.id==='s_key'){const v=e.target.value.trim();setKey(v);render();toast(v?'Claude key saved on this phone.':'Key removed.')}
   if(e.target.id==='s_greet_x')0;
+  if(e.target.id==='s_city'){put({...st,city:e.target.value.trim()},1);try{localStorage.removeItem(WK)}catch(_){}warmWeather()}
   if(e.target.id==='s_model')put({...st,model:e.target.value},1)});
 /* iOS needs a first tap before speech can play */
 addEventListener('touchend',function unlock(){try{if(tts){const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}}catch(_){}removeEventListener('touchend',unlock)},{once:true});
@@ -1193,6 +1661,7 @@ function nudges(){
     toast(msg);notify('Mr Avenir',msg);if(tts&&settings().voice&&!busy&&!speaking&&!listening)tts.speak(msg,vopt()).catch(()=>{})};
   if(now.getHours()>=20){const h=list('habit').filter(x=>!x.log?.[t]);if(h.length)fire('h'+t,`A gentle reminder: ${h.map(x=>x.title).join(', ')} still to do today.`)}
   for(const g of list('goal'))if(g.target&&goalPct(g)<100&&g.target>=t&&g.target<=addDays(t,3))fire('g'+g.id+t,`Heads up: your goal “${g.title}” is due ${fmtDay(g.target).toLowerCase()} and is ${goalPct(g)}% done.`);
+  lifeNudges(fire,t,now);
   for(const p of list('project'))if(p.deadline&&p.status!=='done'&&p.deadline===addDays(t,1))fire('p'+p.id+t,`Your project “${p.title}” is due tomorrow.`);
 }
 setInterval(nudges,60000);
@@ -1253,6 +1722,8 @@ function greeting(){const st=settings(),t=today(),h=new Date().getHours();
   const tk=openTasks().filter(x=>x.due&&x.due<=t).length;const ev=list('event').filter(e=>e.date===t&&e.time).sort((a,b)=>a.time.localeCompare(b.time));
   const nowT=pad(new Date().getHours())+':'+pad(new Date().getMinutes());const next=ev.find(e=>e.time>=nowT);
   let s=`${h<5?'Still up':h<12?'Good morning':h<18?'Good afternoon':'Good evening'}${st.name?', '+st.name:''}. Mr Avenir at your service. `;
+  {const wl=weatherLine();if(wl)s+='It’s '+wl+' ';}
+  s+=lifeGreet();
   s+=tk?`You have ${tk} task${tk>1?'s':''} for today. `:'Your task list for today is clear. ';
   if(next)s+=`Next up, ${next.title} at ${fmtTime(next.time)}. `;
   return s+'How can I help?'}
@@ -1280,7 +1751,8 @@ function start(){
       if(convo&&askEl.value.trim()){clearTimeout(sendT);misses=0;$('send').click();return}
       orb('',readyText())});
     $('mic').classList.toggle('hide',false)}
-  autoNotes=runAutopilot();
+  autoNotes=runAutopilot();refreshWxLine();setTimeout(warmWeather,1500);setInterval(warmWeather,30*60000);
+  if(list('watch').length)setTimeout(()=>loadPrices(list('watch').map(w=>w.title)).then(()=>{if(S.route==='life'&&!busyField())render()}).catch(()=>{}),2500);
   fromHash();animateIn();checkReminders();setTimeout(nudges,4000);
   if(location.hash==='#talk'||(settings().greet!==false&&!sessionStorage.getItem('mr-avenir.greeted'))){try{sessionStorage.setItem('mr-avenir.greeted','1')}catch(_){}if(location.hash==='#talk')history.replaceState(null,'','#assistant');showHud(true)}
   if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
