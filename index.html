@@ -352,7 +352,7 @@ img,canvas,svg,video{max-width:100%}
 <div class="app">
   <header class="top">
     <div class="mark" aria-hidden="true" style="overflow:hidden;padding:0"><img src="icons/mra-192.png" alt="" width="38" height="38" style="width:100%;height:100%;display:block"></div>
-    <div class="brand">Mr Avenir<small id="sub">Your personal chief of staff · v20</small></div>
+    <div class="brand">Mr Avenir<small id="sub">Your personal chief of staff · v21</small></div>
     <div class="sync hide" id="sync"><i></i><span>On this device</span></div><a href="#settings" aria-label="Settings" style="margin-left:auto;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);color:var(--mut)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a>
   </header>
   <div id="alerts"></div>
@@ -912,7 +912,7 @@ document.addEventListener('click',e=>{if(swMoved&&e.target.closest('[data-swipe]
   size();let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{size();if(RM)draw(0)},150)});go();
   document.addEventListener('visibilitychange',go);window.__bgGo=go})();
 
-const APP_VERSION='20';
+const APP_VERSION='21';
 document.addEventListener('change',e=>{const id=e.target.id;if(id==='s_vrate'||id==='s_vpitch'){const st=settings();put({...st,[id==='s_vrate'?'vrate':'vpitch']:e.target.value},1);render();if(tts){const n=st.name;tts.speak(`Very good${n?', '+n:''}. How does this sound?`,st.voiceName?{voice:st.voiceName}:undefined)}}});
 function applyLite(){const on=!!(typeof settings==='function'&&settings().lite);document.body.classList.toggle('lite',on);window.__lite=on;if(!on)window.__bgGo&&window.__bgGo()}
 /* ---------- standalone app: key, speech, Claude API, free local assistant ---------- */
@@ -1532,7 +1532,7 @@ async function shrink(file,max=1080){const url=URL.createObjectURL(file);try{con
   const k=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight));const c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
   return await new Promise(r=>c.toBlob(r,'image/jpeg',.82))}finally{URL.revokeObjectURL(url)}}
 const POSES=[['front','Front'],['side','Side'],['back','Back'],['other','Other']];
-let gymPose='front',gymSel=[];
+let gymPose='front',gymSel=[],gymShowHidden=false;
 const GOALS=[['lose','Lose fat'],['gain','Build muscle'],['recomp','Recomposition'],['strength','Get stronger'],['maintain','Stay fit']];
 const LEGS=/squat|deadlift|leg|lunge|rdl|calf|hip thrust|glute|split/i,PUSH=/bench|press|ohp|dip|push|incline|fly|chest|tricep/i,PULL=/row|pull|chin|lat|curl|face pull|shrug/i;
 const e1rm=(w,r)=>num(w)*(1+(num(r)||1)/30);
@@ -1640,14 +1640,16 @@ function fuelAnswer(l){let m;
   if((m=l.match(/\brest(?: timer)?(?: for)?\s*(\d+)\s*(s|sec|seconds|m|min|minutes)?\b/))){const sec=+m[1]*(/^m/.test(m[2]||'')?60:1);startRest(sec);return`Rest timer started: ${sec>=60?Math.round(sec/60)+' min':sec+' s'}.`}
   return null}
 
-function gymView(){const t=today();const ph=list('photo').filter(p=>gymPose==='all'||p.pose===gymPose).sort((a,b)=>a.date.localeCompare(b.date));
+function gymView(){const t=today();const allp=list('photo').filter(p=>gymPose==='all'||p.pose===gymPose);const nHid=allp.filter(p=>p.hidden).length;const ph=allp.filter(p=>gymShowHidden||!p.hidden).sort((a,b)=>a.date.localeCompare(b.date));const locked=!!settings().photosHidden;
   const sel=gymSel.length===2?gymSel.map(get).filter(Boolean):ph.length>=2?[ph[0],ph[ph.length-1]]:[];
-  let h=gymTop()+`<section class="card"><div class="row"><h2 class="grow" style="margin:0">Progress photos</h2><span class="meta">🔒 private · only you can share</span></div>
-    <div class="row wrap" style="gap:6px;margin:10px 0">${[...POSES,['all','All']].map(([k,l])=>`<button class="btn ${gymPose===k?'':'ghost '}sm" data-gpose="${k}">${l}</button>`).join('')}</div>
+  let h=gymTop()+`<section class="card"><div class="row"><h2 class="grow" style="margin:0">Progress photos</h2><button class="btn ghost sm" data-gph="lock">${locked?'👁 Show':'🙈 Hide'}</button></div><div class="meta" style="margin-top:4px">🔒 private · only you can share</div>`;
+  if(locked)h+=`<p class="mut small" style="margin-top:10px">Your photos are hidden. Tap <b>Show</b> to see them.</p></section>`;
+  else{h+=`<div class="row wrap" style="gap:6px;margin:10px 0">${[...POSES,['all','All']].map(([k,l])=>`<button class="btn ${gymPose===k?'':'ghost '}sm" data-gpose="${k}">${l}</button>`).join('')}</div>
     <label class="btn sm" style="display:inline-flex;align-items:center;gap:6px;cursor:pointer">📸 Add ${gymPose==='all'?'':POSES.find(p=>p[0]===gymPose)?.[1].toLowerCase()+' '}photo<input type="file" accept="image/*" id="gymPhoto" style="display:none"></label>
-    ${sel.length===2?`<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px">${sel.map((p,i)=>`<figure style="margin:0"><img data-pid="${p.id}" alt="${i?'After':'Before'} photo" style="width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px;background:#0a1120;border:1px solid var(--line)"><figcaption class="meta" style="justify-content:center;margin-top:4px">${i?'After':'Before'} · ${esc(fmtDay(p.date))}${p.weight?' · '+esc(p.weight):''}</figcaption></figure>`).join('')}</div><p class="mut small" style="text-align:center">${Math.abs(daysTo(sel[1].date)-daysTo(sel[0].date))} days apart. Tap two photos below to compare them, or one to edit or delete it.</p>`:''}
-    ${ph.length?`<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px">${ph.slice().reverse().map(p=>`<button data-gsel="${p.id}" style="position:relative;padding:0;border-radius:10px;overflow:hidden;border:2px solid ${gymSel.includes(p.id)?'var(--gold)':'transparent'}"><img data-pid="${p.id}" alt="Photo ${esc(fmtDay(p.date))}" style="width:100%;aspect-ratio:3/4;object-fit:cover;display:block;background:#0a1120"><span style="position:absolute;left:0;right:0;bottom:0;font:600 9px Inter;background:#000a;padding:2px">${esc(pd(p.date).toLocaleDateString(undefined,{month:'short',day:'numeric'}))}</span></button>`).join('')}</div>
-      <div class="row wrap" style="gap:8px;margin-top:10px">${sel.length===2||gymSel.length?`<button class="btn sm" data-gshare="1">📤 Share ${gymSel.length===1?'photo':'before/after'}</button>`:''}${gymSel.length===1?`<button class="btn ghost sm" data-pedit="${gymSel[0]}">✎ Edit photo</button>`:''}${gymSel.length?`<button class="btn ghost sm" data-gdel="1">Delete selected</button><button class="btn ghost sm" data-gclear="1">Clear selection</button>`:''}</div>`:'<p class="mut small">Take a front, side and back photo every two weeks in the same light. Photos never leave your phone.</p>'}</section>`;
+    ${sel.length===2?`<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px">${sel.map((p,i)=>`<figure style="margin:0"><img data-pid="${p.id}" alt="${i?'After':'Before'} photo" style="width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px;background:#0a1120;border:1px solid var(--line)"><figcaption class="meta" style="justify-content:center;margin-top:4px">${i?'After':'Before'} · ${esc(fmtDay(p.date))}${p.weight?' · '+esc(p.weight):''}</figcaption></figure>`).join('')}</div><p class="mut small" style="text-align:center">${Math.abs(daysTo(sel[1].date)-daysTo(sel[0].date))} days apart.${gymSel.length===2?' <button class="lnk" data-gclear="1">Reset</button>':''}</p>`:''}
+    ${ph.length?`<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px">${ph.slice().reverse().map(p=>`<button data-pview="${p.id}" style="position:relative;padding:0;border-radius:10px;overflow:hidden;border:2px solid ${gymSel.includes(p.id)?'var(--gold)':'transparent'}${p.hidden?';opacity:.45':''}"><img data-pid="${p.id}" alt="Photo ${esc(fmtDay(p.date))}" style="width:100%;aspect-ratio:3/4;object-fit:cover;display:block;background:#0a1120"><span style="position:absolute;left:0;right:0;bottom:0;font:600 9px Inter;background:#000a;padding:2px">${p.hidden?'🙈 ':''}${esc(pd(p.date).toLocaleDateString(undefined,{month:'short',day:'numeric'}))}</span></button>`).join('')}</div>
+      <p class="mut small" style="margin:8px 0 0">Tap a photo to view, hide, compare, share or delete it.</p>`:`<p class="mut small">${nHid?'All photos here are hidden.':'Take a front, side and back photo every two weeks in the same light. Photos never leave your phone.'}</p>`}
+    <div class="row wrap" style="gap:8px;margin-top:10px">${sel.length===2?`<button class="btn sm" data-gshare="1">📤 Share before/after</button>`:''}${nHid?`<button class="btn ghost sm" data-gph="showhid">${gymShowHidden?'Hide hidden photos':'Show '+nHid+' hidden'}</button>`:''}</div></section>`}
   const a=gymAnalysis();
   h+=`<section class="card"><div class="row"><h2 class="grow" style="margin:0">Coach analysis</h2><select class="f" id="s_fitgoal" style="width:auto;margin:0;padding:6px 10px">${GOALS.map(([k,l])=>`<option value="${k}"${(settings().fitGoal||'recomp')===k?' selected':''}>${l}</option>`).join('')}</select></div>
     <p class="meta" style="margin:8px 0 0">${a.stats.map(esc).join(' · ')}</p>
@@ -1678,7 +1680,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
   else if(d.pedit){const x=get(d.pedit);if(x)form('Photo',[{k:'pose',label:'Pose',type:'select',opts:POSES},{k:'date',label:'Date',type:'date'},{k:'weight',label:'Weight that day'},{k:'note',label:'Note'}],x,o=>{put(o);gymSel=[]},null)}
   else if(d.fndel){remove(d.fndel,'Analysis')}
   else if(d.gshare){gymShare()}});
-async function gymShare(){const ph=list('photo').filter(p=>gymPose==='all'||p.pose===gymPose).sort((a,b)=>a.date.localeCompare(b.date));
+async function gymShare(){const ph=list('photo').filter(p=>!p.hidden&&(gymPose==='all'||p.pose===gymPose)).sort((a,b)=>a.date.localeCompare(b.date));
   const pick=gymSel.length?gymSel.map(get).filter(Boolean):ph.length>=2?[ph[0],ph[ph.length-1]]:[];if(!pick.length)return;
   confirmBox(`Share ${pick.length===1?'this photo':'this before/after'}? It only leaves your phone if you pick an app to send it with.`,'Share',async()=>{
   try{const imgs=[];for(const p of pick){const b=await PDB.get(p.id);if(!b)continue;imgs.push({p,img:await createImageBitmap(b)})}
@@ -1692,6 +1694,18 @@ async function gymShare(){const ph=list('photo').filter(p=>gymPose==='all'||p.po
     if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'My progress'}).catch(()=>{})}
     else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='progress.jpg';a.click();toast('Saved the image')}
   }catch(err){toast('Couldn’t make the image.')}})}
+function photoView(id){const p=get(id);if(!p)return;const inC=gymSel.includes(id);
+  openSheet(`<h2>${esc(cap(p.pose||'photo'))} · ${esc(fmtDay(p.date))}${p.weight?' · '+esc(p.weight):''}</h2><img data-pid="${p.id}" alt="Progress photo" style="width:100%;max-height:55vh;object-fit:contain;border-radius:12px;background:#0a1120">${p.note?`<p class="mut small">${esc(p.note)}</p>`:''}
+  <div class="row wrap" style="gap:8px;margin-top:12px"><button class="btn sm" data-pact="cmp:${id}">${inC?'✓ In compare':'⇆ Compare'}</button><button class="btn ghost sm" data-pact="hide:${id}">${p.hidden?'👁 Show again':'🙈 Hide'}</button><button class="btn ghost sm" data-pact="edit:${id}">✎ Edit</button><button class="btn ghost sm" data-pact="share:${id}">📤 Share</button><button class="btn danger sm" data-pact="del:${id}">🗑 Delete</button></div>
+  <div class="acts"><button class="btn ghost grow" data-act="close">Close</button></div>`,()=>{});setTimeout(hydratePhotos,0)}
+document.addEventListener('click',e=>{const v=e.target.closest('[data-pview]');if(v){photoView(v.dataset.pview);return}
+  const g=e.target.closest('[data-gph]');if(g){if(g.dataset.gph==='lock'){put({...settings(),photosHidden:!settings().photosHidden},1);gymSel=[]}else gymShowHidden=!gymShowHidden;render();return}
+  const a=e.target.closest('[data-pact]');if(!a)return;const [k,id]=a.dataset.pact.split(':');const p=get(id);if(!p)return;
+  if(k==='cmp'){gymSel=gymSel.includes(id)?gymSel.filter(x=>x!==id):[...gymSel.slice(-1),id];closeSheet();render();toast(gymSel.length===2?'Comparing these two photos':'Now pick another photo to compare')}
+  else if(k==='hide'){put({...p,hidden:!p.hidden},1);gymSel=gymSel.filter(x=>x!==id);closeSheet();render();toast(p.hidden?'Photo shown':'Photo hidden. Tap “Show hidden” to see it.')}
+  else if(k==='edit'){closeSheet();setTimeout(()=>form('Photo',[{k:'pose',label:'Pose',type:'select',opts:POSES},{k:'date',label:'Date',type:'date'},{k:'weight',label:'Weight that day'},{k:'note',label:'Note'}],p,o=>put(o),null),250)}
+  else if(k==='share'){closeSheet();gymSel=[id];gymShare()}
+  else if(k==='del'){closeSheet();setTimeout(()=>confirmBox('Delete this photo? This can’t be undone.','Delete',async()=>{S.items.delete(id);await PDB.del(id).catch(()=>{});purl.delete(id);saveLocal();gymSel=gymSel.filter(x=>x!==id);render();toast('Photo deleted')}),250)}});
 async function blobB64(b){return new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(String(fr.result).split(',')[1]);fr.readAsDataURL(b)})}
 async function gymAI(){if(!apiKey())return toast('Add a Claude API key in Settings first.');
   const ph=list('photo').sort((a,b)=>a.date.localeCompare(b.date));const pick2=gymSel.length===2?gymSel.map(get):ph.length>=2?[ph[0],ph[ph.length-1]]:ph.slice(-1);
