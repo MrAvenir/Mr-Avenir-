@@ -305,7 +305,7 @@ background:radial-gradient(circle at 50% 45%,#ffffff 0,#bfe0ff 10%,#4da3ff 28%,#
 <div class="app">
   <header class="top">
     <div class="mark" aria-hidden="true" style="overflow:hidden;padding:0"><img src="icons/mra-192.png" alt="" width="38" height="38" style="width:100%;height:100%;display:block"></div>
-    <div class="brand">Mr Avenir<small id="sub">Your personal chief of staff</small></div>
+    <div class="brand">Mr Avenir<small id="sub">Your personal chief of staff · v9</small></div>
     <div class="sync hide" id="sync"><i></i><span>On this device</span></div><a href="#settings" aria-label="Settings" style="margin-left:auto;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);color:var(--mut)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a>
   </header>
   <div id="alerts"></div>
@@ -622,7 +622,7 @@ function settingsView(){
     <div class="row wrap" style="gap:8px;margin-top:10px"><button class="btn ghost sm" id="exp">Copy backup</button><button class="btn ghost sm" id="imp">Restore backup</button><button class="btn danger sm" id="wipe">Erase everything</button></div>
     <p class="mut small">Your data lives only on this phone. Copy a backup into Notes now and then so you never lose it.</p>
   </section>
-  <section class="card"><h2>Install on iPhone</h2><p class="mut small" style="margin:0">${standalone?'Mr Avenir is installed. It opens full screen from your Home Screen and works offline.':'In <b>Safari</b>, tap the Share button, then <b>Add to Home Screen</b>, then <b>Add</b>. Mr Avenir then opens full screen like a normal app and works offline.'}</p></section>`}
+  <section class="card"><h2>Install on iPhone</h2><p class="meta" style="margin:0 0 6px">App version ${APP_VERSION} · new logo, gym board, messages</p><p class="mut small" style="margin:0">${standalone?'Mr Avenir is installed. It opens full screen from your Home Screen and works offline.':'In <b>Safari</b>, tap the Share button, then <b>Add to Home Screen</b>, then <b>Add</b>. Mr Avenir then opens full screen like a normal app and works offline.'}</p></section>`}
 
 /* ---------- assistant ---------- */
 let sample=null,tts=null,dict=null,busy=false,ctl=null;
@@ -857,6 +857,7 @@ document.addEventListener('click',e=>{if(swMoved&&e.target.closest('[data-swipe]
   let loop=true;size();addEventListener('resize',()=>{size();if(RM)draw(0)});requestAnimationFrame(draw);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!RM&&!loop){loop=true;requestAnimationFrame(draw)}})})();
 
+const APP_VERSION='9';
 /* ---------- standalone app: key, speech, Claude API, free local assistant ---------- */
 const KK='mr-avenir.key';
 const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
@@ -2008,7 +2009,10 @@ function start(){
   if(list('watch').length)setTimeout(()=>loadPrices(list('watch').map(w=>w.title)).then(()=>{if(S.route==='life'&&!busyField())render()}).catch(()=>{}),2500);
   fromHash();animateIn();checkReminders();setTimeout(nudges,4000);
   if(location.hash==='#talk'||(settings().greet!==false&&!sessionStorage.getItem('mr-avenir.greeted'))){try{sessionStorage.setItem('mr-avenir.greeted','1')}catch(_){}if(location.hash==='#talk')history.replaceState(null,'','#assistant');showHud(true)}
-  if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+  if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;let reloaded=false;
+    navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!reloaded){reloaded=true;location.reload()}});
+    navigator.serviceWorker.register('sw.js?v='+APP_VERSION,{updateViaCache:'none'}).then(reg=>{reg.update().catch(()=>{});
+      document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')reg.update().catch(()=>{})})}).catch(()=>{})}
 }
 start();
 }
