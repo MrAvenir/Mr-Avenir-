@@ -332,6 +332,13 @@ img,canvas,svg,video{max-width:100%}
 .hudchips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:520px;margin:12px auto 0;padding:0 16px}
 .hudchips .chip{font:600 14px Inter,system-ui;color:#e8f1ff;background:#0c1a33cc;border:1px solid #2a4f86;border-radius:999px;padding:9px 14px;touch-action:manipulation}
 .hudchips .chip:active{transform:scale(.96);background:#163a6b}
+.hudq{margin:12px auto;max-width:460px;font:italic 500 17px/1.45 Georgia,'Times New Roman',serif;color:#cfe3ff;opacity:0;animation:qfade 1.6s ease .2s forwards}
+.hudq span{display:block;margin-top:6px;font:600 11px Inter,system-ui;letter-spacing:.14em;text-transform:uppercase;color:#ffb27a;font-style:normal}
+@keyframes qfade{to{opacity:1}}
+#hud.hud{gap:12px;overflow-y:auto;justify-content:safe center}
+#hud .hudme{max-height:none;flex-shrink:0}
+#hud .hudyou:empty{display:none}
+#hud:has(.hudchips .chip) .hudstage{width:min(56vw,230px,30vh);height:min(56vw,230px,30vh)}
 </style>
 </head>
 <body>
@@ -339,7 +346,7 @@ img,canvas,svg,video{max-width:100%}
 <div class="app">
   <header class="top">
     <div class="mark" aria-hidden="true" style="overflow:hidden;padding:0"><img src="icons/mra-192.png" alt="" width="38" height="38" style="width:100%;height:100%;display:block"></div>
-    <div class="brand">Mr Avenir<small id="sub">Your personal chief of staff · v16</small></div>
+    <div class="brand">Mr Avenir<small id="sub">Your personal chief of staff · v17</small></div>
     <div class="sync hide" id="sync"><i></i><span>On this device</span></div><a href="#settings" aria-label="Settings" style="margin-left:auto;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);color:var(--mut)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a>
   </header>
   <div id="alerts"></div>
@@ -637,6 +644,7 @@ function settingsView(){
     <div class="kv"><div><b>Speak replies aloud</b><div class="meta">${tts?'Mr Avenir reads each answer and reminder to you':'Spoken replies are not supported in this browser'}</div></div><button class="sw${st.voice?' on':''}" id="s_voice" role="switch" aria-checked="${!!st.voice}" aria-label="Speak replies"${tts?'':' disabled'}></button></div>
     <label class="l" for="s_vname">Voice</label><select class="f" id="s_vname">${vopt.map(([a,b])=>`<option value="${esc(a)}"${st.voiceName===a?' selected':''}>${esc(b)}</option>`).join('')}</select>
     <div class="kv"><div><b>Lite mode</b><div class="meta">Pauses the background animations. Faster and saves battery on older phones</div></div><button class="sw${st.lite?' on':''}" id="s_lite" role="switch" aria-checked="${!!st.lite}" aria-label="Lite mode"></button></div>
+    <div class="kv"><div><b>Motivation quote when I open</b><div class="meta">A new quote each time, read softly</div></div><button class="sw${st.quoteVoice!==false?' on':''}" id="s_qv" role="switch" aria-checked="${st.quoteVoice!==false}" aria-label="Quote on open"></button></div>
     <div class="kv"><div><b>Greet me when I open the app</b><div class="meta">Opens the talk screen. One tap and Mr Avenir briefs you out loud</div></div><button class="sw${st.greet!==false?' on':''}" id="s_greet" role="switch" aria-checked="${st.greet!==false}" aria-label="Greet on open"></button></div>
     <label class="l" for="s_vrate">Speed <span class="meta">${(+(st.vrate||.96)).toFixed(2)}</span></label><input type="range" id="s_vrate" min=".7" max="1.3" step=".02" value="${st.vrate||.96}" style="width:100%">
     <label class="l" for="s_vpitch">Depth <span class="meta">${(+(st.vpitch||.88)).toFixed(2)} (lower is deeper)</span></label><input type="range" id="s_vpitch" min=".6" max="1.3" step=".02" value="${st.vpitch||.88}" style="width:100%">
@@ -898,7 +906,7 @@ document.addEventListener('click',e=>{if(swMoved&&e.target.closest('[data-swipe]
   size();let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{size();if(RM)draw(0)},150)});go();
   document.addEventListener('visibilitychange',go);window.__bgGo=go})();
 
-const APP_VERSION='16';
+const APP_VERSION='17';
 document.addEventListener('change',e=>{const id=e.target.id;if(id==='s_vrate'||id==='s_vpitch'){const st=settings();put({...st,[id==='s_vrate'?'vrate':'vpitch']:e.target.value},1);render();if(tts){const n=st.name;tts.speak(`Very good${n?', '+n:''}. How does this sound?`,st.voiceName?{voice:st.voiceName}:undefined)}}});
 function applyLite(){const on=!!(typeof settings==='function'&&settings().lite);document.body.classList.toggle('lite',on);window.__lite=on;if(!on)window.__bgGo&&window.__bgGo()}
 /* ---------- standalone app: key, speech, Claude API, free local assistant ---------- */
@@ -926,7 +934,7 @@ function makeTTS(){
       const v=pick(opts&&opts.voice);let i=0;
       const next=()=>{if(i>=parts.length){cb({state:'idle'});res();return}
         const u=new SpeechSynthesisUtterance(parts[i++]);if(v){u.voice=v;u.lang=v.lang}else u.lang='en-GB';
-        {const st=typeof settings==='function'?settings():{};u.rate=+(st.vrate||.96);u.pitch=+(st.vpitch||.88)}u.onend=next;u.onerror=()=>{cb({state:'idle'});res()};ss.speak(u)};
+        {const st=typeof settings==='function'?settings():{};u.rate=+(st.vrate||.96)*((opts&&opts.rate)||1);u.pitch=+(st.vpitch||.88)*((opts&&opts.pitch)||1);u.volume=(opts&&opts.volume)||1}u.onend=next;u.onerror=()=>{cb({state:'idle'});res()};ss.speak(u)};
       cb({state:'speaking'});next()})}}
 }
 function makeDict(){
@@ -1927,6 +1935,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   else if(b.id==='s_vtest'&&tts){const n=settings().name;tts.speak(`Good evening${n?', '+n:''}. All systems are running, and I am at your service. What can I do for you?`,settings().voiceName?{voice:settings().voiceName}:undefined)}
   else if(b.id==='s_notif'){Notification.requestPermission().then(()=>render())}
   else if(b.id==='s_ics')icsExport();
+  else if(b.id==='s_qv'){const st=settings();put({...st,quoteVoice:st.quoteVoice===false})}
   else if(b.id==='s_lite'){const st=settings();put({...st,lite:!st.lite});applyLite()}
   else if(b.id==='s_greet'){const st=settings();put({...st,greet:st.greet===false})}
   else if(b.id==='s_siri'){navigator.clipboard?.writeText(location.origin+location.pathname+'#talk').then(()=>toast('Link copied. Paste it into the Shortcut.'),()=>toast('Copy was blocked.'))}
@@ -2055,7 +2064,7 @@ function chime(up=true){try{actx=actx||new (window.AudioContext||window.webkitAu
 function hudState(cls,txt){if(!hudOn)return;hudMode=cls||'idle';hud.className='hud on '+(cls==='busy'&&/Listen/.test(txt)?'listen':cls||'');
   if(cls==='busy'&&/Listen/.test(txt))hudMode='listen';$('hudst').textContent=txt||''}
 function showHud(wake){hudOn=true;hud.className='hud on';$('hudyou').textContent='';$('hudme').textContent='';
-  $('hudgo').classList.toggle('hide',!wake);$('hudend').textContent=wake?'Not now':'End';$('hudst').textContent=wake?'At your service':'';
+  $('hudgo').classList.toggle('hide',!wake);$('hudend').textContent=wake?'Not now':'End';$('hudst').textContent=wake?'At your service':'';if(wake){openQ=nextQuote();$('hudme').innerHTML=`<div class="hudq">“${esc(openQ[0])}”<span>${esc(openQ[1])}</span></div>`}
   if(!hudRaf)hudRaf=requestAnimationFrame(drawHud)}
 function hideHud(){hudOn=false;hud.className='hud';cancelAnimationFrame(hudRaf);hudRaf=0}
 function drawHud(ts){
@@ -2071,10 +2080,14 @@ function drawHud(ts){
   for(let k=0;k<72;k++){const a=k*Math.PI/36+t*.1,R1=.49*W,R2=R1-(k%6?4:10)*dpr;x.beginPath();x.moveTo(c+Math.cos(a)*R1,H/2+Math.sin(a)*R1);x.lineTo(c+Math.cos(a)*R2,H/2+Math.sin(a)*R2);x.strokeStyle=`rgba(${col},.35)`;x.lineWidth=1*dpr;x.stroke()}
   if(hudMode==='talk'||hudMode==='listen'){x.beginPath();for(let k=0;k<=120;k++){const a=k/120*2*Math.PI;const rr=.2*W*(1+(hudMode==='talk'?.08:.03)*Math.sin(a*6+t*9)*Math.sin(t*5+k));x.lineTo(c+Math.cos(a)*rr,H/2+Math.sin(a)*rr)}x.strokeStyle=`rgba(${col},.8)`;x.lineWidth=1.5*dpr;x.stroke()}
   hudRaf=hudOn?requestAnimationFrame(drawHud):0}
+const OPENQ=[['The secret of getting ahead is getting started.','Mark Twain'],['It always seems impossible until it is done.','Nelson Mandela'],['Well done is better than well said.','Benjamin Franklin'],['The journey of a thousand miles begins with one step.','Lao Tzu'],['What you do today can improve all your tomorrows.','Ralph Marston'],['Act as if what you do makes a difference. It does.','William James'],['Believe you can and you are halfway there.','Theodore Roosevelt'],['Do what you can, with what you have, where you are.','Theodore Roosevelt'],['Quality is not an act, it is a habit.','Aristotle'],['It does not matter how slowly you go, as long as you do not stop.','Confucius'],['Small deeds done are better than great deeds planned.','Peter Marshall'],['Start where you are. Use what you have. Do what you can.','Arthur Ashe'],['Energy and persistence conquer all things.','Benjamin Franklin'],['The best way out is always through.','Robert Frost'],['Keep your face to the sunshine and you cannot see a shadow.','Helen Keller'],['With the new day comes new strength and new thoughts.','Eleanor Roosevelt'],['He who has a why to live can bear almost any how.','Friedrich Nietzsche'],['Patience is bitter, but its fruit is sweet.','Jean-Jacques Rousseau'],['Our greatest glory is not in never falling, but in rising every time we fall.','Confucius'],['The harder the conflict, the greater the triumph.','George Washington'],['Nothing will work unless you do.','Maya Angelou'],['You are never too old to set another goal or to dream a new dream.','C. S. Lewis'],['Courage is not the absence of fear, but the triumph over it.','Nelson Mandela'],['If you want to lift yourself up, lift up someone else.','Booker T. Washington'],['Little by little, one travels far.','J. R. R. Tolkien'],['A year from now you will wish you had started today.','Karen Lamb'],['Discipline is the bridge between goals and accomplishment.','Jim Rohn'],['Success is the sum of small efforts, repeated day in and day out.','Robert Collier'],['Fall seven times, stand up eight.','Japanese proverb'],['Dreams don’t work unless you do.','John C. Maxwell'],['The future depends on what you do today.','Mahatma Gandhi'],['Be patient with yourself. Nothing in nature blooms all year.','Unknown'],['Peace begins with a smile.','Mother Teresa'],['Make each day your masterpiece.','John Wooden'],['You miss one hundred percent of the shots you don’t take.','Wayne Gretzky'],['Hope is a waking dream.','Aristotle'],['The man who moves a mountain begins by carrying away small stones.','Confucius'],['Great things are done by a series of small things brought together.','Vincent van Gogh'],['Your time is limited, so don’t waste it living someone else’s life.','Steve Jobs'],['Do not wait. The time will never be just right.','Napoleon Hill']];
+function nextQuote(){const st=settings();let i=((+st.qi||0)+1)%OPENQ.length;if(st.qi==null)i=Math.floor(Math.random()*OPENQ.length);put({...settings(),qi:i},1);return OPENQ[i]}
+let openQ=null;
 function greeting(){const st=settings(),h=new Date().getHours();
-  let s=`${h<5?'Still up':h<12?'Good morning':h<18?'Good afternoon':'Good evening'}${st.name?', '+st.name:''}. What can I do for you?`;
+  let s=`${h<5?'Still up':h<12?'Good morning':h<18?'Good afternoon':'Good evening'}${st.name?', '+st.name:''}.`;
   if(autoNotes.length){s+=' I also tidied a few things while you were away. Ask “what did you do” any time.';autoNotes=[]}
   return s}
+const SOFT={rate:.82,pitch:.85,volume:.75};
 const HUDCHIPS=[['☀️ Brief me','brief me'],['🗓 Plan my day','plan my day'],['✅ Add a task','add a task'],['🌤 Weather','weather'],['💬 Send a message','send a message'],['🏋️ Gym','gym report']];
 function showChips(on){const el=$('hudchips');if(!el)return;el.innerHTML=on?HUDCHIPS.map(([l,q])=>`<button class="chip" data-hudq="${esc(q)}">${esc(l)}</button>`).join(''):''}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-hudq]');if(!b)return;e.stopPropagation();const q=b.dataset.hudq;showChips(false);
@@ -2082,8 +2095,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-hudq]');if
     if(tts){try{dict&&dict.stop()}catch(_){}speaking=true;orb('talk','Speaking…');tts.speak(m,vopt()).catch(()=>{}).finally(()=>{speaking=false;listenTurn()})}return}
   try{dict&&dict.stop()}catch(_){}if(tts)tts.stop();speaking=false;clearTimeout(sendT);askEl.value=q;$('send').click()},true);
 function wake(){showHud(false);chime(true);convo=true;misses=0;setConvoUI();
-  const g=greeting();$('hudme').textContent=g;showChips(true);
-  if(tts){speaking=true;orb('talk','Speaking…');tts.speak(g,vopt()).catch(()=>{}).finally(()=>{speaking=false;listenTurn()})}else listenTurn()}
+  const g=greeting(),q=openQ||nextQuote();openQ=null;const ask='What can I do for you?';
+  $('hudme').innerHTML=`${esc(g)}<div class="hudq">“${esc(q[0])}”<span>${esc(q[1])}</span></div>${esc(ask)}`;showChips(true);
+  if(tts&&settings().quoteVoice!==false){speaking=true;orb('talk','Speaking…');const v=vopt()||{};
+    tts.speak(g,v).then(()=>new Promise(r=>setTimeout(r,450))).then(()=>speaking&&tts.speak(q[0]+' '+q[1]+'.',{...v,...SOFT})).then(()=>new Promise(r=>setTimeout(r,500))).then(()=>speaking&&tts.speak(ask,v)).catch(()=>{}).finally(()=>{speaking=false;listenTurn()})}
+  else if(tts){speaking=true;orb('talk','Speaking…');tts.speak(g+' '+ask,vopt()).catch(()=>{}).finally(()=>{speaking=false;listenTurn()})}else listenTurn()}
 $('hudgo').addEventListener('click',e=>{e.stopPropagation();wake()});
 $('hudend').addEventListener('click',e=>{e.stopPropagation();if(convo){stopConvo();chime(false)}hideHud()});
 hud.addEventListener('click',e=>{if(e.target.closest('button'))return;if(!convo)wake();else if(speaking&&tts){tts.stop();speaking=false;listenTurn()}});
