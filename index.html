@@ -298,6 +298,37 @@ background:radial-gradient(circle at 50% 45%,#ffffff 0,#bfe0ff 10%,#4da3ff 28%,#
 .hb{display:flex;gap:6px;flex-wrap:wrap}.hb button{padding:6px 9px;border:1px solid #24467a;font-size:12px;color:#9fb6d6;background:#08142a}.hb button.on{border-color:#4da3ff;color:#eaf5ff;background:#123060;box-shadow:0 0 10px #4da3ff55}
 .mod .list .item{padding:8px 0}
 @media(prefers-reduced-motion:reduce){.spin,.cc::after,.engage .dot,.mod{animation:none!important}}
+/* responsive + performance */
+.cc::after{top:0;transform:translateY(-80px);animation:sweep2 6s linear infinite;will-change:transform}
+@keyframes sweep2{to{transform:translateY(900px)}}
+.sys{flex-wrap:wrap;overflow:visible!important}
+button,a,[data-ask],[data-go],.tap,label{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+img,canvas,svg,video{max-width:100%}
+.card,.mod{min-width:0;overflow-wrap:anywhere}
+@media (max-width:360px){.app{padding-left:10px;padding-right:10px}.mods{gap:8px}h1{font-size:26px}}
+@media (min-width:1000px){
+  .app{max-width:1180px}
+  #view{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;align-items:start}
+  #view>*{grid-column:1/-1;min-width:0}
+  #view>section.card{grid-column:auto}
+  .mods{grid-template-columns:repeat(4,1fr)}
+}
+@media (prefers-reduced-motion:reduce){.cc::after{animation:none}}
+.cc-core{position:relative}
+.cc-core .sl{position:absolute;inset:0;margin:auto;width:100%;height:100%;transform-origin:50% 50%;will-change:transform}
+.spin{transform-origin:50% 50%}
+/* lighter on phones: no live blur behind every card */
+.card{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.reactor .hud,.reactor .hud2,.orb,.orb i,.engage .dot{will-change:transform,opacity}
+.lite *,.lite *::before,.lite *::after{animation-play-state:paused!important}
+.lite #bg{opacity:.5}
+@media (max-width:380px){
+  .cc-top .lbl{font-size:9px;letter-spacing:.12em;white-space:nowrap}
+  .cc-leg{display:grid!important;grid-template-columns:1fr 1fr;row-gap:8px}
+  .cc-leg .lbl{white-space:nowrap}
+  .engage{font-size:13px}
+}
 </style>
 </head>
 <body>
@@ -305,7 +336,7 @@ background:radial-gradient(circle at 50% 45%,#ffffff 0,#bfe0ff 10%,#4da3ff 28%,#
 <div class="app">
   <header class="top">
     <div class="mark" aria-hidden="true" style="overflow:hidden;padding:0"><img src="icons/mra-192.png" alt="" width="38" height="38" style="width:100%;height:100%;display:block"></div>
-    <div class="brand">Mr Avenir<small id="sub">Your personal chief of staff · v9</small></div>
+    <div class="brand">Mr Avenir<small id="sub">Your personal chief of staff · v10</small></div>
     <div class="sync hide" id="sync"><i></i><span>On this device</span></div><a href="#settings" aria-label="Settings" style="margin-left:auto;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);color:var(--mut)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a>
   </header>
   <div id="alerts"></div>
@@ -601,6 +632,7 @@ function settingsView(){
   <section class="card"><h2>Voice</h2>
     <div class="kv"><div><b>Speak replies aloud</b><div class="meta">${tts?'Mr Avenir reads each answer and reminder to you':'Spoken replies are not supported in this browser'}</div></div><button class="sw${st.voice?' on':''}" id="s_voice" role="switch" aria-checked="${!!st.voice}" aria-label="Speak replies"${tts?'':' disabled'}></button></div>
     <label class="l" for="s_vname">Voice</label><select class="f" id="s_vname">${vopt.map(([a,b])=>`<option value="${esc(a)}"${st.voiceName===a?' selected':''}>${esc(b)}</option>`).join('')}</select>
+    <div class="kv"><div><b>Lite mode</b><div class="meta">Pauses the background animations. Faster and saves battery on older phones</div></div><button class="sw${st.lite?' on':''}" id="s_lite" role="switch" aria-checked="${!!st.lite}" aria-label="Lite mode"></button></div>
     <div class="kv"><div><b>Greet me when I open the app</b><div class="meta">Opens the talk screen. One tap and Mr Avenir briefs you out loud</div></div><button class="sw${st.greet!==false?' on':''}" id="s_greet" role="switch" aria-checked="${st.greet!==false}" aria-label="Greet on open"></button></div>
     <div class="row wrap" style="gap:8px;margin-top:10px"><button class="btn ghost sm" id="s_vtest"${tts?'':' disabled'}>Test voice</button></div>
     <p class="mut small">${dict?'Tap the microphone in Assistant to talk to Mr Avenir.':'Tap the microphone key on your iPhone keyboard to dictate to the assistant.'}</p>
@@ -845,19 +877,22 @@ function swEnd(e){if(!sw)return;const {row,dx}=sw,id=row.dataset.swipe;sw=null;r
 document.addEventListener('pointerup',swEnd);document.addEventListener('pointercancel',swEnd);
 document.addEventListener('click',e=>{if(swMoved&&e.target.closest('[data-swipe]')){e.stopPropagation();e.preventDefault();swMoved=false}},true);
 
-/* animated gold-dust background */
-(()=>{const c=$('bg'),x=c.getContext('2d');let W,H,P=[],dpr=Math.min(2,devicePixelRatio||1);
-  function size(){W=c.width=innerWidth*dpr;H=c.height=innerHeight*dpr;const n=Math.round(Math.min(90,innerWidth*innerHeight/9000));
-    P=[...Array(n)].map(()=>({x:Math.random()*W,y:Math.random()*H,r:(Math.random()*1.6+.4)*dpr,vx:(Math.random()-.5)*.12*dpr,vy:(-Math.random()*.25-.05)*dpr,p:Math.random()*6.28,ice:Math.random()<.5}))}
-  function draw(t){x.clearRect(0,0,W,H);
-    const g=x.createRadialGradient(W*.5,-H*.1,0,W*.5,-H*.1,H*.8);g.addColorStop(0,'rgba(77,163,255,.16)');g.addColorStop(1,'rgba(77,163,255,0)');x.fillStyle=g;x.fillRect(0,0,W,H);
+/* animated gold-dust background (light: pre-drawn glows, ~24 fps, pauses when hidden) */
+(()=>{const c=$('bg'),x=c.getContext('2d');let W,H,P=[],dpr=Math.min(1.5,devicePixelRatio||1),last=0,loop=false;
+  c.style.background='radial-gradient(ellipse at 50% -10%,rgba(77,163,255,.16),rgba(77,163,255,0) 70%)';
+  const sprite=col=>{const s=document.createElement('canvas'),n=32;s.width=s.height=n;const g=s.getContext('2d'),r=g.createRadialGradient(n/2,n/2,0,n/2,n/2,n/2);r.addColorStop(0,col);r.addColorStop(.25,col);r.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=r;g.fillRect(0,0,n,n);return s};
+  const SP=[sprite('rgba(255,178,122,1)'),sprite('rgba(77,163,255,1)')];
+  function size(){W=c.width=innerWidth*dpr;H=c.height=innerHeight*dpr;const n=Math.round(Math.min(45,innerWidth*innerHeight/16000));
+    P=[...Array(n)].map(()=>({x:Math.random()*W,y:Math.random()*H,r:(Math.random()*1.6+.4)*dpr,vx:(Math.random()-.5)*.25*dpr,vy:(-Math.random()*.5-.1)*dpr,p:Math.random()*6.28,ice:Math.random()<.5}))}
+  function draw(t){if(document.hidden||RM||window.__lite){loop=false;return}requestAnimationFrame(draw);if(t-last<40)return;last=t;x.clearRect(0,0,W,H);
     for(const p of P){p.x+=p.vx;p.y+=p.vy;if(p.y<-5){p.y=H+5;p.x=Math.random()*W}if(p.x<-5)p.x=W+5;if(p.x>W+5)p.x=-5;
-      const a=.35+.45*Math.sin(t/900+p.p);x.beginPath();x.arc(p.x,p.y,p.r,0,6.283);x.fillStyle=p.ice?`rgba(77,163,255,${a*.7})`:`rgba(255,178,122,${a})`;x.shadowBlur=8*dpr;x.shadowColor=p.ice?'#4da3ff':'#ff8a3d';x.fill()}
-    x.shadowBlur=0;if(!RM&&!document.hidden)requestAnimationFrame(draw);else loop=false}
-  let loop=true;size();addEventListener('resize',()=>{size();if(RM)draw(0)});requestAnimationFrame(draw);
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!RM&&!loop){loop=true;requestAnimationFrame(draw)}})})();
+      x.globalAlpha=(.35+.45*Math.sin(t/900+p.p))*(p.ice?.7:1);const s=p.r*6;x.drawImage(SP[p.ice?1:0],p.x-s/2,p.y-s/2,s,s)}x.globalAlpha=1}
+  function go(){if(!loop&&!RM&&!document.hidden){loop=true;requestAnimationFrame(draw)}}
+  size();let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{size();if(RM)draw(0)},150)});go();
+  document.addEventListener('visibilitychange',go);window.__bgGo=go})();
 
-const APP_VERSION='9';
+const APP_VERSION='10';
+function applyLite(){const on=!!(typeof settings==='function'&&settings().lite);document.body.classList.toggle('lite',on);window.__lite=on;if(!on)window.__bgGo&&window.__bgGo()}
 /* ---------- standalone app: key, speech, Claude API, free local assistant ---------- */
 const KK='mr-avenir.key';
 const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
@@ -1358,11 +1393,8 @@ function home(){
   const mode=aset('auto');
   let h=`<section class="cc cut"><i class="brk a"></i><i class="brk b"></i><i class="brk c"></i><i class="brk d"></i>
    <div class="cc-top"><span class="lbl">Command center</span><span class="lbl" style="color:#ffb27a">${navigator.onLine===false?'Offline mode':'Systems online'}</span></div>
-   <div class="cc-core"><svg viewBox="0 0 300 300" aria-hidden="true">
-     <g class="spin r"><circle cx="150" cy="150" r="149" fill="none" stroke="#4da3ff" stroke-opacity=".35" stroke-width="1" stroke-dasharray="2 6"/></g>
-     <g class="spin"><circle cx="150" cy="150" r="143" fill="none" stroke="#4da3ff" stroke-opacity=".55" stroke-width="1.5" stroke-dasharray="40 18 6 18"/></g>
+   <div class="cc-core"><svg class="sl spin r" viewBox="0 0 300 300" aria-hidden="true"><circle cx="150" cy="150" r="149" fill="none" stroke="#4da3ff" stroke-opacity=".35" stroke-width="1" stroke-dasharray="2 6"/></svg><svg class="sl spin" viewBox="0 0 300 300" aria-hidden="true"><circle cx="150" cy="150" r="143" fill="none" stroke="#4da3ff" stroke-opacity=".55" stroke-width="1.5" stroke-dasharray="40 18 6 18"/></svg><svg class="sl spin f" viewBox="0 0 300 300" aria-hidden="true"><circle cx="150" cy="150" r="72" fill="none" stroke="#8cc4ff" stroke-opacity=".5" stroke-width="1" stroke-dasharray="1 9"/></svg><svg viewBox="0 0 300 300" aria-hidden="true">
      ${arc(128,ds.tp,'#ff8a3d',7)}${arc(114,ds.hp,'#4da3ff',7)}${arc(100,water,'#5fe0ff',7)}${arc(86,bud,bud>.9?'#e8765f':'#ffb27a',7)}
-     <g class="spin f"><circle cx="150" cy="150" r="72" fill="none" stroke="#8cc4ff" stroke-opacity=".5" stroke-width="1" stroke-dasharray="1 9"/></g>
      <circle cx="150" cy="150" r="66" fill="url(#ccg)"/><defs><radialGradient id="ccg"><stop offset="0" stop-color="#1d4fa8" stop-opacity=".55"/><stop offset="1" stop-color="#050c1a" stop-opacity="0"/></radialGradient></defs>
    </svg>
    <div class="cc-mid"><div class="d">${esc(now.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'}))}</div><div class="t" id="clock">${esc(now.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'}))}</div><div class="g">${greet}</div></div></div>
@@ -1828,6 +1860,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   else if(b.id==='s_vtest'&&tts){const n=settings().name;tts.speak(`Good day${n?', '+n:''}. Mr Avenir at your service.`,settings().voiceName?{voice:settings().voiceName}:undefined)}
   else if(b.id==='s_notif'){Notification.requestPermission().then(()=>render())}
   else if(b.id==='s_ics')icsExport();
+  else if(b.id==='s_lite'){const st=settings();put({...st,lite:!st.lite});applyLite()}
   else if(b.id==='s_greet'){const st=settings();put({...st,greet:st.greet===false})}
   else if(b.id==='s_siri'){navigator.clipboard?.writeText(location.origin+location.pathname+'#talk').then(()=>toast('Link copied. Paste it into the Shortcut.'),()=>toast('Copy was blocked.'))}
 });
@@ -2009,6 +2042,7 @@ function start(){
   if(list('watch').length)setTimeout(()=>loadPrices(list('watch').map(w=>w.title)).then(()=>{if(S.route==='life'&&!busyField())render()}).catch(()=>{}),2500);
   fromHash();animateIn();checkReminders();setTimeout(nudges,4000);
   if(location.hash==='#talk'||(settings().greet!==false&&!sessionStorage.getItem('mr-avenir.greeted'))){try{sessionStorage.setItem('mr-avenir.greeted','1')}catch(_){}if(location.hash==='#talk')history.replaceState(null,'','#assistant');showHud(true)}
+  applyLite();
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;let reloaded=false;
     navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!reloaded){reloaded=true;location.reload()}});
     navigator.serviceWorker.register('sw.js?v='+APP_VERSION,{updateViaCache:'none'}).then(reg=>{reg.update().catch(()=>{});
