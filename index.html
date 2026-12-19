@@ -329,6 +329,9 @@ img,canvas,svg,video{max-width:100%}
   .cc-leg .lbl{white-space:nowrap}
   .engage{font-size:13px}
 }
+.hudchips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:520px;margin:12px auto 0;padding:0 16px}
+.hudchips .chip{font:600 14px Inter,system-ui;color:#e8f1ff;background:#0c1a33cc;border:1px solid #2a4f86;border-radius:999px;padding:9px 14px;touch-action:manipulation}
+.hudchips .chip:active{transform:scale(.96);background:#163a6b}
 </style>
 </head>
 <body>
@@ -336,7 +339,7 @@ img,canvas,svg,video{max-width:100%}
 <div class="app">
   <header class="top">
     <div class="mark" aria-hidden="true" style="overflow:hidden;padding:0"><img src="icons/mra-192.png" alt="" width="38" height="38" style="width:100%;height:100%;display:block"></div>
-    <div class="brand">Mr Avenir<small id="sub">Your personal chief of staff · v10</small></div>
+    <div class="brand">Mr Avenir<small id="sub">Your personal chief of staff · v11</small></div>
     <div class="sync hide" id="sync"><i></i><span>On this device</span></div><a href="#settings" aria-label="Settings" style="margin-left:auto;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);color:var(--mut)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a>
   </header>
   <div id="alerts"></div>
@@ -364,6 +367,7 @@ img,canvas,svg,video{max-width:100%}
   <div class="hudst" id="hudst">Tap to wake</div>
   <div class="hudyou" id="hudyou"></div>
   <div class="hudme" id="hudme"></div>
+  <div class="hudchips" id="hudchips"></div>
   <div class="hudacts"><button class="btn" id="hudgo">Wake Mr Avenir</button><button class="btn ghost" id="hudend">Not now</button></div>
 </div>
 <div class="toast" id="toast"><span id="toastT"></span><button id="toastB">Undo</button></div>
@@ -891,7 +895,7 @@ document.addEventListener('click',e=>{if(swMoved&&e.target.closest('[data-swipe]
   size();let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{size();if(RM)draw(0)},150)});go();
   document.addEventListener('visibilitychange',go);window.__bgGo=go})();
 
-const APP_VERSION='10';
+const APP_VERSION='11';
 function applyLite(){const on=!!(typeof settings==='function'&&settings().lite);document.body.classList.toggle('lite',on);window.__lite=on;if(!on)window.__bgGo&&window.__bgGo()}
 /* ---------- standalone app: key, speech, Claude API, free local assistant ---------- */
 const KK='mr-avenir.key';
@@ -1885,7 +1889,7 @@ function stopConvo(silent){convo=false;if(hudOn)setTimeout(hideHud,silent?1600:0
 function listenTurn(){if(!convo||!dict||busy)return;baseTxt='';askEl.value='';askEl.style.height='auto';
   dict.start().catch(err=>{stopConvo();toast(err&&err.code==='not_granted'?'Microphone access was refused. Allow it in iPhone Settings, then Safari.':'I couldn’t start listening. Tap Talk to try again.')})}
 function vopt(){return settings().voiceName?{voice:settings().voiceName}:undefined}
-function afterReply(out){if(hudOn)$('hudme').innerHTML=mdLite(String(out||'').slice(0,600))+linksHtml2(outLinks);
+function afterReply(out){showChips(false);if(hudOn)$('hudme').innerHTML=mdLite(String(out||'').slice(0,600))+linksHtml2(outLinks);
   const say=String(out||'').replace(/\*\*/g,'').replace(/^[-•] /gm,'').replace(/[📅☕🎙]/gu,'').slice(0,2000);
   if(tts&&(settings().voice||convo)&&say){speaking=true;orb('talk','Speaking…');
     tts.speak(say,vopt()).catch(()=>{}).finally(()=>{speaking=false;if(convo)setTimeout(listenTurn,250);else orb('',readyText())})}
@@ -2004,18 +2008,18 @@ function drawHud(ts){
   for(let k=0;k<72;k++){const a=k*Math.PI/36+t*.1,R1=.49*W,R2=R1-(k%6?4:10)*dpr;x.beginPath();x.moveTo(c+Math.cos(a)*R1,H/2+Math.sin(a)*R1);x.lineTo(c+Math.cos(a)*R2,H/2+Math.sin(a)*R2);x.strokeStyle=`rgba(${col},.35)`;x.lineWidth=1*dpr;x.stroke()}
   if(hudMode==='talk'||hudMode==='listen'){x.beginPath();for(let k=0;k<=120;k++){const a=k/120*2*Math.PI;const rr=.2*W*(1+(hudMode==='talk'?.08:.03)*Math.sin(a*6+t*9)*Math.sin(t*5+k));x.lineTo(c+Math.cos(a)*rr,H/2+Math.sin(a)*rr)}x.strokeStyle=`rgba(${col},.8)`;x.lineWidth=1.5*dpr;x.stroke()}
   hudRaf=hudOn?requestAnimationFrame(drawHud):0}
-function greeting(){const st=settings(),t=today(),h=new Date().getHours();
-  const tk=openTasks().filter(x=>x.due&&x.due<=t).length;const ev=list('event').filter(e=>e.date===t&&e.time).sort((a,b)=>a.time.localeCompare(b.time));
-  const nowT=pad(new Date().getHours())+':'+pad(new Date().getMinutes());const next=ev.find(e=>e.time>=nowT);
-  let s=`${h<5?'Still up':h<12?'Good morning':h<18?'Good afternoon':'Good evening'}${st.name?', '+st.name:''}. Mr Avenir at your service. `;
-  {const wl=weatherLine();if(wl)s+='It’s '+wl+' ';}
-  s+=lifeGreet();
-  s+=tk?`You have ${tk} task${tk>1?'s':''} for today. `:'Your task list for today is clear. ';
-  if(next)s+=`Next up, ${next.title} at ${fmtTime(next.time)}. `;
-  if(autoNotes.length){s+='While you were away, I '+autoNotes.map(x=>x.charAt(0).toLowerCase()+x.slice(1)).join(', and ')+'. Say undo if you’d rather I hadn’t. ';autoNotes=[]}
-  return s+'How can I help?'}
+function greeting(){const st=settings(),h=new Date().getHours();
+  let s=`${h<5?'Still up':h<12?'Good morning':h<18?'Good afternoon':'Good evening'}${st.name?', '+st.name:''}. What can I do for you?`;
+  if(autoNotes.length){s+=' I also tidied a few things while you were away. Ask “what did you do” any time.';autoNotes=[]}
+  return s}
+const HUDCHIPS=[['☀️ Brief me','brief me'],['🗓 Plan my day','plan my day'],['✅ Add a task','add a task'],['🌤 Weather','weather'],['💬 Send a message','send a message'],['🏋️ Gym','gym report']];
+function showChips(on){const el=$('hudchips');if(!el)return;el.innerHTML=on?HUDCHIPS.map(([l,q])=>`<button class="chip" data-hudq="${esc(q)}">${esc(l)}</button>`).join(''):''}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-hudq]');if(!b)return;e.stopPropagation();const q=b.dataset.hudq;showChips(false);
+  if(q==='add a task'||q==='send a message'){const m=q==='add a task'?'Sure. Just say the task, for example “call the bank tomorrow at 10”.':'Sure. Say who and what, for example “text Mum I’m on my way”.';$('hudme').textContent=m;
+    if(tts){try{dict&&dict.stop()}catch(_){}speaking=true;orb('talk','Speaking…');tts.speak(m,vopt()).catch(()=>{}).finally(()=>{speaking=false;listenTurn()})}return}
+  try{dict&&dict.stop()}catch(_){}if(tts)tts.stop();speaking=false;clearTimeout(sendT);askEl.value=q;$('send').click()},true);
 function wake(){showHud(false);chime(true);convo=true;misses=0;setConvoUI();
-  const g=greeting();$('hudme').textContent=g;
+  const g=greeting();$('hudme').textContent=g;showChips(true);
   if(tts){speaking=true;orb('talk','Speaking…');tts.speak(g,vopt()).catch(()=>{}).finally(()=>{speaking=false;listenTurn()})}else listenTurn()}
 $('hudgo').addEventListener('click',e=>{e.stopPropagation();wake()});
 $('hudend').addEventListener('click',e=>{e.stopPropagation();if(convo){stopConvo();chime(false)}hideHud()});
