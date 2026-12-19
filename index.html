@@ -344,6 +344,7 @@ img,canvas,svg,video{max-width:100%}
 .restbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--tab) + var(--bot) + 12px);z-index:40;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:16px;background:#0c1a33f2;border:1px solid #ff8a3d88;box-shadow:0 10px 30px #000a;color:#e8f1ff;font:600 14px Inter,system-ui}
 .restbar b{font:700 22px Orb,Sora,monospace;color:#ffb27a;min-width:64px;text-align:center}
 .restbar button{background:#16305a;border:1px solid #2a4f86;color:#e8f1ff;border-radius:10px;padding:6px 10px;font:600 13px Inter}
+.cal i b.x{background:#5fe0a0!important}
 </style>
 </head>
 <body>
@@ -351,7 +352,7 @@ img,canvas,svg,video{max-width:100%}
 <div class="app">
   <header class="top">
     <div class="mark" aria-hidden="true" style="overflow:hidden;padding:0"><img src="icons/mra-192.png" alt="" width="38" height="38" style="width:100%;height:100%;display:block"></div>
-    <div class="brand">Mr Avenir<small id="sub">Your personal chief of staff · v19</small></div>
+    <div class="brand">Mr Avenir<small id="sub">Your personal chief of staff · v20</small></div>
     <div class="sync hide" id="sync"><i></i><span>On this device</span></div><a href="#settings" aria-label="Settings" style="margin-left:auto;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);color:var(--mut)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a>
   </header>
   <div id="alerts"></div>
@@ -478,7 +479,7 @@ const PRI=[['high','High'],['med','Medium'],['low','Low']];
 function editTask(t){t=t||{id:uid('t'),kind:'task',due:today(),priority:'med',done:false,projectId:S.proj||''};
   form(t.created?'Edit task':'New task',[{k:'title',label:'Task',ph:'What needs doing?'},{k:'due',label:'Due date',type:'date'},{k:'time',label:'Time (optional)',type:'time'},{k:'priority',label:'Priority',type:'select',opts:PRI},{k:'projectId',label:'Project',type:'select',opts:projOpts()},{k:'notes',label:'Details',type:'textarea',ph:'Optional'}],t,put,'Task')}
 function editEvent(e){e=e||{id:uid('e'),kind:'event',date:S.sel||today(),time:'09:00',remind:'15'};
-  form(e.created?'Edit event':'New event',[{k:'title',label:'Event',ph:'Meeting, appointment…'},{k:'date',label:'Date',type:'date'},{k:'time',label:'Time',type:'time'},{k:'remind',label:'Reminder',type:'select',opts:[['','None'],['0','At time of event'],['5','5 minutes before'],['15','15 minutes before'],['30','30 minutes before'],['60','1 hour before'],['1440','1 day before']]},{k:'place',label:'Location',ph:'Optional'}],e,o=>{o.notified=false;put(o)},'Event')}
+  form(e.created?'Edit event':'New event',[{k:'title',label:'Event',ph:'Meeting, appointment…'},{k:'date',label:'Date',type:'date'},{k:'time',label:'Time',type:'time'},{k:'remind',label:'Reminder',type:'select',opts:[['','None'],['0','At time of event'],['5','5 minutes before'],['15','15 minutes before'],['30','30 minutes before'],['60','1 hour before'],['1440','1 day before']]},{k:'place',label:'Location',ph:'Optional'}],e,o=>{o.notified=false;put(o);autoCal(o,e.created?e:null)},'Event')}
 function editProject(p){p=p||{id:uid('p'),kind:'project',status:'active'};
   form(p.created?'Edit project':'New project',[{k:'title',label:'Project',ph:'Launch, renovation, course…'},{k:'desc',label:'Outcome',type:'textarea',ph:'What does done look like?'},{k:'deadline',label:'Deadline',type:'date'},{k:'status',label:'Status',type:'select',opts:[['active','Active'],['paused','Paused'],['done','Completed']]}],p,put,'Project')}
 function editGoal(g){g=g||{id:uid('g'),kind:'goal',progress:0,milestones:[]};
@@ -570,16 +571,16 @@ function tasksView(){
     const y=base.getFullYear(),m=base.getMonth(),start=new Date(y,m,1-((new Date(y,m,1).getDay()+6)%7));
     const evs=list('event'),tks=list('task').filter(x=>!x.done&&x.due);const t=today();
     let cells='';for(let i=0;i<42;i++){const d=new Date(start);d.setDate(start.getDate()+i);const s=ymd(d);
-      const e=evs.some(x=>x.date===s),k=tks.some(x=>x.due===s);
-      cells+=`<button data-day="${s}" class="${d.getMonth()!==m?'o':''} ${s===t?'t':''} ${s===S.sel?'s':''}" aria-label="${s}">${d.getDate()}${e||k?`<i>${e?'<b></b>':''}${k?'<b class="k"></b>':''}</i>`:''}</button>`}
+      const e=evs.some(x=>x.date===s),k=tks.some(x=>x.due===s),xx=calExtras(s).length;
+      cells+=`<button data-day="${s}" class="${d.getMonth()!==m?'o':''} ${s===t?'t':''} ${s===S.sel?'s':''}" aria-label="${s}">${d.getDate()}${e||k||xx?`<i>${e?'<b></b>':''}${k?'<b class="k"></b>':''}${xx?'<b class="x"></b>':''}</i>`:''}</button>`}
     const dayE=evs.filter(x=>x.date===S.sel).sort((a,b)=>(a.time||'').localeCompare(b.time||''));
-    const dayT=list('task').filter(x=>x.due===S.sel);
+    const dayT=list('task').filter(x=>x.due===S.sel),dayX=calExtras(S.sel);
     h+=`<section class="card"><div class="row" style="margin-bottom:10px"><button class="btn ghost sm" data-mon="-1" aria-label="Previous month">‹</button><h2 class="grow" style="text-align:center;margin:0">${base.toLocaleDateString(undefined,{month:'long',year:'numeric'})}</h2><button class="btn ghost sm" data-mon="1" aria-label="Next month">›</button></div>
     <div class="cal">${['M','T','W','T','F','S','S'].map(x=>`<div class="h">${x}</div>`).join('')}${cells}</div>
-    <div class="legend"><span><i style="background:var(--ice)"></i>Event</span><span><i style="background:var(--gold)"></i>Task due</span><button class="gold" data-today="1" style="margin-left:auto">Today</button></div></section>
+    <div class="legend"><span><i style="background:var(--ice)"></i>Event</span><span><i style="background:var(--gold)"></i>Task due</span><span><i style="background:#5fe0a0"></i>Bills, birthdays, more</span><button class="gold" data-today="1" style="margin-left:auto">Today</button></div></section>
     <section class="card"><h2>${esc(fmtDay(S.sel))} <button class="lnk" data-newevent="1">Add event</button></h2><div class="list">
     ${dayE.map(e=>`<div class="item"><span class="time">${esc(fmtTime(e.time))}</span><button class="tap" data-editev="${e.id}"><div class="t">${esc(e.title)}</div><div class="meta">${e.place?esc(e.place)+' · ':''}${e.remind!==''&&e.remind!=null?'Reminder on':'No reminder'}</div></button></div>`).join('')}
-    ${dayT.map(taskRow).join('')}${!dayE.length&&!dayT.length?'<div class="empty">Nothing on this day.</div>':''}</div></section>`;
+    ${dayX.map(x=>`<div class="item"><span class="time" style="font-size:18px">${x.i}</span><button class="tap" data-${x.a}="${x.id}"><div class="t">${esc(x.t)}</div><div class="meta">${esc(x.m)}</div></button></div>`).join('')}${dayT.map(taskRow).join('')}${!dayE.length&&!dayT.length&&!dayX.length?'<div class="empty">Nothing on this day.</div>':''}</div></section>`;
   }else{
     const ps=list('project').sort((a,b)=>(a.status==='done')-(b.status==='done')||(a.deadline||'9').localeCompare(b.deadline||'9'));
     h+=ps.length?ps.map(p=>{const ts=list('task').filter(x=>x.projectId===p.id),d=ts.filter(x=>x.done).length,pc=ts.length?Math.round(100*d/ts.length):0;
@@ -665,7 +666,7 @@ function settingsView(){
   </section>
   <section class="card"><h2>Reminders</h2>
     <p class="mut small" style="margin-top:0">Reminders pop up and are spoken while Mr Avenir is open. For alerts when the app is closed, add your events to the iPhone Calendar, which keeps the alarm.</p>
-    <div class="row wrap" style="gap:8px">${np==='default'?'<button class="btn ghost sm" id="s_notif">Allow notifications</button>':''}<button class="btn ghost sm" id="s_ics">Add upcoming events to iPhone Calendar</button></div>
+    <div class="row wrap" style="gap:8px">${np==='default'?'<button class="btn ghost sm" id="s_notif">Allow notifications</button>':''}<button class="btn ghost sm" data-calall="1">📅 Add events, birthdays, trips and bills to my phone calendar</button></div>
     ${np==='granted'?'<p class="mut small">Notifications are on.</p>':''}
   </section>
   <section class="card"><h2>Your data</h2>
@@ -712,7 +713,7 @@ const TOOLS=[
  {name:'update_task',description:'Change a task’s title, due date, time or priority.',inputSchema:{type:'object',properties:{id:{type:'string'},title:{type:'string'},due:{type:'string'},time:{type:'string'},priority:{type:'string',enum:['high','med','low']}},required:['id']},
   execute(i){const o=get(i.id);if(!o||o.kind!=='task')throw new Error('No task with that id');const n={...o};for(const k of['title','due','time','priority'])if(i[k]!=null)n[k]=i[k];put(n,1);did.push('Updated: '+n.title);return{ok:true}}},
  {name:'add_event',description:'Add a calendar event, optionally with a reminder.',inputSchema:{type:'object',properties:{title:{type:'string'},date:{type:'string',description:'YYYY-MM-DD'},time:{type:'string',description:'HH:MM 24h'},remind_minutes_before:{type:'number'},place:{type:'string'}},required:['title','date']},
-  execute(i){const o={id:uid('e'),kind:'event',title:i.title,date:i.date,time:i.time||'09:00',remind:i.remind_minutes_before!=null?String(i.remind_minutes_before):'15',place:i.place||'',notified:false};put(o,1);did.push('Scheduled: '+o.title+' · '+fmtDay(o.date)+' '+fmtTime(o.time));return{ok:true,id:o.id}}},
+  execute(i){const o={id:uid('e'),kind:'event',title:i.title,date:i.date,time:i.time||'09:00',remind:i.remind_minutes_before!=null?String(i.remind_minutes_before):'15',place:i.place||'',notified:false};put(o,1);did.push('Scheduled: '+o.title+' · '+fmtDay(o.date)+' '+fmtTime(o.time));try{outLinks.push({label:'📅 Add to phone calendar',cal:o.id})}catch(_){}return{ok:true,id:o.id}}},
  {name:'add_note',description:'Save a note.',inputSchema:{type:'object',properties:{title:{type:'string'},body:{type:'string'}},required:['title','body']},
   execute(i){const o={id:uid('n'),kind:'note',title:i.title,body:i.body,pinned:''};put(o,1);did.push('Saved note: '+o.title);return{ok:true}}},
  {name:'add_goal',description:'Create a goal with optional milestones.',inputSchema:{type:'object',properties:{title:{type:'string'},why:{type:'string'},target:{type:'string',description:'YYYY-MM-DD'},milestones:{type:'array',items:{type:'string'}}},required:['title']},
@@ -911,7 +912,7 @@ document.addEventListener('click',e=>{if(swMoved&&e.target.closest('[data-swipe]
   size();let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{size();if(RM)draw(0)},150)});go();
   document.addEventListener('visibilitychange',go);window.__bgGo=go})();
 
-const APP_VERSION='19';
+const APP_VERSION='20';
 document.addEventListener('change',e=>{const id=e.target.id;if(id==='s_vrate'||id==='s_vpitch'){const st=settings();put({...st,[id==='s_vrate'?'vrate':'vpitch']:e.target.value},1);render();if(tts){const n=st.name;tts.speak(`Very good${n?', '+n:''}. How does this sound?`,st.voiceName?{voice:st.voiceName}:undefined)}}});
 function applyLite(){const on=!!(typeof settings==='function'&&settings().lite);document.body.classList.toggle('lite',on);window.__lite=on;if(!on)window.__bgGo&&window.__bgGo()}
 /* ---------- standalone app: key, speech, Claude API, free local assistant ---------- */
@@ -1090,13 +1091,13 @@ function editHealth(k){const d=healthDoc();const L={sleep:'Hours slept last nigh
   openSheet(`<h2>${L[k]}</h2>${field({k:'v',label:L[k],type:'number'},d[k])}<div class="acts"><button class="btn grow" data-act="save">Save</button><button class="btn ghost" data-act="close">Cancel</button></div>`,()=>{put({...healthDoc(),[k]:$('f_v').value.trim()},1);closeSheet();render()})}
 function editMeal(d){const m=mealDoc(d);form('Meals · '+fmtDay(d),[{k:'b',label:'Breakfast'},{k:'l',label:'Lunch'},{k:'d',label:'Dinner'}],{...m,created:m.created||0},o=>{put({...o,created:m.created||Date.now()})},'Meals')}
 function editPerson(p){p=p||{id:uid('pp'),kind:'person',every:''};
-  form('Person',[{k:'title',label:'Name'},{k:'rel',label:'Relationship',ph:'Friend, mum, client…'},{k:'birthday',label:'Birthday',type:'date'},{k:'phone',label:'Phone',type:'tel'},{k:'email',label:'Email',type:'email'},{k:'every',label:'Keep in touch every (days)',type:'number',ph:'e.g. 14'},{k:'note',label:'Notes',type:'textarea',ph:'Gift ideas, kids’ names, favourite food…'}],p,saveForm,'Person')}
+  form('Person',[{k:'title',label:'Name'},{k:'rel',label:'Relationship',ph:'Friend, mum, client…'},{k:'birthday',label:'Birthday',type:'date'},{k:'phone',label:'Phone',type:'tel'},{k:'email',label:'Email',type:'email'},{k:'every',label:'Keep in touch every (days)',type:'number',ph:'e.g. 14'},{k:'note',label:'Notes',type:'textarea',ph:'Gift ideas, kids’ names, favourite food…'}],p,o=>{saveForm(o);autoCal(o,p.created?p:null)},'Person')}
 function editChore(c){c=c||{id:uid('c'),kind:'chore',every:'7',last:''};
   form('Chore',[{k:'title',label:'Chore',ph:'Vacuum, laundry, plants…'},{k:'every',label:'Every how many days',type:'number'},{k:'last',label:'Last done',type:'date'}],c,saveForm,'Chore')}
 function editBook(b){b=b||{id:uid('bk'),kind:'book',status:'reading',progress:0};
   form('Book or course',[{k:'title',label:'Title'},{k:'author',label:'Author or teacher'},{k:'status',label:'Status',type:'select',opts:[['reading','In progress'],['want','Want to start'],['done','Finished']]},{k:'progress',label:'Progress',type:'range'}],b,saveForm,'Book')}
 function editTrip(x){x=x||{id:uid('tr'),kind:'trip',date:'',packing:[]};
-  form('Trip',[{k:'title',label:'Destination'},{k:'date',label:'Leaving',type:'date'},{k:'end',label:'Back',type:'date'},{k:'notes',label:'Notes',type:'textarea',ph:'Flight, hotel, plans…'}],x,o=>{if(!(o.packing||[]).length)o.packing=PACK.map(t=>({t,done:false}));saveForm(o)},'Trip')}
+  form('Trip',[{k:'title',label:'Destination'},{k:'date',label:'Leaving',type:'date'},{k:'end',label:'Back',type:'date'},{k:'notes',label:'Notes',type:'textarea',ph:'Flight, hotel, plans…'}],x,o=>{if(!(o.packing||[]).length)o.packing=PACK.map(t=>({t,done:false}));saveForm(o);autoCal(o,x.created?x:null)},'Trip')}
 const PACK=['Passport / ID','Tickets and bookings','Phone charger','Clothes','Toiletries','Medication','Wallet and cards','Headphones'];
 function lifeEdit(id){const o=get(id);if(!o)return;if(['watch','trade','dproj','skill','card'].includes(o.kind))return lifeEdit2(o);if(o.kind==='lift')return editLift(o);({txn:editTxn,bill:editBill,person:editPerson,chore:editChore,book:editBook,trip:editTrip}[o.kind]||(()=>{}))(o)}
 function lifeAdd(){const s=S.seg.life||'money';({money:()=>editTxn(),health:()=>editHealth('sleep'),food:()=>editMeal(today()),people:()=>editPerson(),home:()=>editChore(),growth:()=>editBook(),learn:()=>editSkill(),gym:()=>editLift(),trade:()=>editTrade(),design:()=>editDproj(),travel:()=>editTrip()}[s])()}
@@ -2000,7 +2001,36 @@ function billIcs(ids){const bs=ids?ids.map(get).filter(Boolean):list('bill');if(
   L.push('END:VCALENDAR');const blob=new Blob([L.join('\r\n')],{type:'text/calendar'});const url=URL.createObjectURL(blob);
   const a=document.createElement('a');a.href=url;a.download='mr-avenir-bills.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);
   toast(ids&&ids.length===1?'Tap “Add to Calendar” to save the reminder.':'Opening Calendar. Tap “Add All” to save your bill reminders.')}
-document.addEventListener('click',e=>{if(e.target.closest('[data-billcal]'))billIcs();const one=e.target.closest('[data-billcal1]');if(one){billIcs([one.dataset.billcal1]);one.textContent='✓ Sent to Calendar'}});
+document.addEventListener('click',e=>{if(e.target.closest('[data-billcal]'))billIcs();const one=e.target.closest('[data-billcal1]');if(one){const o=get(one.dataset.billcal1);if(o&&o.kind==='bill')billIcs([o.id]);else if(o)calAdd([o.id]);one.textContent='✓ Sent to Calendar'}});
+/* ---------- calendar: everything with a date, plus phone-calendar alerts ---------- */
+function calExtras(s){const out=[],k=s.slice(0,7),y=+s.slice(0,4),mo=+s.slice(5,7),dim=new Date(y,mo,0).getDate();
+  for(const b of list('bill')){if(k<billStart(b))continue;const d=Math.min(+b.day||1,dim);if(s.slice(8)===pad(d))out.push({i:'💳',t:`${b.title} · ${money(b.amount)}`,m:billPaid(b,k)?'Bill · paid':'Bill due',id:b.id,a:'ledit'})}
+  for(const p of list('person'))if(p.birthday&&p.birthday.slice(5)===s.slice(5)&&s>=p.birthday){const age=+s.slice(0,4)-+p.birthday.slice(0,4);out.push({i:'🎂',t:`${p.title}’s birthday`,m:age>0&&age<120&&p.birthday.slice(0,4)>'1900'?`Turns ${age}`:'Birthday',id:p.id,a:'ledit'})}
+  for(const x of list('trip'))if(x.date&&s>=x.date&&s<=(x.end||x.date))out.push({i:'✈️',t:x.title,m:s===x.date?'Trip starts':s===(x.end||x.date)?'Back home':'On your trip',id:x.id,a:'ledit'});
+  for(const c of list('chore'))if(choreDue(c)===s)out.push({i:'🧹',t:c.title,m:'Chore',id:c.id,a:'ledit'});
+  for(const p of list('project'))if(p.deadline===s&&p.status!=='done')out.push({i:'📁',t:p.title,m:'Project deadline',id:p.id,a:'editp'});
+  for(const g of list('goal'))if(g.target===s)out.push({i:'🎯',t:g.title,m:'Goal target date',id:g.id,a:'editg'});
+  return out}
+function icsSave(L,name,msg){const blob=new Blob([L.join('\r\n')],{type:'text/calendar'});const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),8000);
+  toast(msg||(/iPhone|iPad|Mac/.test(navigator.userAgent)?'Tap “Add” to save it to your calendar.':'Open the downloaded file to add it to your calendar.'))}
+function calAdd(ids){const z=x=>String(x||'').replace(/[\\;,]/g,m=>'\\'+m).replace(/\n/g,'\\n');const st=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
+  const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Mr Avenir//EN','CALSCALE:GREGORIAN'];let n=0;
+  for(const o of ids.map(get).filter(Boolean)){
+    if(o.kind==='event'&&o.date){const [h,m]=(o.time||'09:00').split(':').map(Number);const s0=o.date.replace(/-/g,'')+'T'+pad(h)+pad(m)+'00',e0=o.date.replace(/-/g,'')+'T'+pad(Math.min(23,h+1))+pad(m)+'00';
+      L.push('BEGIN:VEVENT','UID:'+o.id+'@mr-avenir','DTSTAMP:'+st,'DTSTART:'+s0,'DTEND:'+e0,'SUMMARY:'+z(o.title));if(o.place)L.push('LOCATION:'+z(o.place));
+      const r=o.remind===''||o.remind==null?null:+o.remind;if(r!=null)L.push('BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+z(o.title),'TRIGGER:-PT'+r+'M','END:VALARM');
+      if(r==null||r<1440)L.push('BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+z('Tomorrow: '+o.title),'TRIGGER:-P1D','END:VALARM');L.push('END:VEVENT');n++}
+    else if(o.kind==='person'&&o.birthday){const nb=nextBday(o).replace(/-/g,'');const nx=ymd(new Date(pd(nextBday(o)).getTime()+864e5)).replace(/-/g,'');
+      L.push('BEGIN:VEVENT','UID:bday-'+o.id+'@mr-avenir','DTSTAMP:'+st,'DTSTART;VALUE=DATE:'+nb,'DTEND;VALUE=DATE:'+nx,'RRULE:FREQ=YEARLY','SUMMARY:'+z('🎂 '+o.title+'’s birthday'),'TRANSP:TRANSPARENT',
+        'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+z(o.title+'’s birthday is tomorrow'),'TRIGGER:-PT15H','END:VALARM','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+z('Today is '+o.title+'’s birthday'),'TRIGGER:PT9H','END:VALARM','END:VEVENT');n++}
+    else if(o.kind==='trip'&&o.date){const en=ymd(new Date(pd(o.end||o.date).getTime()+864e5)).replace(/-/g,'');
+      L.push('BEGIN:VEVENT','UID:trip-'+o.id+'@mr-avenir','DTSTAMP:'+st,'DTSTART;VALUE=DATE:'+o.date.replace(/-/g,''),'DTEND;VALUE=DATE:'+en,'SUMMARY:'+z('✈️ '+o.title),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+z('Trip tomorrow: '+o.title+'. Time to pack.'),'TRIGGER:-PT6H','END:VALARM','END:VEVENT');n++}}
+  if(!n)return toast('Nothing with a date to add.');L.push('END:VCALENDAR');icsSave(L,'mr-avenir-'+(n>1?'calendar':'reminder')+'.ics')}
+function autoCal(o,prev){if(settings().calAuto===false)return;if(o.kind==='event'&&(!prev||prev.date!==o.date||prev.time!==o.time||prev.title!==o.title||prev.remind!==o.remind))calAdd([o.id]);
+  else if(o.kind==='person'&&o.birthday&&(!prev||prev.birthday!==o.birthday||prev.title!==o.title))calAdd([o.id]);else if(o.kind==='trip'&&o.date&&(!prev||prev.date!==o.date||prev.end!==o.end))calAdd([o.id])}
+function calAddAll(){const ids=[...list('event').filter(e=>e.date>=today()),...list('person').filter(p=>p.birthday),...list('trip').filter(x=>(x.end||x.date)>=today())].map(o=>o.id);if(ids.length)calAdd(ids);if(list('bill').length)setTimeout(billIcs,1200);if(!ids.length&&!list('bill').length)toast('Nothing to add yet.')}
+document.addEventListener('click',e=>{if(e.target.closest('[data-calall]'))calAddAll()});
 function icsExport(){
   const t=today();const ev=list('event').filter(e=>e.date>=t).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
   if(!ev.length){toast('No upcoming events to add.');return}
