@@ -339,7 +339,7 @@ img,canvas,svg,video{max-width:100%}
 <div class="app">
   <header class="top">
     <div class="mark" aria-hidden="true" style="overflow:hidden;padding:0"><img src="icons/mra-192.png" alt="" width="38" height="38" style="width:100%;height:100%;display:block"></div>
-    <div class="brand">Mr Avenir<small id="sub">Your personal chief of staff · v13</small></div>
+    <div class="brand">Mr Avenir<small id="sub">Your personal chief of staff · v14</small></div>
     <div class="sync hide" id="sync"><i></i><span>On this device</span></div><a href="#settings" aria-label="Settings" style="margin-left:auto;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);color:var(--mut)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a>
   </header>
   <div id="alerts"></div>
@@ -898,7 +898,7 @@ document.addEventListener('click',e=>{if(swMoved&&e.target.closest('[data-swipe]
   size();let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{size();if(RM)draw(0)},150)});go();
   document.addEventListener('visibilitychange',go);window.__bgGo=go})();
 
-const APP_VERSION='13';
+const APP_VERSION='14';
 document.addEventListener('change',e=>{const id=e.target.id;if(id==='s_vrate'||id==='s_vpitch'){const st=settings();put({...st,[id==='s_vrate'?'vrate':'vpitch']:e.target.value},1);render();if(tts){const n=st.name;tts.speak(`Very good${n?', '+n:''}. How does this sound?`,st.voiceName?{voice:st.voiceName}:undefined)}}});
 function applyLite(){const on=!!(typeof settings==='function'&&settings().lite);document.body.classList.toggle('lite',on);window.__lite=on;if(!on)window.__bgGo&&window.__bgGo()}
 /* ---------- standalone app: key, speech, Claude API, free local assistant ---------- */
@@ -959,13 +959,15 @@ function mealDoc(d){return get('ml_'+d)||{id:'ml_'+d,kind:'meal',date:d,b:'',l:'
 function nextBday(p){if(!p.birthday)return null;const md=p.birthday.slice(-5);const y=new Date().getFullYear();let s=`${y}-${md}`;if(s<today())s=`${y+1}-${md}`;return s}
 function daysTo(s){return Math.round((pd(s)-pd(today()))/864e5)}
 function choreDue(c){return c.last?addDays(c.last,+c.every||7):today()}
-function billDue(b){const t=today(),y=+t.slice(0,4),m=+t.slice(5,7);const dim=new Date(y,m,0).getDate();return`${y}-${pad(m)}-${pad(Math.min(+b.day||1,dim))}`}
+function nextYm(k){let y=+k.slice(0,4),m=+k.slice(5,7)+1;if(m>12){m=1;y++}return y+'-'+pad(m)}
+function billStart(b){if(b.from)return b.from;const t=today();return(+b.day||1)<+t.slice(8,10)?nextYm(ym(t)):ym(t)}
+function billDue(b){const t=today();let k=ym(t);const st=billStart(b);if(k<st)k=st;const y=+k.slice(0,4),m=+k.slice(5,7);const dim=new Date(y,m,0).getDate();return`${y}-${pad(m)}-${pad(Math.min(+b.day||1,dim))}`}
 const BILLTYPES=[['rent','🏠 Rent / mortgage'],['power','💡 Electricity'],['water','🚿 Water'],['gas','🔥 Gas'],['phone','📱 Phone'],['internet','🌐 Internet / TV'],['insurance','🛡 Insurance'],['car','🚗 Car'],['loan','🏦 Loan'],['card','💳 Credit card'],['sub','🎬 Subscription'],['school','🎓 School'],['health','🩺 Health'],['other','📄 Other']];
 const billTypeName=k=>(BILLTYPES.find(x=>x[0]===k)||BILLTYPES[BILLTYPES.length-1])[1];
 function guessBillType(t){t=String(t||'').toLowerCase();return /rent|mortgage|landlord|housing/.test(t)?'rent':/electric|power|light|edf|hydro/.test(t)?'power':/water/.test(t)?'water':/\bgas\b/.test(t)?'gas':/phone|mobile|cell|verizon|t-mobile|at&t|digicel|natcom/.test(t)?'phone':/internet|wifi|wi-fi|cable|tv|fiber|comcast|xfinity|spectrum/.test(t)?'internet':/insur/.test(t)?'insurance':/car|auto|vehicle/.test(t)?'car':/loan|student/.test(t)?'loan':/credit|card|visa|amex|mastercard/.test(t)?'card':/netflix|spotify|disney|hulu|apple|icloud|youtube|prime|subscription|gym/.test(t)?'sub':/school|tuition|college/.test(t)?'school':/doctor|health|dental|medical/.test(t)?'health':'other'}
 const billRemind=b=>b.remind===''||b.remind==null?3:+b.remind;
 function billTotals(){const bs=list('bill');const by={};let total=0,paid=0;for(const b of bs){const a=num(b.amount);total+=a;if(billPaid(b))paid+=a;const k=b.type||guessBillType(b.title);by[k]=(by[k]||0)+a}return{bs,by,total,paid,left:total-paid}}
-function billPaid(b,mo){return!!(b.paid||{})[mo||ym(today())]}
+function billPaid(b,mo){mo=mo||billDue(b).slice(0,7);return!!(b.paid||{})[mo]}
 function monthStats(){const mo=ym(today());const tx=list('txn').filter(x=>ym(x.date||'')===mo);
   const out=tx.filter(x=>x.type!=='in').reduce((a,x)=>a+(+x.amount||0),0),inc=tx.filter(x=>x.type==='in').reduce((a,x)=>a+(+x.amount||0),0);
   const cats={};tx.filter(x=>x.type!=='in').forEach(x=>cats[x.cat||'other']=(cats[x.cat||'other']||0)+(+x.amount||0));return{tx,out,inc,cats,budget:+settings().budget||0}}
@@ -1047,7 +1049,7 @@ function editTxn(x){x=x||{id:uid('x'),kind:'txn',type:'out',date:today(),cat:'ot
   form(x.type==='in'?'Income':'Expense',[{k:'amount',label:'Amount',type:'number',ph:'0.00'},{k:'note',label:'What for',ph:'Lunch, salary…'},{k:'cat',label:'Category',type:'select',opts:CATS},{k:'date',label:'Date',type:'date'}],x,o=>{o.amount=num(o.amount);if(!o.cat||o.cat==='other')o.cat=guessCat(o.note||'');saveForm(o)},'Entry')}
 function editBill(b){b=b||{id:uid('b'),kind:'bill',day:'1',paid:{}};
   b={type:guessBillType(b.title),remind:'3',...b};
-  form('Bill',[{k:'type',label:'Type of bill',type:'select',opts:BILLTYPES},{k:'title',label:'Name',ph:'Rent, phone, Netflix…'},{k:'amount',label:'Amount',type:'number'},{k:'day',label:'Due day of the month',type:'number',ph:'1'},{k:'remind',label:'Remind me this many days before',type:'number',ph:'3'}],b,o=>{o.amount=num(o.amount);if(!o.title)o.title=billTypeName(o.type).replace(/^\S+\s/,'');o.remind=String(o.remind===''?3:Math.max(0,Math.min(30,+o.remind||0)));saveForm(o)},'Bill')}
+  form('Bill',[{k:'type',label:'Type of bill',type:'select',opts:BILLTYPES},{k:'title',label:'Name',ph:'Rent, phone, Netflix…'},{k:'amount',label:'Amount',type:'number'},{k:'day',label:'Due day of the month',type:'number',ph:'1'},{k:'remind',label:'Remind me this many days before',type:'number',ph:'3'}],b,o=>{o.amount=num(o.amount);if(!o.title)o.title=billTypeName(o.type).replace(/^\S+\s/,'');o.remind=String(o.remind===''?3:Math.max(0,Math.min(30,+o.remind||0)));if(!b.from||o.day!==b.day)o.from=billStart({day:o.day});saveForm(o)},'Bill')}
 function editBudget(){const st=settings();openSheet(`<h2>Monthly budget</h2>${field({k:'budget',label:'Budget per month',type:'number'},st.budget||'')}${field({k:'currency',label:'Currency',type:'select',opts:['USD','EUR','GBP','CAD','HTG','CHF','AUD','JPY','INR','BRL','MXN','DOP','XOF','XAF'].map(c=>[c,c])},cur())}<div class="acts"><button class="btn grow" data-act="save">Save</button><button class="btn ghost" data-act="close">Cancel</button></div>`,()=>{put({...settings(),budget:num($('f_budget').value),currency:$('f_currency').value},1);closeSheet();render()})}
 function editHealth(k){const d=healthDoc();const L={sleep:'Hours slept last night',weight:'Weight',steps:'Steps today'};
   openSheet(`<h2>${L[k]}</h2>${field({k:'v',label:L[k],type:'number'},d[k])}<div class="acts"><button class="btn grow" data-act="save">Save</button><button class="btn ghost" data-act="close">Cancel</button></div>`,()=>{put({...healthDoc(),[k]:$('f_v').value.trim()},1);closeSheet();render()})}
@@ -1074,7 +1076,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button,[data-led
   else if(d.hinc){hInc(d.hinc,d.hinc==='water'?1:10);buzz();render()}
   else if(d.hdec){hInc(d.hdec,d.hdec==='water'?-1:-10);render()}
   else if(d.hset)editHealth(d.hset);
-  else if(d.billpay){const x=get(d.billpay);if(x){const p={...(x.paid||{})},m=ym(today());if(p[m])delete p[m];else{p[m]=true;burst(e.clientX,e.clientY,10)}put({...x,paid:p})}}
+  else if(d.billpay){const x=get(d.billpay);if(x){const p={...(x.paid||{})},m=billDue(x).slice(0,7);if(p[m])delete p[m];else{p[m]=true;burst(e.clientX,e.clientY,10)}put({...x,paid:p})}}
   else if(d.shop){const x=get(d.shop);if(x)put({...x,done:!x.done})}
   else if(d.shopclear){list('shop').filter(x=>x.done).forEach(x=>{S.items.delete(x.id)});saveLocal();render()}
   else if(d.touch){const x=get(d.touch);if(x){put({...x,last:today()});toast('Nice. Logged that you caught up with '+x.title)}}
@@ -1099,10 +1101,10 @@ function lifeAnswer(s,l){
     const top=Object.entries(ms.cats).sort((a,b)=>b[1]-a[1]).slice(0,3);const unpaid=list('bill').filter(b=>!billPaid(b));
     return`This month you’ve spent **${money(ms.out)}**${ms.budget?` of ${money(ms.budget)} (${money(Math.max(0,ms.budget-ms.out))} left)`:''}${ms.inc?` and earned ${money(ms.inc)}`:''}.`+(top.length?'\n\nBiggest categories:\n'+top.map(([k,v])=>`- ${catName(k)}: ${money(v)}`).join('\n'):'')+(unpaid.length?`\n\nUnpaid bills: ${unpaid.map(b=>`${b.title} (${money(b.amount)}, ${fmtDay(billDue(b))})`).join(', ')}.`:'')}
   if((m=s.match(new RegExp('^(?:new\\s+|add\\s+(?:a\\s+)?)?bill\\s*:?\\s+(.+?)\\s+'+AMT+'(?:\\s*(?:on the|on|due(?: on)?(?: the)?|every)\\s*(\\d{1,2})(?:st|nd|rd|th)?)?','i')))){
-    const o={id:uid('b'),kind:'bill',title:cap(m[1]),type:guessBillType(m[1]),amount:num(m[2]),day:m[3]||String(new Date().getDate()),remind:'3',paid:{}};put(o,1);did.push('New bill: '+o.title);return`Added the bill **${o.title}** (${billTypeName(o.type)}), ${money(o.amount)} due on day ${o.day} of each month. I’ll remind you 3 days before, with the amount. Tap **Add bill reminders to iPhone Calendar** in Life › Money so you get it even when the app is closed.`}
+    const o={id:uid('b'),kind:'bill',from:billStart({day:m[3]||String(new Date().getDate())}),title:cap(m[1]),type:guessBillType(m[1]),amount:num(m[2]),day:m[3]||String(new Date().getDate()),remind:'3',paid:{}};put(o,1);did.push('New bill: '+o.title);return`Added the bill **${o.title}** (${billTypeName(o.type)}), ${money(o.amount)} due on day ${o.day} of each month. I’ll remind you 3 days before, with the amount. Tap **Add bill reminders to iPhone Calendar** in Life › Money so you get it even when the app is closed.`}
   if(/\b(my bills|all (my )?bills|bills? total|total (of )?(my )?bills|list (my )?bills|what bills)\b/.test(l)){const bt=billTotals();if(!bt.bs.length)return'You have no bills yet. Say “bill rent 1200 on the 1st”.';const ms=monthStats();
     return`**Your bills: ${money(bt.total)} a month**\n\n`+bt.bs.slice().sort((a,b)=>(+a.day||0)-(+b.day||0)).map(b=>`- ${b.title}: ${money(b.amount)}, day ${b.day}${billPaid(b)?' (paid)':''}`).join('\n')+`\n\nPaid ${money(bt.paid)}, still to pay ${money(bt.left)}.`+(ms.inc?` Income ${money(ms.inc)}, spending ${money(ms.out)}, so ${ms.inc-ms.out-bt.total>=0?'left over':'short by'} **${money(Math.abs(ms.inc-ms.out-bt.total))}**.`:'')}
-  if((m=l.match(/^(?:i\s+)?paid\s+(?:the\s+|my\s+)?([a-z].*?)(?:\s+bill)?$/))){const b=best(list('bill'),m[1]);if(b){const p={...(b.paid||{})};p[ym(t)]=true;put({...b,paid:p},1);did.push('Paid: '+b.title);return`Marked **${b.title}** as paid for this month.`}}
+  if((m=l.match(/^(?:i\s+)?paid\s+(?:the\s+|my\s+)?([a-z].*?)(?:\s+bill)?$/))){const b=best(list('bill'),m[1]);if(b){const p={...(b.paid||{})};p[billDue(b).slice(0,7)]=true;put({...b,paid:p},1);did.push('Paid: '+b.title);return`Marked **${b.title}** as paid for this month.`}}
   // health
   if((m=l.match(/(?:(\d+|a|one|two|three|four)\s*(?:glass(?:es)?|cups?|bottles?)\s+of\s+water)|\b(?:drank|drink|had)\b.*\bwater\b|^water\b/))){const mm=l.match(/(\d+|a|one|two|three|four|five)\s*(?:glass|cup|bottle)/);const n=mm?({a:1,one:1,two:2,three:3,four:4,five:5}[mm[1]]||+mm[1]||1):1;hInc('water',n);did.push('Water +'+n);const w=healthDoc().water;return`Logged ${n} glass${n>1?'es':''} of water. You’re at **${w}/8** today.${w>=8?' Goal reached!':''}`}
   if((m=l.match(/\bslept\s+(?:for\s+)?(\d+(?:[.,]\d)?)\s*(?:h|hrs?|hours?)?/))){put({...healthDoc(),sleep:m[1].replace(',','.')},1);did.push('Sleep '+m[1]+'h');const h=num(m[1]);return`Logged **${m[1]} hours** of sleep. ${h<6?'That’s short. Go easy today and aim for an earlier night.':h>=7?'Well rested.':'Not bad.'}`}
@@ -1177,7 +1179,7 @@ TOOLS.push(
  {name:'log_money',description:'Log an expense or income in the money tracker.',inputSchema:{type:'object',properties:{type:{type:'string',enum:['expense','income']},amount:{type:'number'},note:{type:'string'},category:{type:'string',enum:CATS.map(c=>c[0])}},required:['type','amount']},
   execute(i){const o={id:uid('x'),kind:'txn',type:i.type==='income'?'in':'out',amount:+i.amount||0,note:i.note||'',cat:i.category||guessCat(i.note||''),date:today()};put(o,1);did.push((o.type==='in'?'Income: ':'Expense: ')+money(o.amount));return{ok:true}}},
  {name:'add_bill',description:'Add a recurring monthly bill.',inputSchema:{type:'object',properties:{title:{type:'string'},amount:{type:'number'},due_day:{type:'number'}},required:['title','amount']},
-  execute(i){put({id:uid('b'),kind:'bill',title:i.title,type:guessBillType(i.title),remind:'3',amount:+i.amount||0,day:String(i.due_day||1),paid:{}},1);did.push('New bill: '+i.title);return{ok:true}}},
+  execute(i){put({id:uid('b'),kind:'bill',from:billStart({day:String(i.due_day||1)}),title:i.title,type:guessBillType(i.title),remind:'3',amount:+i.amount||0,day:String(i.due_day||1),paid:{}},1);did.push('New bill: '+i.title);return{ok:true}}},
  {name:'add_shopping',description:'Add items to the shopping list.',inputSchema:{type:'object',properties:{items:{type:'array',items:{type:'string'}}},required:['items']},
   execute(i){const it=addShop((i.items||[]).join(','));did.push('Shopping: '+it.join(', '));return{ok:true}}},
  {name:'log_health',description:'Log today’s health data. water_glasses is added to today’s count.',inputSchema:{type:'object',properties:{water_glasses:{type:'number'},sleep_hours:{type:'number'},exercise_minutes:{type:'number'},weight:{type:'string'},steps:{type:'number'}}},
@@ -2084,6 +2086,7 @@ function start(){
   if(list('watch').length)setTimeout(()=>loadPrices(list('watch').map(w=>w.title)).then(()=>{if(S.route==='life'&&!busyField())render()}).catch(()=>{}),2500);
   fromHash();animateIn();checkReminders();setTimeout(nudges,4000);
   if(location.hash==='#talk'||(settings().greet!==false&&!sessionStorage.getItem('mr-avenir.greeted'))){try{sessionStorage.setItem('mr-avenir.greeted','1')}catch(_){}if(location.hash==='#talk')history.replaceState(null,'','#assistant');showHud(true)}
+  for(const b of list('bill'))if(!b.from)put({...b,from:billStart({day:b.day})},1);
   applyLite();
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;let reloaded=false;
     navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!reloaded){reloaded=true;location.reload()}});
