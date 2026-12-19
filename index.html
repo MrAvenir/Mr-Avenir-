@@ -422,7 +422,7 @@ function taskRow(t){const ov=!t.done&&t.due&&t.due<today();
   return `<div class="item${t.done?' done':''}" data-swipe="${t.id}"><button class="chk-hit" data-toggle="${t.id}" aria-label="Complete ${esc(t.title)}"><span class="chk${t.done?' on':''}"></span></button>
   <button class="tap" data-edit="${t.id}"><div class="t">${esc(t.title)}</div><div class="meta"><span><i class="pri p-${esc(t.priority||'med')}"></i>${({high:'High',med:'Medium',low:'Low'})[t.priority]||'Medium'}</span>${t.due?`<span class="${ov?'over':''}">${esc(fmtDay(t.due))}${t.time?' · '+esc(fmtTime(t.time)):''}</span>`:''}${t.projectId&&projName(t.projectId)?`<span class="gold">${esc(projName(t.projectId))}</span>`:''}</div></button></div>`}
 
-function home(){return talkCard()+home0()}
+function home(){return talkCard()+autopilotCard()+home0()}
 function home0(){
   const st=settings(),d=new Date(),h=d.getHours(),t=today(),ds=dayStats();
   const greet=h<5?'Good evening':h<12?'Good morning':h<18?'Good afternoon':'Good evening';
@@ -553,6 +553,7 @@ function settingsView(){
     <label class="l" for="s_model">Claude model</label><select class="f" id="s_model">${[['claude-opus-5-5','Claude Opus 5.5 · smartest'],['claude-sonnet-5-5','Claude Sonnet 5.5 · balanced'],['claude-haiku-5-5','Claude Haiku 5.5 · cheapest']].map(([a,b])=>`<option value="${a}"${(st.model||'claude-opus-5-5')===a?' selected':''}>${b}</option>`).join('')}</select>
     ${key?'<div class="row wrap" style="gap:8px;margin-top:10px"><button class="btn ghost sm" id="s_keydel">Remove key, go back to free</button></div>':''}
   </section>
+  ${autopilotSettings()}
   <section class="card"><h2>Voice</h2>
     <div class="kv"><div><b>Speak replies aloud</b><div class="meta">${tts?'Mr Avenir reads each answer and reminder to you':'Spoken replies are not supported in this browser'}</div></div><button class="sw${st.voice?' on':''}" id="s_voice" role="switch" aria-checked="${!!st.voice}" aria-label="Speak replies"${tts?'':' disabled'}></button></div>
     <label class="l" for="s_vname">Voice</label><select class="f" id="s_vname">${vopt.map(([a,b])=>`<option value="${esc(a)}"${st.voiceName===a?' selected':''}>${esc(b)}</option>`).join('')}</select>
@@ -609,7 +610,7 @@ OPEN TASKS:\n${tk||'(none)'}\nDONE TODAY:\n${dn||'(none)'}\nEVENTS (next 2 weeks
 const did=[];
 const TOOLS=[
  {name:'add_task',description:'Add a task to the planner.',inputSchema:{type:'object',properties:{title:{type:'string'},due:{type:'string',description:'YYYY-MM-DD, optional'},time:{type:'string',description:'HH:MM 24h, optional'},priority:{type:'string',enum:['high','med','low']},project_id:{type:'string'}},required:['title']},
-  execute(i){const o={id:uid('t'),kind:'task',title:i.title,due:i.due||'',time:i.time||'',priority:i.priority||'med',projectId:i.project_id&&get(i.project_id)?i.project_id:'',done:false};put(o,1);did.push('Added task: '+o.title);return{ok:true,id:o.id}}},
+  execute(i){const o={id:uid('t'),kind:'task',title:i.title,due:i.due||'',time:i.time||'',priority:i.priority||'med',projectId:i.project_id&&get(i.project_id)?i.project_id:'',done:false};put(o,1);did.push('Added task: '+o.title+(o.due?' · '+fmtDay(o.due)+(o.time?' '+fmtTime(o.time):''):''));return{ok:true,id:o.id}}},
  {name:'complete_task',description:'Mark a task done by its id.',inputSchema:{type:'object',properties:{id:{type:'string'}},required:['id']},
   execute(i){const o=get(i.id);if(!o||o.kind!=='task')throw new Error('No task with that id');put({...o,done:true,doneOn:today()},1);did.push('Completed: '+o.title);return{ok:true}}},
  {name:'update_task',description:'Change a task’s title, due date, time or priority.',inputSchema:{type:'object',properties:{id:{type:'string'},title:{type:'string'},due:{type:'string'},time:{type:'string'},priority:{type:'string',enum:['high','med','low']}},required:['id']},
@@ -642,14 +643,16 @@ async function ask(text){
   const st=settings(),key=apiKey();
   let out='';
   try{
-    if(key&&navigator.onLine!==false){
-      const sys=`You are Mr Avenir, a refined, Jarvis-style personal AI chief of staff${st.name?' for '+st.name:''}. Polished, calm, quietly witty. You manage their life OS: tasks, calendar, projects, goals, habits, notes and journal shown below. When they ask you to add, schedule, remind, complete or change something, use the tools (use exact ids from the data), then confirm briefly what you did. For a reminder at a set time, use add_event with remind_minutes_before 0. Resolve relative dates from "Now". Give real, specific advice grounded in their data. ${STYLE[st.style]||STYLE.concise} Format for a phone: plain sentences and short "- " bullets, **bold** sparingly, no tables, no headings.\n\n<life_data>\n${context()}\n</life_data>`;
+    if(key&&navigator.onLine!==false&&!CTRL.test(text)){
+      const sys=`You are Mr Avenir, a refined, Jarvis-style personal AI chief of staff${st.name?' for '+st.name:''}. Polished, calm, quietly witty. You manage their life OS: tasks, calendar, projects, goals, habits, notes and journal shown below. When they ask you to add, schedule, remind, complete or change something, use the tools (use exact ids from the data), then confirm briefly what you did. For a reminder at a set time, use add_event with remind_minutes_before 0. Resolve relative dates from "Now". Give real, specific advice grounded in their data. ${STYLE[st.style]||STYLE.concise} ${aset('confirm')?'Before you change anything, first tell the user exactly what you will change and ask for a yes. Only call tools after they confirm. ':''}Format for a phone: plain sentences and short "- " bullets, **bold** sparingly, no tables, no headings.\n\n<life_data>\n${context()}\n</life_data>`;
       const hist=msgs.slice(-16).map(m=>({role:m.r==='user'?'user':'assistant',content:m.c||'…'}));
       while(hist.length&&hist[0].role!=='user')hist.shift();
+      const b0=snap();
       out=await callClaude(hist,sys,t=>{box.innerHTML=mdLite(t);scrollEnd()});
+      const ch=diff(b0);if(Object.keys(ch).length)addLog(did.join(' · ')||'Changes by Claude',ch,false);
     }else{
       await new Promise(r=>setTimeout(r,220));
-      out=localAnswer(text);
+      out=localWithControl(text);
     }
   }catch(e){
     const why=(e&&e.text)||'I couldn’t reach Claude just now.';
@@ -1141,6 +1144,86 @@ function afterReply(out){
 const STOPW=/^(stop|stop listening|goodbye|good bye|bye|that'?s all|that is all|thanks,? that'?s all|end conversation|nothing|never ?mind)\W*$/i;
 document.addEventListener('click',e=>{const b=e.target.closest('[data-convo],#orb');if(!b)return;convo?stopConvo():startConvo()});
 
+/* ---------- autopilot with full user control ---------- */
+const LG='mr-avenir.log',ADEF={auto:'act',confirm:false,autoRoll:true,autoPlan:false,autoNudge:true};
+const aset=k=>{const v=settings()[k];return v===undefined?ADEF[k]:v};
+let pending=null,suggestions=[],autoNotes=[];
+const MUT=/^(?:(?:hey |ok |okay )?(?:mr\.? avenir|jarvis)[,!:]?\s*)?(?:please\s+|can you\s+|could you\s+)?(add|new|remind|set (a )?reminder|reminder|schedule|book|meeting|appointment|done|did|finished|complete|i (did|finished|completed)|mark|check off|tick off|note|save|take (a )?note|write down|remember|journal|diary|track|start|create|set (a )?goal|goal|apply|todo|to-?do|task|i need to|i have to|i must|i should|don'?t forget|need to)\b/i;
+const CTRL=/^(undo|undo that|revert|yes|yeah|yep|sure|ok|okay|go ahead|do it|confirm|please do|no|nope|cancel)\b|\b(autopilot|autonomy)\b|\bwhat (did|have) you (do|done)\b|\bactivity log\b/i;
+function snap(){const m=new Map();for(const[id,o]of S.items)if(o.kind!=='chat'&&o.kind!=='settings')m.set(id,JSON.stringify(o));return m}
+function diff(b){const ch={};const ids=new Set(b.keys());for(const[id,o]of S.items)if(o.kind!=='chat'&&o.kind!=='settings')ids.add(id);
+  for(const id of ids){const a=b.has(id)?b.get(id):null,c=get(id)?JSON.stringify(get(id)):null;if(a!==c)ch[id]=a}return ch}
+function restore(ch){for(const[id,v]of Object.entries(ch)){if(v==null)S.items.delete(id);else S.items.set(id,JSON.parse(v))}saveLocal()}
+function logs(){try{return JSON.parse(localStorage.getItem(LG)||'[]')}catch(_){return[]}}
+function saveLogs(l){try{localStorage.setItem(LG,JSON.stringify(l.slice(0,30)))}catch(_){}}
+function addLog(label,ch,auto){const l=logs();l.unshift({id:uid('l'),t:Date.now(),label,ch,auto:!!auto});saveLogs(l)}
+function undoLog(id){const l=logs();const i=id?l.findIndex(x=>x.id===id):0;if(i<0||!l[i])return'';restore(l[i].ch);const lab=l[i].label;l.splice(i,1);saveLogs(l);render();return lab}
+function tracked(label,fn,auto){const b=snap();const r=fn();const ch=diff(b);if(Object.keys(ch).length)addLog(typeof label==='function'?label():label,ch,auto);return r}
+function controlAnswer(text){
+  const l=text.trim().toLowerCase().replace(/^(hey |ok |okay )?(mr\.? avenir|jarvis)[,!:]?\s*/,'');
+  if(/^(undo|undo that|revert)\b/.test(l)){const lab=undoLog();return lab?`Undone: ${lab}.`:'There is nothing to undo.'}
+  if(pending&&/^(yes|yeah|yep|sure|ok|okay|go ahead|do it|confirm|please do|correct)\b/.test(l)){const p=pending;pending=null;did.length=0;return tracked(()=>did.join(' · ')||p,()=>localAnswer(p))}
+  if(pending&&/^(no|nope|cancel|don'?t|stop)\b/.test(l)){pending=null;return'Cancelled. Nothing was changed.'}
+  pending=null;
+  if(/\b(pause|stop|disable|turn off) (the )?(autopilot|autonomy)\b/.test(l)){put({...settings(),auto:'off'},1);return'Autopilot is off. I will only act when you ask.'}
+  if(/\b(resume|start|enable|turn on) (the )?(autopilot|autonomy)\b/.test(l)){put({...settings(),auto:'act'},1);return'Autopilot is on. I act on my own, log everything, and you can undo any of it.'}
+  if(/\bwhat (did|have) you (do|done)\b|\bactivity log\b|\byour log\b/.test(l)){const g=logs().slice(0,8);return g.length?'Here is what I changed recently:\n\n'+g.map(x=>`- ${new Date(x.t).toLocaleString(undefined,{weekday:'short',hour:'numeric',minute:'2-digit'})}: ${x.label}${x.auto?' (on my own)':''}`).join('\n')+'\n\nSay **undo** to reverse the last one, or undo any item in Settings.':'I haven’t changed anything yet.'}
+  return null}
+function localWithControl(text){
+  const c=controlAnswer(text);if(c!=null)return c;
+  if(aset('confirm')&&MUT.test(text)){const b=snap();did.length=0;const out=localAnswer(text);const ch=diff(b);if(!Object.keys(ch).length)return out;
+    restore(ch);const plan=did.slice();did.length=0;pending=text;render();
+    return`Here is what I’ll do:\n\n${plan.map(x=>'- '+x).join('\n')}\n\nShall I go ahead? Say **yes** or **no**.`}
+  did.length=0;return tracked(()=>did.join(' · ')||text,()=>localAnswer(text));
+}
+function suggest(label,fn){suggestions.push({id:uid('s'),label,fn})}
+function runAutopilot(){
+  const mode=aset('auto');if(mode==='off')return[];
+  const t=today(),k='mr-avenir.auto.'+t;try{if(localStorage.getItem(k))return[];localStorage.setItem(k,'1')}catch(_){}
+  const notes=[],act=mode==='act';suggestions=[];
+  if(aset('autoRoll')){const ov=openTasks().filter(x=>x.due&&x.due<t);if(ov.length){const lab=`Moved ${ov.length} overdue task${ov.length>1?'s':''} to today`;
+    const fn=()=>ov.forEach(x=>{const o=get(x.id);if(o&&!o.done)put({...o,due:t},1)});if(act){tracked(lab,fn,true);notes.push(lab)}else suggest(lab,fn)}}
+  if(aset('autoPlan')){planDay(t);if(lastPlan&&lastPlan.assign.length){const as=lastPlan.assign.slice();const lab=`Planned your day: gave ${as.length} task${as.length>1?'s':''} a time slot`;
+    const fn=()=>as.forEach(([id,tm])=>{const o=get(id);if(o&&!o.done)put({...o,time:tm,due:t},1)});if(act){tracked(lab,fn,true);notes.push(lab)}else suggest(lab,fn)}}
+  return notes}
+function nudges(){
+  if(aset('auto')==='off'||!aset('autoNudge'))return;const now=new Date(),t=today();
+  let said={};try{said=JSON.parse(localStorage.getItem('mr-avenir.nudged')||'{}')}catch(_){}
+  const fire=(key,msg)=>{if(said[key])return;said[key]=1;try{localStorage.setItem('mr-avenir.nudged',JSON.stringify(said))}catch(_){}
+    toast(msg);notify('Mr Avenir',msg);if(tts&&settings().voice&&!busy&&!speaking&&!listening)tts.speak(msg,vopt()).catch(()=>{})};
+  if(now.getHours()>=20){const h=list('habit').filter(x=>!x.log?.[t]);if(h.length)fire('h'+t,`A gentle reminder: ${h.map(x=>x.title).join(', ')} still to do today.`)}
+  for(const g of list('goal'))if(g.target&&goalPct(g)<100&&g.target>=t&&g.target<=addDays(t,3))fire('g'+g.id+t,`Heads up: your goal “${g.title}” is due ${fmtDay(g.target).toLowerCase()} and is ${goalPct(g)}% done.`);
+  for(const p of list('project'))if(p.deadline&&p.status!=='done'&&p.deadline===addDays(t,1))fire('p'+p.id+t,`Your project “${p.title}” is due tomorrow.`);
+}
+setInterval(nudges,60000);
+function autopilotCard(){
+  const mode=aset('auto'),t=today();const done=logs().filter(x=>x.auto&&ymd(new Date(x.t))===t);
+  if(!suggestions.length&&!done.length)return'';
+  return`<section class="card"><div class="row" style="justify-content:space-between;align-items:center"><h2>Autopilot</h2><span class="meta">${mode==='act'?'Acting on its own':mode==='suggest'?'Suggesting':'Off'}</span></div>
+  ${suggestions.map(s=>`<div class="kv"><span>${esc(s.label)}?</span><span class="row" style="gap:6px"><button class="btn sm" data-sugok="${s.id}">Do it</button><button class="btn ghost sm" data-sugno="${s.id}">Skip</button></span></div>`).join('')}
+  ${done.map(x=>`<div class="kv"><span>✓ ${esc(x.label)}</span><button class="btn ghost sm" data-undo="${x.id}">Undo</button></div>`).join('')}</section>`}
+function autopilotSettings(){
+  const sw=(k,t,m)=>`<div class="kv"><div><b>${t}</b><div class="meta">${m}</div></div><button class="sw${aset(k)?' on':''}" data-tog="${k}" role="switch" aria-checked="${!!aset(k)}" aria-label="${t}"></button></div>`;
+  const l=logs().slice(0,10);
+  return`<section class="card"><h2>Autopilot and control</h2>
+    <label class="l" for="s_auto">How independent should Mr Avenir be?</label><select class="f" id="s_auto">${[['act','Act on its own, I can undo anything'],['suggest','Suggest, I approve each step'],['off','Off, only act when I ask']].map(([a,b])=>`<option value="${a}"${aset('auto')===a?' selected':''}>${b}</option>`).join('')}</select>
+    ${sw('autoRoll','Move overdue tasks to today','Each morning, nothing slips through')}
+    ${sw('autoPlan','Plan my day automatically','Gives today’s tasks time slots around your events')}
+    ${sw('autoNudge','Nudges','Habits not done by 8 PM, goal and project deadlines')}
+    ${sw('confirm','Ask before changing anything','When you give a command, Mr Avenir reads back the change and waits for your yes')}
+    <h3 style="margin:16px 0 6px">Activity log</h3>
+    ${l.length?l.map(x=>`<div class="kv"><span class="small">${esc(x.label)}<span class="meta"> · ${new Date(x.t).toLocaleString(undefined,{weekday:'short',hour:'numeric',minute:'2-digit'})}${x.auto?' · on its own':''}</span></span><button class="btn ghost sm" data-undo="${x.id}">Undo</button></div>`).join('')+'<div class="row" style="margin-top:8px"><button class="btn ghost sm" id="s_logclear">Clear log</button></div>':'<p class="mut small">Every change Mr Avenir makes shows up here, with an Undo button.</p>'}
+    <p class="mut small">You can also say “undo”, “what did you do”, “pause autopilot” or “resume autopilot”.</p>
+  </section>`}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.tog){const st=settings();put({...st,[d.tog]:!aset(d.tog)})}
+  else if(d.undo){const lab=undoLog(d.undo);if(lab)toast('Undone: '+lab)}
+  else if(d.sugok){const s=suggestions.find(x=>x.id===d.sugok);suggestions=suggestions.filter(x=>x!==s);if(s){tracked(s.label,s.fn,true);toast('Done: '+s.label)}render()}
+  else if(d.sugno){suggestions=suggestions.filter(x=>x.id!==d.sugno);render()}
+  else if(b.id==='s_logclear'){saveLogs([]);render()}});
+document.addEventListener('change',e=>{if(e.target.id==='s_auto'){put({...settings(),auto:e.target.value},1);render()}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){const n=runAutopilot();if(n.length||suggestions.length)render();nudges()}});
+
 /* ---------- Jarvis HUD ---------- */
 let hudOn=false,hudMode='idle',hudRaf=0,actx=null;
 const hud=$('hud'),hc=$('hudc');
@@ -1197,7 +1280,8 @@ function start(){
       if(convo&&askEl.value.trim()){clearTimeout(sendT);misses=0;$('send').click();return}
       orb('',readyText())});
     $('mic').classList.toggle('hide',false)}
-  fromHash();animateIn();checkReminders();
+  autoNotes=runAutopilot();
+  fromHash();animateIn();checkReminders();setTimeout(nudges,4000);
   if(location.hash==='#talk'||(settings().greet!==false&&!sessionStorage.getItem('mr-avenir.greeted'))){try{sessionStorage.setItem('mr-avenir.greeted','1')}catch(_){}if(location.hash==='#talk')history.replaceState(null,'','#assistant');showHud(true)}
   if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
