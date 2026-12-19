@@ -236,6 +236,25 @@ nav.tabs a.on{transform:translateY(-1px)}
 .composer .in{box-shadow:0 0 0 1px #ff8a3d22,0 10px 30px #000a}
 .composer .in:focus-within{box-shadow:0 0 0 1px #ff8a3d88,0 0 24px #ff8a3d33}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.hud{position:fixed;inset:0;z-index:90;display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:calc(var(--top) + 20px) 24px calc(var(--bot) + 24px);
+background:radial-gradient(70% 50% at 50% 42%,#0d2246 0%,#050a14 70%);color:var(--ink);text-align:center;-webkit-user-select:none;user-select:none}
+.hud.on{display:flex;animation:hudin .35s ease both}
+@keyframes hudin{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:none}}
+.hudstage{position:relative;width:min(84vw,360px,44vh);height:min(84vw,360px,44vh);display:grid;place-items:center;flex:none}
+.hud canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hudcore{width:120px;height:120px;border-radius:50%;position:relative;z-index:1;
+background:radial-gradient(circle at 50% 45%,#ffffff 0,#bfe0ff 10%,#4da3ff 28%,#1d4fa8 52%,#071430 72%);box-shadow:0 0 60px #4da3ff88,0 0 120px #ff8a3d33;transition:transform .2s,box-shadow .3s}
+.hud.listen .hudcore{animation:hpulse 1.4s ease-in-out infinite}
+.hud.busy .hudcore{box-shadow:0 0 70px #ff8a3daa,0 0 140px #ff8a3d55;animation:hpulse .7s ease-in-out infinite}
+.hud.talk .hudcore{animation:htalk .28s ease-in-out infinite alternate;box-shadow:0 0 80px #ffb27aaa,0 0 160px #4da3ff55}
+@keyframes hpulse{50%{transform:scale(1.08)}}
+@keyframes htalk{from{transform:scale(.97)}to{transform:scale(1.1)}}
+.hudname{font:700 13px Sora,Inter,sans-serif;letter-spacing:.32em;color:var(--gold2);z-index:1}
+.hudst{font:600 22px Sora,Inter,sans-serif;z-index:1;min-height:30px}
+.hudyou{color:var(--mut);font-size:15px;min-height:22px;max-width:520px;z-index:1}
+.hudme{font-size:16px;line-height:1.45;max-width:520px;max-height:28vh;overflow:auto;z-index:1;color:#dfe9f7}
+.hudacts{display:flex;gap:10px;z-index:1;margin-top:6px}
+.hud .tap{color:var(--mut);font-size:13px;z-index:1}
 </style>
 </head>
 <body>
@@ -265,6 +284,14 @@ nav.tabs a.on{transform:translateY(-1px)}
 </nav>
 
 <div class="scrim" id="scrim"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
+<div class="hud" id="hud" role="dialog" aria-label="Talk to Mr Avenir">
+  <div class="hudstage"><canvas id="hudc" aria-hidden="true"></canvas><div class="hudcore" id="hudcore"></div></div>
+  <div class="hudname">MR AVENIR</div>
+  <div class="hudst" id="hudst">Tap to wake</div>
+  <div class="hudyou" id="hudyou"></div>
+  <div class="hudme" id="hudme"></div>
+  <div class="hudacts"><button class="btn" id="hudgo">Wake Mr Avenir</button><button class="btn ghost" id="hudend">Not now</button></div>
+</div>
 <div class="toast" id="toast"><span id="toastT"></span><button id="toastB">Undo</button></div>
 
 <script>
@@ -301,7 +328,7 @@ function loadLocal(){try{JSON.parse(localStorage.getItem(LK)||'[]').forEach(o=>o
 function saveLocal(){try{localStorage.setItem(LK,JSON.stringify([...S.items.values()]))}catch(e){}}
 const list=k=>[...S.items.values()].filter(o=>o.kind===k);
 const get=id=>S.items.get(id);
-function settings(){return get('settings')||{id:'settings',kind:'settings',name:'',voice:false,voiceName:'',style:'concise'}}
+function settings(){return get('settings')||{id:'settings',kind:'settings',name:'',voice:true,voiceName:'',style:'concise'}}
 function chatDoc(){return get('chat')||{id:'chat',kind:'chat',msgs:[]}}
 function put(o,silent){o.updated=Date.now();if(!o.created)o.created=Date.now();S.items.set(o.id,{...o});saveLocal();if(!silent)render();push(o.id)}
 function del(id){const o=get(id);if(!o)return;S.items.delete(id);saveLocal();render();if(db)db.doc(colPath+'/'+id).delete().catch(()=>setSync('err'));return o}
@@ -395,7 +422,8 @@ function taskRow(t){const ov=!t.done&&t.due&&t.due<today();
   return `<div class="item${t.done?' done':''}" data-swipe="${t.id}"><button class="chk-hit" data-toggle="${t.id}" aria-label="Complete ${esc(t.title)}"><span class="chk${t.done?' on':''}"></span></button>
   <button class="tap" data-edit="${t.id}"><div class="t">${esc(t.title)}</div><div class="meta"><span><i class="pri p-${esc(t.priority||'med')}"></i>${({high:'High',med:'Medium',low:'Low'})[t.priority]||'Medium'}</span>${t.due?`<span class="${ov?'over':''}">${esc(fmtDay(t.due))}${t.time?' · '+esc(fmtTime(t.time)):''}</span>`:''}${t.projectId&&projName(t.projectId)?`<span class="gold">${esc(projName(t.projectId))}</span>`:''}</div></button></div>`}
 
-function home(){
+function home(){return talkCard()+home0()}
+function home0(){
   const st=settings(),d=new Date(),h=d.getHours(),t=today(),ds=dayStats();
   const greet=h<5?'Good evening':h<12?'Good morning':h<18?'Good afternoon':'Good evening';
   const R=[[64,ds.tp,'var(--gold)'],[50,ds.hp,'var(--blue2)'],[36,ds.gp,'var(--ice)']];
@@ -528,8 +556,15 @@ function settingsView(){
   <section class="card"><h2>Voice</h2>
     <div class="kv"><div><b>Speak replies aloud</b><div class="meta">${tts?'Mr Avenir reads each answer and reminder to you':'Spoken replies are not supported in this browser'}</div></div><button class="sw${st.voice?' on':''}" id="s_voice" role="switch" aria-checked="${!!st.voice}" aria-label="Speak replies"${tts?'':' disabled'}></button></div>
     <label class="l" for="s_vname">Voice</label><select class="f" id="s_vname">${vopt.map(([a,b])=>`<option value="${esc(a)}"${st.voiceName===a?' selected':''}>${esc(b)}</option>`).join('')}</select>
+    <div class="kv"><div><b>Greet me when I open the app</b><div class="meta">Opens the talk screen. One tap and Mr Avenir briefs you out loud</div></div><button class="sw${st.greet!==false?' on':''}" id="s_greet" role="switch" aria-checked="${st.greet!==false}" aria-label="Greet on open"></button></div>
     <div class="row wrap" style="gap:8px;margin-top:10px"><button class="btn ghost sm" id="s_vtest"${tts?'':' disabled'}>Test voice</button></div>
     <p class="mut small">${dict?'Tap the microphone in Assistant to talk to Mr Avenir.':'Tap the microphone key on your iPhone keyboard to dictate to the assistant.'}</p>
+  </section>
+  <section class="card"><h2>“Hey Siri, Mr Avenir”</h2>
+    <p class="mut small" style="margin-top:0">Wake Mr Avenir with your voice, even from the lock screen:</p>
+    <ol class="mut small" style="padding-left:18px;margin:0 0 10px"><li>Tap <b>Copy talk link</b> below.</li><li>Open the <b>Shortcuts</b> app, tap <b>+</b>, then <b>Add Action</b>, search <b>Open URLs</b>, and paste the link.</li><li>Name the shortcut <b>Mr Avenir</b> and tap Done.</li></ol>
+    <p class="mut small">Now say “Hey Siri, Mr Avenir”. It opens straight into the talk screen. Tap once and talk.</p>
+    <button class="btn ghost sm" id="s_siri">Copy talk link</button>
   </section>
   <section class="card"><h2>Reminders</h2>
     <p class="mut small" style="margin-top:0">Reminders pop up and are spoken while Mr Avenir is open. For alerts when the app is closed, add your events to the iPhone Calendar, which keeps the alarm.</p>
@@ -550,7 +585,7 @@ function mdLite(s){let h=esc(s);h=h.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replac
   return h.replace(/(?:^|\n)((?:[-•*] .+(?:\n|$))+)/g,(m,blk)=>'\n<ul>'+blk.trim().split('\n').map(l=>'<li>'+l.replace(/^[-•*] /,'')+'</li>').join('')+'</ul>').replace(/\n<ul>/g,'<ul>')}
 function assistantView(){
   const msgs=chatDoc().msgs;
-  return `<div class="orbwrap"><div class="orb" id="orb"><i></i><i></i><i></i></div><div class="orbst" id="orbst">${readyText()}</div></div>
+  return `<div class="orbwrap"><div class="orb" id="orb"><i></i><i></i><i></i></div><div class="orbst" id="orbst">${readyText()}</div></div>${convoBtn()}
   <div class="msgs" id="msgs">${msgs.length?msgs.map(m=>`<div class="msg ${m.r==='user'?'u':'a'}">${m.r==='user'?esc(m.c):mdLite(m.c)}${m.did?`<span class="did">${esc(m.did)}</span>`:''}</div>`).join(''):
   `<div class="msg a">Good to see you${settings().name?', '+esc(settings().name):''}. ${apiKey()?'I can see your tasks, calendar, goals, habits and notes, and I can add or update them for you.':'I’m running free and offline. I can add tasks and reminders, brief you and plan your day.'} Try one of these:</div>
   <div class="chips">${(apiKey()?['Brief me on today','Add “call the dentist” tomorrow at 10am','Remind me about the team meeting Friday 3pm','Help me set a fitness goal','Plan my week']:['Brief me','Plan my day','Add call the dentist tomorrow at 10am','Remind me to stretch in 30 minutes','Help']).map(s=>`<button class="chip" data-ask="${esc(s)}">${esc(s)}</button>`).join('')}</div>`}</div>
@@ -598,6 +633,7 @@ const STYLE={concise:'Be concise and sharp: usually under 90 words.',warm:'Be wa
 
 async function ask(text){
   text=(text||'').trim();if(!text||busy)return;
+  if(convo&&STOPW.test(text)){stopConvo(true);askEl.value='';if(tts){orb('talk','Speaking…');tts.speak('Very well. I’ll be here when you need me.',vopt()).finally(()=>orb('',readyText()))}return}
   if(S.route!=='assistant'){go('assistant')}
   const cd=chatDoc();const msgs=[...cd.msgs,{r:'user',c:text,t:Date.now()}];
   put({...cd,msgs},1);renderView();
@@ -624,10 +660,9 @@ async function ask(text){
   const m2=[...chatDoc().msgs,{r:'assistant',c:out,t:Date.now(),did:did.length?did.join(' · '):''}].slice(-60);
   put({...chatDoc(),msgs:m2},1);
   if(S.route==='assistant')renderView();scrollEnd();
-  if(settings().voice&&tts&&out){orb('talk','Speaking…');tts.speak(out.replace(/\*\*/g,'').replace(/^[-•] /gm,'').slice(0,2000),settings().voiceName?{voice:settings().voiceName}:undefined).catch(()=>{}).finally(()=>orb('',readyText()))}
-  else orb('',readyText());
+  afterReply(out);
 }
-function orb(cls,txt){const o=$('orb');if(o)o.className='orb '+cls;const s=$('orbst');if(s)s.textContent=txt}
+function orb(cls,txt){hudState(cls,txt);const o=$('orb');if(o)o.className='orb '+cls;const s=$('orbst');if(s)s.textContent=txt}
 function scrollEnd(){requestAnimationFrame(()=>window.scrollTo({top:document.body.scrollHeight}))}
 
 /* ---------- routing & render ---------- */
@@ -691,7 +726,7 @@ askEl.addEventListener('input',()=>{askEl.style.height='auto';askEl.style.height
 askEl.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('send').click()}});
 $('send').addEventListener('click',()=>{if(listening)dict?.stop().catch(()=>{});const v=askEl.value;askEl.value='';askEl.style.height='auto';ask(v)});
 let listening=false,baseTxt='';
-$('mic').addEventListener('click',()=>{
+$('mic').addEventListener('click',()=>{if(dict){convo?stopConvo():startConvo();return}
   if(!dict)return;
   if(listening){dict.stop().catch(()=>{});return}
   if(tts)tts.stop?.();
@@ -1074,12 +1109,76 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   else if(b.id==='s_vtest'&&tts){const n=settings().name;tts.speak(`Good day${n?', '+n:''}. Mr Avenir at your service.`,settings().voiceName?{voice:settings().voiceName}:undefined)}
   else if(b.id==='s_notif'){Notification.requestPermission().then(()=>render())}
   else if(b.id==='s_ics')icsExport();
+  else if(b.id==='s_greet'){const st=settings();put({...st,greet:st.greet===false})}
+  else if(b.id==='s_siri'){navigator.clipboard?.writeText(location.origin+location.pathname+'#talk').then(()=>toast('Link copied. Paste it into the Shortcut.'),()=>toast('Copy was blocked.'))}
 });
 document.addEventListener('change',e=>{const st=settings();
   if(e.target.id==='s_key'){const v=e.target.value.trim();setKey(v);render();toast(v?'Claude key saved on this phone.':'Key removed.')}
+  if(e.target.id==='s_greet_x')0;
   if(e.target.id==='s_model')put({...st,model:e.target.value},1)});
 /* iOS needs a first tap before speech can play */
 addEventListener('touchend',function unlock(){try{if(tts){const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}}catch(_){}removeEventListener('touchend',unlock)},{once:true});
+
+/* ---------- hands-free conversation ---------- */
+let convo=false,sendT=null,misses=0,speaking=false;
+function talkCard(){return dict?`<section class="card" style="display:flex;align-items:center;gap:14px"><div class="orb" style="width:54px;height:54px;flex:none"><i></i><i></i><i></i></div><div class="grow"><b>Talk to Mr Avenir</b><div class="meta">Hands-free: speak, hear the answer, keep talking</div></div><button class="btn sm" data-convo="1">${convo?'End':'Talk'}</button></section>`:''}
+function convoBtn(){return dict?`<div class="row" style="justify-content:center;margin:-6px 0 14px"><button class="btn${convo?' ghost':''} sm" data-convo="1">${convo?'End conversation':'🎙 Start talking'}</button></div>`:''}
+function setConvoUI(){document.querySelectorAll('[data-convo]').forEach(b=>{b.textContent=b.closest('.card')?(convo?'End':'Talk'):(convo?'End conversation':'🎙 Start talking');b.classList.toggle('ghost',convo&&!b.closest('.card'))});$('mic').classList.toggle('live',convo||listening)}
+function startConvo(){if(!dict){toast('Voice input isn’t available here. Use the keyboard mic instead.');return}
+  convo=true;misses=0;if(S.route!=='assistant')go('assistant');setConvoUI();
+  const n=settings().name;
+  if(tts){speaking=true;orb('talk','Speaking…');tts.speak(`Yes${n?', '+n:''}? I’m listening.`,vopt()).finally(()=>{speaking=false;listenTurn()})}else listenTurn()}
+function stopConvo(silent){convo=false;clearTimeout(sendT);try{dict&&dict.stop()}catch(_){}if(!silent&&tts)tts.stop();orb('',readyText());setConvoUI()}
+function listenTurn(){if(!convo||!dict||busy)return;baseTxt='';askEl.value='';askEl.style.height='auto';
+  dict.start().catch(err=>{stopConvo();toast(err&&err.code==='not_granted'?'Microphone access was refused. Allow it in iPhone Settings, then Safari.':'I couldn’t start listening. Tap Talk to try again.')})}
+function vopt(){return settings().voiceName?{voice:settings().voiceName}:undefined}
+function afterReply(out){
+  const say=String(out||'').replace(/\*\*/g,'').replace(/^[-•] /gm,'').replace(/[📅☕🎙]/gu,'').slice(0,2000);
+  if(tts&&(settings().voice||convo)&&say){speaking=true;orb('talk','Speaking…');
+    tts.speak(say,vopt()).catch(()=>{}).finally(()=>{speaking=false;if(convo)setTimeout(listenTurn,250);else orb('',readyText())})}
+  else if(convo)setTimeout(listenTurn,250);else orb('',readyText());
+}
+const STOPW=/^(stop|stop listening|goodbye|good bye|bye|that'?s all|that is all|thanks,? that'?s all|end conversation|nothing|never ?mind)\W*$/i;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-convo],#orb');if(!b)return;convo?stopConvo():startConvo()});
+
+/* ---------- Jarvis HUD ---------- */
+let hudOn=false,hudMode='idle',hudRaf=0,actx=null;
+const hud=$('hud'),hc=$('hudc');
+function chime(up=true){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();
+  const t0=actx.currentTime;[up?523.25:783.99,up?783.99:523.25,up?1046.5:392].forEach((f,i)=>{const o=actx.createOscillator(),g=actx.createGain();o.type='sine';o.frequency.value=f;
+    g.gain.setValueAtTime(0,t0+i*.09);g.gain.linearRampToValueAtTime(.13,t0+i*.09+.02);g.gain.exponentialRampToValueAtTime(.0001,t0+i*.09+.45);o.connect(g).connect(actx.destination);o.start(t0+i*.09);o.stop(t0+i*.09+.5)})}catch(_){}}
+function hudState(cls,txt){if(!hudOn)return;hudMode=cls||'idle';hud.className='hud on '+(cls==='busy'&&/Listen/.test(txt)?'listen':cls||'');
+  if(cls==='busy'&&/Listen/.test(txt))hudMode='listen';$('hudst').textContent=txt||''}
+function showHud(wake){hudOn=true;hud.className='hud on';$('hudyou').textContent='';$('hudme').textContent='';
+  $('hudgo').classList.toggle('hide',!wake);$('hudend').textContent=wake?'Not now':'End';$('hudst').textContent=wake?'At your service':'';
+  if(!hudRaf)hudRaf=requestAnimationFrame(drawHud)}
+function hideHud(){hudOn=false;hud.className='hud';cancelAnimationFrame(hudRaf);hudRaf=0}
+function drawHud(ts){
+  const dpr=Math.min(2,devicePixelRatio||1),W=hc.clientWidth*dpr,H=hc.clientHeight*dpr;if(hc.width!==W){hc.width=W;hc.height=H}
+  const x=hc.getContext('2d'),c=W/2,t=ts/1000;x.clearRect(0,0,W,H);
+  const col=hudMode==='busy'?'255,138,61':hudMode==='talk'?'255,178,122':'77,163,255';
+  const amp=hudMode==='talk'?1+.06*Math.sin(t*18)+.04*Math.sin(t*31):hudMode==='listen'?1+.03*Math.sin(t*4):1;
+  const rings=[[.26,2,3,.9,.6],[.31,1,-1.6,.55,.35],[.36,3,.9,.8,.5],[.42,1.5,-.5,.4,.25],[.47,1,.3,.25,.6]];
+  rings.forEach(([r,w,sp,alpha,gap],i)=>{const R=r*W*amp;const segs=i%2?24:6;
+    for(let k=0;k<segs;k++){const a0=t*sp*(hudMode==='busy'?2.2:1)+k*2*Math.PI/segs;x.beginPath();x.arc(c,H/2,R,a0,a0+(2*Math.PI/segs)*(1-gap));
+      x.strokeStyle=`rgba(${col},${alpha})`;x.lineWidth=w*dpr;x.stroke()}});
+  // ticks
+  for(let k=0;k<72;k++){const a=k*Math.PI/36+t*.1,R1=.49*W,R2=R1-(k%6?4:10)*dpr;x.beginPath();x.moveTo(c+Math.cos(a)*R1,H/2+Math.sin(a)*R1);x.lineTo(c+Math.cos(a)*R2,H/2+Math.sin(a)*R2);x.strokeStyle=`rgba(${col},.35)`;x.lineWidth=1*dpr;x.stroke()}
+  if(hudMode==='talk'||hudMode==='listen'){x.beginPath();for(let k=0;k<=120;k++){const a=k/120*2*Math.PI;const rr=.2*W*(1+(hudMode==='talk'?.08:.03)*Math.sin(a*6+t*9)*Math.sin(t*5+k));x.lineTo(c+Math.cos(a)*rr,H/2+Math.sin(a)*rr)}x.strokeStyle=`rgba(${col},.8)`;x.lineWidth=1.5*dpr;x.stroke()}
+  hudRaf=hudOn?requestAnimationFrame(drawHud):0}
+function greeting(){const st=settings(),t=today(),h=new Date().getHours();
+  const tk=openTasks().filter(x=>x.due&&x.due<=t).length;const ev=list('event').filter(e=>e.date===t&&e.time).sort((a,b)=>a.time.localeCompare(b.time));
+  const nowT=pad(new Date().getHours())+':'+pad(new Date().getMinutes());const next=ev.find(e=>e.time>=nowT);
+  let s=`${h<5?'Still up':h<12?'Good morning':h<18?'Good afternoon':'Good evening'}${st.name?', '+st.name:''}. Mr Avenir at your service. `;
+  s+=tk?`You have ${tk} task${tk>1?'s':''} for today. `:'Your task list for today is clear. ';
+  if(next)s+=`Next up, ${next.title} at ${fmtTime(next.time)}. `;
+  return s+'How can I help?'}
+function wake(){showHud(false);chime(true);convo=true;misses=0;setConvoUI();
+  const g=greeting();$('hudme').textContent=g;
+  if(tts){speaking=true;orb('talk','Speaking…');tts.speak(g,vopt()).catch(()=>{}).finally(()=>{speaking=false;listenTurn()})}else listenTurn()}
+$('hudgo').addEventListener('click',e=>{e.stopPropagation();wake()});
+$('hudend').addEventListener('click',e=>{e.stopPropagation();if(convo){stopConvo();chime(false)}hideHud()});
+hud.addEventListener('click',e=>{if(e.target.closest('button'))return;if(!convo)wake();else if(speaking&&tts){tts.stop();speaking=false;listenTurn()}});
 
 /* ---------- boot ---------- */
 function start(){
@@ -1088,11 +1187,18 @@ function start(){
   if(tts){tts.onState(({state})=>{if(state==='idle'&&!busy)orb('',readyText())});
     try{speechSynthesis.onvoiceschanged=()=>{if(S.route==='settings'&&!busyField())render()}}catch(_){}}
   if(dict){
-    dict.onPartial(({text})=>{askEl.value=baseTxt+text});
-    dict.onFinal(({text})=>{baseTxt=(baseTxt+text).trim()+' ';askEl.value=baseTxt});
-    dict.onState(({state})=>{listening=state==='listening';$('mic').classList.toggle('live',listening);if(listening)orb('busy','Listening…');else if(!busy)orb('',readyText())});
+    dict.onPartial(({text})=>{askEl.value=baseTxt+text;if(hudOn)$('hudyou').textContent='“'+askEl.value.trim()+'”'});
+    dict.onFinal(({text})=>{baseTxt=(baseTxt+text).trim()+' ';askEl.value=baseTxt;if(hudOn)$('hudyou').textContent='“'+baseTxt.trim()+'”';
+      if(convo){clearTimeout(sendT);sendT=setTimeout(()=>{if(convo&&askEl.value.trim()){misses=0;$('send').click()}},700)}});
+    dict.onState(({state})=>{listening=state==='listening';$('mic').classList.toggle('live',listening||convo);
+      if(listening){orb('busy','Listening…');return}
+      if(busy||speaking)return;
+      if(convo&&!askEl.value.trim()){if(++misses>=3){stopConvo(true);orb('',readyText());toast('I stopped listening. Tap Talk when you need me.')}else setTimeout(listenTurn,300);return}
+      if(convo&&askEl.value.trim()){clearTimeout(sendT);misses=0;$('send').click();return}
+      orb('',readyText())});
     $('mic').classList.toggle('hide',false)}
   fromHash();animateIn();checkReminders();
+  if(location.hash==='#talk'||(settings().greet!==false&&!sessionStorage.getItem('mr-avenir.greeted'))){try{sessionStorage.setItem('mr-avenir.greeted','1')}catch(_){}if(location.hash==='#talk')history.replaceState(null,'','#assistant');showHud(true)}
   if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 start();
