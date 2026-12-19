@@ -339,7 +339,7 @@ img,canvas,svg,video{max-width:100%}
 <div class="app">
   <header class="top">
     <div class="mark" aria-hidden="true" style="overflow:hidden;padding:0"><img src="icons/mra-192.png" alt="" width="38" height="38" style="width:100%;height:100%;display:block"></div>
-    <div class="brand">Mr Avenir<small id="sub">Your personal chief of staff · v14</small></div>
+    <div class="brand">Mr Avenir<small id="sub">Your personal chief of staff · v15</small></div>
     <div class="sync hide" id="sync"><i></i><span>On this device</span></div><a href="#settings" aria-label="Settings" style="margin-left:auto;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);color:var(--mut)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a>
   </header>
   <div id="alerts"></div>
@@ -898,7 +898,7 @@ document.addEventListener('click',e=>{if(swMoved&&e.target.closest('[data-swipe]
   size();let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{size();if(RM)draw(0)},150)});go();
   document.addEventListener('visibilitychange',go);window.__bgGo=go})();
 
-const APP_VERSION='14';
+const APP_VERSION='15';
 document.addEventListener('change',e=>{const id=e.target.id;if(id==='s_vrate'||id==='s_vpitch'){const st=settings();put({...st,[id==='s_vrate'?'vrate':'vpitch']:e.target.value},1);render();if(tts){const n=st.name;tts.speak(`Very good${n?', '+n:''}. How does this sound?`,st.voiceName?{voice:st.voiceName}:undefined)}}});
 function applyLite(){const on=!!(typeof settings==='function'&&settings().lite);document.body.classList.toggle('lite',on);window.__lite=on;if(!on)window.__bgGo&&window.__bgGo()}
 /* ---------- standalone app: key, speech, Claude API, free local assistant ---------- */
@@ -1000,7 +1000,7 @@ function lifeView(){
       return`<div class="kv"><span class="tap" data-ledit="${b.id}"><b>${esc(b.title)}</b><span class="meta"> · ${money(b.amount)} · ${pd_?'paid':dl<0?'<span class="over">overdue</span>':dl===0?'due today':'due '+fmtDay(due)}</span></span><button class="btn ${pd_?'ghost ':''}sm" data-billpay="${b.id}">${pd_?'Paid ✓':'Mark paid'}</button></div>`}).join('')).join('')+
       `<div class="kv" style="border-top:1px solid var(--line);margin-top:10px;padding-top:8px"><b>All bills per month</b><b class="gold">${money(bt.total)}</b></div>
       <div class="row wrap" style="gap:8px;margin-top:10px">${lifeBtn('bill','+ Bill')}<button class="btn ghost sm" data-billcal="1">📅 Add bill reminders to iPhone Calendar</button></div>
-      <p class="mut small">The calendar reminders alert you ${'3 days before each bill'} with the amount, even when the app is closed. Add them again after you change a bill.</p>`
+      <p class="mut small">Each time you add or change a bill, Mr Avenir opens your iPhone Calendar with the reminder ready (3 days before, with the amount). You just tap <b>Add</b>. Use this button to add them all at once.</p>`
       :'<p class="mut small">Add your rent, phone and subscriptions. Mr Avenir reminds you 3 days before each one, with the amount.</p>'}</section>`;
     const top=Object.entries(ms.cats).sort((a,b)=>b[1]-a[1]);
     if(top.length)h+=`<section class="card"><h2>Where it went</h2>${top.map(([k,v])=>`<div class="kv"><span>${esc(catName(k))}</span><span>${money(v)}</span></div>`).join('')}</section>`;
@@ -1049,7 +1049,7 @@ function editTxn(x){x=x||{id:uid('x'),kind:'txn',type:'out',date:today(),cat:'ot
   form(x.type==='in'?'Income':'Expense',[{k:'amount',label:'Amount',type:'number',ph:'0.00'},{k:'note',label:'What for',ph:'Lunch, salary…'},{k:'cat',label:'Category',type:'select',opts:CATS},{k:'date',label:'Date',type:'date'}],x,o=>{o.amount=num(o.amount);if(!o.cat||o.cat==='other')o.cat=guessCat(o.note||'');saveForm(o)},'Entry')}
 function editBill(b){b=b||{id:uid('b'),kind:'bill',day:'1',paid:{}};
   b={type:guessBillType(b.title),remind:'3',...b};
-  form('Bill',[{k:'type',label:'Type of bill',type:'select',opts:BILLTYPES},{k:'title',label:'Name',ph:'Rent, phone, Netflix…'},{k:'amount',label:'Amount',type:'number'},{k:'day',label:'Due day of the month',type:'number',ph:'1'},{k:'remind',label:'Remind me this many days before',type:'number',ph:'3'}],b,o=>{o.amount=num(o.amount);if(!o.title)o.title=billTypeName(o.type).replace(/^\S+\s/,'');o.remind=String(o.remind===''?3:Math.max(0,Math.min(30,+o.remind||0)));if(!b.from||o.day!==b.day)o.from=billStart({day:o.day});saveForm(o)},'Bill')}
+  form('Bill',[{k:'type',label:'Type of bill',type:'select',opts:BILLTYPES},{k:'title',label:'Name',ph:'Rent, phone, Netflix…'},{k:'amount',label:'Amount',type:'number'},{k:'day',label:'Due day of the month',type:'number',ph:'1'},{k:'remind',label:'Remind me this many days before',type:'number',ph:'3'}],b,o=>{o.amount=num(o.amount);if(!o.title)o.title=billTypeName(o.type).replace(/^\S+\s/,'');o.remind=String(o.remind===''?3:Math.max(0,Math.min(30,+o.remind||0)));if(!b.from||o.day!==b.day)o.from=billStart({day:o.day});const ch=!b.amount||num(b.amount)!==o.amount||b.day!==o.day||b.remind!==o.remind||b.title!==o.title;saveForm(o);if(ch&&settings().billCal!==false)billIcs([o.id])},'Bill')}
 function editBudget(){const st=settings();openSheet(`<h2>Monthly budget</h2>${field({k:'budget',label:'Budget per month',type:'number'},st.budget||'')}${field({k:'currency',label:'Currency',type:'select',opts:['USD','EUR','GBP','CAD','HTG','CHF','AUD','JPY','INR','BRL','MXN','DOP','XOF','XAF'].map(c=>[c,c])},cur())}<div class="acts"><button class="btn grow" data-act="save">Save</button><button class="btn ghost" data-act="close">Cancel</button></div>`,()=>{put({...settings(),budget:num($('f_budget').value),currency:$('f_currency').value},1);closeSheet();render()})}
 function editHealth(k){const d=healthDoc();const L={sleep:'Hours slept last night',weight:'Weight',steps:'Steps today'};
   openSheet(`<h2>${L[k]}</h2>${field({k:'v',label:L[k],type:'number'},d[k])}<div class="acts"><button class="btn grow" data-act="save">Save</button><button class="btn ghost" data-act="close">Cancel</button></div>`,()=>{put({...healthDoc(),[k]:$('f_v').value.trim()},1);closeSheet();render()})}
@@ -1101,7 +1101,7 @@ function lifeAnswer(s,l){
     const top=Object.entries(ms.cats).sort((a,b)=>b[1]-a[1]).slice(0,3);const unpaid=list('bill').filter(b=>!billPaid(b));
     return`This month you’ve spent **${money(ms.out)}**${ms.budget?` of ${money(ms.budget)} (${money(Math.max(0,ms.budget-ms.out))} left)`:''}${ms.inc?` and earned ${money(ms.inc)}`:''}.`+(top.length?'\n\nBiggest categories:\n'+top.map(([k,v])=>`- ${catName(k)}: ${money(v)}`).join('\n'):'')+(unpaid.length?`\n\nUnpaid bills: ${unpaid.map(b=>`${b.title} (${money(b.amount)}, ${fmtDay(billDue(b))})`).join(', ')}.`:'')}
   if((m=s.match(new RegExp('^(?:new\\s+|add\\s+(?:a\\s+)?)?bill\\s*:?\\s+(.+?)\\s+'+AMT+'(?:\\s*(?:on the|on|due(?: on)?(?: the)?|every)\\s*(\\d{1,2})(?:st|nd|rd|th)?)?','i')))){
-    const o={id:uid('b'),kind:'bill',from:billStart({day:m[3]||String(new Date().getDate())}),title:cap(m[1]),type:guessBillType(m[1]),amount:num(m[2]),day:m[3]||String(new Date().getDate()),remind:'3',paid:{}};put(o,1);did.push('New bill: '+o.title);return`Added the bill **${o.title}** (${billTypeName(o.type)}), ${money(o.amount)} due on day ${o.day} of each month. I’ll remind you 3 days before, with the amount. Tap **Add bill reminders to iPhone Calendar** in Life › Money so you get it even when the app is closed.`}
+    const o={id:uid('b'),kind:'bill',from:billStart({day:m[3]||String(new Date().getDate())}),title:cap(m[1]),type:guessBillType(m[1]),amount:num(m[2]),day:m[3]||String(new Date().getDate()),remind:'3',paid:{}};put(o,1);did.push('New bill: '+o.title);outLinks=[{label:'📅 Add reminder to Calendar',cal:o.id}];return`Added the bill **${o.title}** (${billTypeName(o.type)}), ${money(o.amount)}, next due ${fmtDay(billDue(o))}. Tap **Add reminder to Calendar** below and your iPhone will alert you 3 days before, with the amount, even when the app is closed.`}
   if(/\b(my bills|all (my )?bills|bills? total|total (of )?(my )?bills|list (my )?bills|what bills)\b/.test(l)){const bt=billTotals();if(!bt.bs.length)return'You have no bills yet. Say “bill rent 1200 on the 1st”.';const ms=monthStats();
     return`**Your bills: ${money(bt.total)} a month**\n\n`+bt.bs.slice().sort((a,b)=>(+a.day||0)-(+b.day||0)).map(b=>`- ${b.title}: ${money(b.amount)}, day ${b.day}${billPaid(b)?' (paid)':''}`).join('\n')+`\n\nPaid ${money(bt.paid)}, still to pay ${money(bt.left)}.`+(ms.inc?` Income ${money(ms.inc)}, spending ${money(ms.out)}, so ${ms.inc-ms.out-bt.total>=0?'left over':'short by'} **${money(Math.abs(ms.inc-ms.out-bt.total))}**.`:'')}
   if((m=l.match(/^(?:i\s+)?paid\s+(?:the\s+|my\s+)?([a-z].*?)(?:\s+bill)?$/))){const b=best(list('bill'),m[1]);if(b){const p={...(b.paid||{})};p[billDue(b).slice(0,7)]=true;put({...b,paid:p},1);did.push('Paid: '+b.title);return`Marked **${b.title}** as paid for this month.`}}
@@ -1451,7 +1451,7 @@ function home(){
   return h}
 setInterval(()=>{if(S.route==='home'&&!busyField()&&!$('scrim').classList.contains('open')){const el=document.querySelector('.mod .lbl[style*="ffb27a"]');const nu=nextUp();if(el&&nu)el.textContent='T-minus '+tminus(nu)}},30000);
 
-function linksHtml2(L){return(L||[]).length?'<div class="row wrap" style="gap:8px;margin-top:10px">'+L.map(k=>k.cancel?`<button class="btn ghost sm" data-sendcancel="1">${esc(k.label)}</button>`:k.copy!=null?`<button class="btn ghost sm" data-copy="${esc(k.copy)}">${esc(k.label)}</button>`:`<a class="btn sm${k.ghost?' ghost':''}" data-sendgo="1" href="${esc(k.href)}"${/^https/.test(k.href)?' target="_blank" rel="noopener"':''}>${esc(k.label)}</a>`).join('')+'</div>':''}
+function linksHtml2(L){return(L||[]).length?'<div class="row wrap" style="gap:8px;margin-top:10px">'+L.map(k=>k.cancel?`<button class="btn ghost sm" data-sendcancel="1">${esc(k.label)}</button>`:k.cal?`<button class="btn sm" data-billcal1="${esc(k.cal)}">${esc(k.label)}</button>`:k.copy!=null?`<button class="btn ghost sm" data-copy="${esc(k.copy)}">${esc(k.label)}</button>`:`<a class="btn sm${k.ghost?' ghost':''}" data-sendgo="1" href="${esc(k.href)}"${/^https/.test(k.href)?' target="_blank" rel="noopener"':''}>${esc(k.label)}</a>`).join('')+'</div>':''}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-sendgo],[data-sendcancel]');if(!a)return;if(a.dataset.sendcancel){pendingSend=null;toast('Cancelled. Nothing was sent.');a.closest('.row')?.remove()}else{const ps=pendingSend;pendingSend=null;if(ps){const who=findPerson(ps.who);if(who)put({...who,last:today()},1)}}});
 /* ---------- messages & email (opens Messages / WhatsApp / Mail ready to send) ---------- */
 let outLinks=[],pendingSend=null;
@@ -1869,7 +1869,7 @@ async function notify(title,body){
   try{if(!('Notification' in window)||Notification.permission!=='granted')return;
     const reg=await navigator.serviceWorker?.getRegistration();if(reg)reg.showNotification(title,{body,icon:'icons/mra-192.png',badge:'icons/mra-192.png'});else new Notification(title,{body})}catch(_){}
 }
-function billIcs(){const bs=list('bill');if(!bs.length)return toast('Add a bill first.');
+function billIcs(ids){const bs=ids?ids.map(get).filter(Boolean):list('bill');if(!bs.length)return toast('Add a bill first.');
   const z=s=>String(s||'').replace(/[\\;,]/g,m=>'\\'+m).replace(/\n/g,'\\n');const stamp=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
   const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Mr Avenir//EN','CALSCALE:GREGORIAN','X-WR-CALNAME:Mr Avenir bills'];
   for(const b of bs){const d=Math.max(1,Math.min(31,+b.day||1));const first=billDue(b)<today()?(()=>{const n=new Date();n.setDate(1);n.setMonth(n.getMonth()+1);const dim=new Date(n.getFullYear(),n.getMonth()+1,0).getDate();return n.getFullYear()+pad(n.getMonth()+1)+pad(Math.min(d,dim))})():billDue(b).replace(/-/g,'');
@@ -1879,8 +1879,8 @@ function billIcs(){const bs=list('bill');if(!bs.length)return toast('Add a bill 
       'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+z(`${b.title} ${money(b.amount)} is due today`),'TRIGGER:PT9H','END:VALARM','END:VEVENT')}
   L.push('END:VCALENDAR');const blob=new Blob([L.join('\r\n')],{type:'text/calendar'});const url=URL.createObjectURL(blob);
   const a=document.createElement('a');a.href=url;a.download='mr-avenir-bills.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);
-  toast('Opening Calendar. Tap “Add All” to save your bill reminders.')}
-document.addEventListener('click',e=>{if(e.target.closest('[data-billcal]'))billIcs()});
+  toast(ids&&ids.length===1?'Tap “Add to Calendar” to save the reminder.':'Opening Calendar. Tap “Add All” to save your bill reminders.')}
+document.addEventListener('click',e=>{if(e.target.closest('[data-billcal]'))billIcs();const one=e.target.closest('[data-billcal1]');if(one){billIcs([one.dataset.billcal1]);one.textContent='✓ Sent to Calendar'}});
 function icsExport(){
   const t=today();const ev=list('event').filter(e=>e.date>=t).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
   if(!ev.length){toast('No upcoming events to add.');return}
