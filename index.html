@@ -351,6 +351,8 @@ img,canvas,svg,video{max-width:100%}
 .ltile{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:14px;border-radius:18px;border:1px solid rgba(120,170,255,.22);background:linear-gradient(160deg,rgba(40,70,140,.32),rgba(10,18,40,.55));color:inherit;font:inherit;cursor:pointer;min-height:96px;transition:transform .12s}
 .ltile:active{transform:scale(.97)}.ltile .lic{font-size:26px;line-height:1}.ltile b{font:600 16px Sora}.ltile .meta{font-size:12px;line-height:1.3}
 .ltile.off{opacity:.4;border-style:dashed}
+
+.cv{margin:14px 0 4px}.cv svg text{font-family:Inter,system-ui,sans-serif}.cv [data-cvtip]{transition:opacity .15s}
 </style>
 </head>
 <body>
@@ -358,7 +360,7 @@ img,canvas,svg,video{max-width:100%}
 <div class="app">
   <header class="top">
     <div class="mark" aria-hidden="true" style="overflow:hidden;padding:0"><img src="icons/mra-192.png" alt="" width="38" height="38" style="width:100%;height:100%;display:block"></div>
-    <div class="brand">Mr Avenir<small id="sub">Your personal chief of staff · v32</small></div>
+    <div class="brand">Mr Avenir<small id="sub">Your personal chief of staff · v33</small></div>
     <div class="sync hide" id="sync"><i></i><span>On this device</span></div><a href="#settings" aria-label="Settings" style="margin-left:auto;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);color:var(--mut)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a>
   </header>
   <div id="alerts"></div>
@@ -977,7 +979,65 @@ document.addEventListener('click',e=>{let b;
   if(b=e.target.closest('[data-fmtog]')){const i=+b.dataset.fmtog,st=settings(),off=new Set(st.fmOff||[]);off.has(i)?off.delete(i):off.add(i);if(off.size>=FMST.length){toast('Keep at least one station on');return}put({...st,fmOff:[...off]},1);b.classList.toggle('on');b.setAttribute('aria-checked',String(!off.has(i)));return}
   if(b=e.target.closest('[data-fmtry]')){const i=+b.dataset.fmtry;if(FM.on&&FM.last===i){fmStop();b.textContent='▶';return}fmPlay(i);FM.preview=true;document.querySelectorAll('[data-fmtry]').forEach(x=>x.textContent=+x.dataset.fmtry===i?'⏸':'▶')}},true);
 document.addEventListener('click',e=>{if(e.target.closest('#scrim')&&!e.target.closest('#sheet')&&FM.on&&!focus.run)fmStop()});
-const APP_VERSION='32';
+/* ---------- Charts: one hue, thin marks, tap/hover for exact values ---------- */
+const CV={c:'#338ced',goal:'rgba(244,166,80,.9)',grid:'rgba(160,185,230,.16)',ink:'rgba(220,230,250,.66)'};
+let cvN=0;
+const cvFmt=(v,f)=>f?f(v):(Math.abs(v)>=1000?(+v).toLocaleString(undefined,{maximumFractionDigits:0}):String(Math.round(v*10)/10));
+function cvWrap(id,title,svg,sub){return`<div class="cv" id="${id}"><div class="row" style="align-items:baseline"><b class="grow" style="font:600 14px Sora">${esc(title)}</b><span class="meta cvtip" aria-live="polite">${esc(sub||'Tap a bar for details')}</span></div>${svg}</div>`}
+function colChart(title,pts,o){o=o||{};const id='cv'+(++cvN),W=320,H=130,L=6,R=6,T=14,B=20,n=pts.length;if(!n)return'';
+  const mx=Math.max(o.goal||0,...pts.map(p=>+p[1]||0))||1,bw=(W-L-R)/n,gap=2,y=v=>T+(H-T-B)*(1-v/mx);
+  let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${esc(title)}" style="display:block;margin-top:6px;overflow:visible">`;
+  s+=`<line x1="${L}" x2="${W-R}" y1="${H-B}" y2="${H-B}" stroke="${CV.grid}" stroke-width="1"/>`;
+  if(o.goal){s+=`<line x1="${L}" x2="${W-R}" y1="${y(o.goal)}" y2="${y(o.goal)}" stroke="${CV.goal}" stroke-width="1.5" stroke-dasharray="4 4"/><text x="${W-R}" y="${y(o.goal)-4}" text-anchor="end" font-size="10" fill="${CV.ink}">goal ${esc(cvFmt(o.goal,o.fmt))}</text>`}
+  pts.forEach((p,i)=>{const v=+p[1]||0,x=L+i*bw+gap/2,w=Math.max(1,bw-gap),yy=y(v),h=H-B-yy;
+    const tip=`${p[2]||p[0]}: ${cvFmt(v,o.fmt)}${o.unit||''}`;
+    s+=`<g data-cvtip="${esc(tip)}" style="cursor:pointer"><rect x="${L+i*bw}" y="${T}" width="${bw}" height="${H-B-T}" fill="transparent"/>${v>0?`<path d="M${x},${H-B} V${yy+Math.min(3,h)} q0,-${Math.min(3,h)} ${Math.min(3,w/2)},-${Math.min(3,h)} H${x+w-Math.min(3,w/2)} q${Math.min(3,w/2)},0 ${Math.min(3,w/2)},${Math.min(3,h)} V${H-B} Z" fill="${CV.c}"${o.hit&&o.hit(p)?'':' fill-opacity=".85"'}/>`:''}</g>`;
+    if(i===0||i===n-1||(n>8&&i===Math.floor(n/2)))s+=`<text x="${L+i*bw+bw/2}" y="${H-5}" text-anchor="${i===0?'start':i===n-1?'end':'middle'}" font-size="10" fill="${CV.ink}">${esc(p[0])}</text>`});
+  s+=`<text x="${L}" y="${T-3}" font-size="10" fill="${CV.ink}">${esc(cvFmt(mx,o.fmt))}${esc(o.unit||'')}</text></svg>`;
+  return cvWrap(id,title,s,o.sub)}
+function barList(title,items,o){o=o||{};if(!items.length)return'';const mx=Math.max(...items.map(x=>+x[1]||0))||1;
+  return`<div class="cv"><b style="font:600 14px Sora">${esc(title)}</b>${items.map(([l,v])=>`<div style="margin:8px 0 0"><div class="row" style="font-size:13px"><span class="grow">${esc(l)}</span><span style="font-variant-numeric:tabular-nums">${esc(cvFmt(+v,o.fmt))}${esc(o.unit||'')}</span></div><div style="height:8px;border-radius:4px;background:${CV.grid};margin-top:4px"><div style="height:8px;width:${Math.max(2,100*(+v)/mx)}%;border-radius:4px;background:${CV.c}"></div></div></div>`).join('')}</div>`}
+function lineChart(title,pts,o){o=o||{};const id='cv'+(++cvN),W=320,H=130,L=6,R=6,T=14,B=20,n=pts.length;if(n<2)return'';
+  const vs=pts.map(p=>+p[1]),mn=Math.min(o.zero?0:Infinity,...vs),mx=Math.max(o.zero?0:-Infinity,...vs),rg=(mx-mn)||1,x=i=>L+(W-L-R)*i/(n-1),y=v=>T+(H-T-B)*(1-(v-mn)/rg);
+  let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${esc(title)}" style="display:block;margin-top:6px;overflow:visible">`;
+  if(o.zero&&mn<0&&mx>0)s+=`<line x1="${L}" x2="${W-R}" y1="${y(0)}" y2="${y(0)}" stroke="${CV.grid}" stroke-width="1"/><text x="${W-R}" y="${y(0)-3}" text-anchor="end" font-size="10" fill="${CV.ink}">0</text>`;
+  s+=`<line x1="${L}" x2="${W-R}" y1="${H-B}" y2="${H-B}" stroke="${CV.grid}" stroke-width="1"/>`;
+  s+=`<polyline points="${pts.map((p,i)=>x(i).toFixed(1)+','+y(+p[1]).toFixed(1)).join(' ')}" fill="none" stroke="${CV.c}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+  pts.forEach((p,i)=>{const tip=`${p[2]||p[0]}: ${cvFmt(+p[1],o.fmt)}${o.unit||''}`;s+=`<g data-cvtip="${esc(tip)}" style="cursor:pointer"><rect x="${x(i)-(W-L-R)/(2*(n-1))}" y="${T}" width="${(W-L-R)/(n-1)}" height="${H-B-T}" fill="transparent"/>${i===n-1||n<=14?`<circle cx="${x(i)}" cy="${y(+p[1])}" r="${i===n-1?4:2.5}" fill="${CV.c}" stroke="#0c1530" stroke-width="2"/>`:''}</g>`});
+  s+=`<text x="${L}" y="${H-5}" font-size="10" fill="${CV.ink}">${esc(pts[0][0])}</text><text x="${W-R}" y="${H-5}" text-anchor="end" font-size="10" fill="${CV.ink}">${esc(pts[n-1][0])}</text>`;
+  s+=`<text x="${L}" y="${T-3}" font-size="10" fill="${CV.ink}">${esc(cvFmt(mx,o.fmt))}${esc(o.unit||'')}</text></svg>`;
+  return cvWrap(id,title,s,o.sub||`Latest: ${cvFmt(+pts[n-1][1],o.fmt)}${o.unit||''}`)}
+function cvShow(g){const cv=g.closest('.cv');if(!cv)return;const t=cv.querySelector('.cvtip');if(t)t.textContent=g.dataset.cvtip;cv.querySelectorAll('[data-cvtip]').forEach(x=>x.style.opacity=x===g?'1':'.55')}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-cvtip]');if(g)cvShow(g)});
+document.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const g=e.target.closest('[data-cvtip]');if(g)cvShow(g)});
+document.addEventListener('pointerout',e=>{if(e.pointerType!=='mouse')return;const g=e.target.closest('[data-cvtip]');if(g&&!g.contains(e.relatedTarget))g.closest('.cv')?.querySelectorAll('[data-cvtip]').forEach(x=>x.style.opacity='')});
+const dLbl=d=>{const x=pd(d);return x.toLocaleDateString(undefined,{month:'short',day:'numeric'})};
+const dShort=d=>{const x=pd(d);return x.toLocaleDateString(undefined,{weekday:'short'}).slice(0,3)};
+function lifeCharts(seg){const t=today();let h='';
+  if(seg==='money'){const out=list('txn').filter(x=>x.type!=='in');
+    const days=[...Array(30)].map((_,i)=>addDays(t,i-29));const byD={};out.forEach(x=>{byD[x.date]=(byD[x.date]||0)+(+x.amount||0)});
+    const mo=t.slice(0,7),byC={};out.filter(x=>(x.date||'').slice(0,7)===mo).forEach(x=>{const c=(CATS.find(y=>y[0]===x.cat)||[0,'Other'])[1];byC[c]=(byC[c]||0)+(+x.amount||0)});
+    const cats=Object.entries(byC).sort((a,b)=>b[1]-a[1]);const top=cats.slice(0,6);if(cats.length>6)top.push(['Everything else',cats.slice(6).reduce((s,x)=>s+x[1],0)]);
+    const months=[...Array(6)].map((_,i)=>{const d=pd(t.slice(0,7)+'-01');d.setMonth(d.getMonth()-5+i);return ymd(d).slice(0,7)});
+    const byM={};out.forEach(x=>{const m=(x.date||'').slice(0,7);byM[m]=(byM[m]||0)+(+x.amount||0)});
+    if(out.length)h+=`<section class="card"><h2>Spending charts</h2>${barList('Where your money went this month',top,{fmt:money})||'<p class="mut small">Nothing spent yet this month.</p>'}
+      ${colChart('Spending per day, last 30 days',days.map(d=>[dLbl(d),byD[d]||0]),{fmt:money})}
+      ${colChart('Spending per month',months.map(m=>{const d=pd(m+'-01');return[d.toLocaleDateString(undefined,{month:'short'}),byM[m]||0,d.toLocaleDateString(undefined,{month:'long',year:'numeric'})]}),{fmt:money})}</section>`}
+  if(seg==='health'){const days=[...Array(14)].map((_,i)=>addDays(t,i-13)).map(d=>get('hl_'+d)||{date:d});
+    const sl=v=>parseFloat(String(v||'').replace(',','.'))||0;const has=k=>days.some(d=>+sl(d[k])>0);
+    const ws=list('health').filter(x=>sl(x.weight)>0).sort((a,b)=>a.date.localeCompare(b.date)).slice(-30);
+    h+=`<section class="card"><h2>Trends, last 2 weeks</h2>${colChart('Water (glasses)',days.map(d=>[dShort(d.date),+d.water||0,dLbl(d.date)]),{goal:+settings().waterGoal||8})}
+      ${has('sleep')?colChart('Sleep (hours)',days.map(d=>[dShort(d.date),sl(d.sleep),dLbl(d.date)]),{goal:8,unit:' h'}):''}
+      ${has('steps')?colChart('Steps',days.map(d=>[dShort(d.date),sl(d.steps),dLbl(d.date)]),{goal:+settings().stepGoal||8000}):''}
+      ${ws.length>1?lineChart('Weight',ws.map(x=>[dLbl(x.date),sl(x.weight)])):''}
+      ${has('sleep')&&has('steps')?'':'<p class="meta" style="margin-top:8px">Sleep and steps charts appear once you log or sync them.</p>'}</section>`}
+  if(seg==='trade'){const tr=list('trade').filter(x=>tradePL(x)!=null).sort((a,b)=>(a.date||'').localeCompare(b.date||''));
+    if(tr.length>1){let c=0;const pts=tr.map(x=>{c+=tradePL(x);return[dLbl(x.date||t),c,`${x.title||x.sym||'Trade'} · ${dLbl(x.date||t)}`]});
+      h+=`<section class="card"><h2>Profit and loss over time</h2>${lineChart('Running total of your trades',pts,{zero:true,fmt:money})}</section>`}}
+  if(seg==='learn'){const sk=list('skill').filter(k=>+k.mins>0).sort((a,b)=>+b.mins-+a.mins).slice(0,8);
+    if(sk.length)h+=`<section class="card"><h2>Hours practised</h2>${barList('By skill',sk.map(k=>[k.title,(+k.mins)/60]),{unit:' h'})}</section>`}
+  return h}
+const APP_VERSION='33';
 document.addEventListener('change',e=>{const id=e.target.id;if(id==='s_vrate'||id==='s_vpitch'){const st=settings();put({...st,[id==='s_vrate'?'vrate':'vpitch']:e.target.value},1);render();if(tts){const n=st.name;tts.speak(`Very good${n?', '+n:''}. How does this sound?`,st.voiceName?{voice:st.voiceName}:undefined)}}});
 function applyLite(){const on=!!(typeof settings==='function'&&settings().lite);document.body.classList.toggle('lite',on);window.__lite=on;if(!on)window.__bgGo&&window.__bgGo()}
 /* ---------- standalone app: key, speech, Claude API, free local assistant ---------- */
@@ -1104,7 +1164,8 @@ document.addEventListener('click',e=>{let b;
   if(b=e.target.closest('[data-lifetiles]')){lifeEditTiles=!lifeEditTiles;render();return}
   if(b=e.target.closest('[data-lifehide]')){const st=settings(),k=b.dataset.lifehide,hs=new Set(st.lifeHide||[]);hs.has(k)?hs.delete(k):hs.add(k);put({...st,lifeHide:[...hs]},1);render();return}
   if(b=e.target.closest('a[data-r="life"]')){S.seg.life='hub';lifeEditTiles=false;if(S.route==='life'){e.preventDefault();renderView();window.scrollTo(0,0)}}},true);
-function lifeView(){
+function lifeView(){const seg0=S.seg.life||'hub';const out=lifeView0();if(seg0==='hub'||!LIFEINFO[seg0])return out;const ch=lifeCharts(seg0);if(!ch)return out;const i=out.indexOf('</section>');return i<0?out+ch:out.slice(0,i+10)+ch+out.slice(i+10)}
+function lifeView0(){
   const seg=S.seg.life||'hub';if(seg==='hub'||!LIFEINFO[seg])return lifeHub();
   let h=lifeBack(seg);
   const t=today();
