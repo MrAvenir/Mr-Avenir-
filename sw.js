@@ -1,5 +1,5 @@
-const V='mr-avenir-v41';
-const SHELL=['./','./index.html','./manifest.webmanifest','./icons/mra-180.png','./icons/mra-192.png','./icons/mra-512.png','./fonts/orbitron.woff2'];
+const V='mr-avenir-v42';
+const SHELL=['./','./index.html','./manifest.webmanifest','./icons/mra-180.png','./icons/mra-192.png','./icons/mra-512.png','./fonts/orbitron.woff2','./fonts/fraunces.woff2','./fonts/caveat.woff2'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
