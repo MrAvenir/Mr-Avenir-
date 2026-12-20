@@ -358,7 +358,7 @@ img,canvas,svg,video{max-width:100%}
 <div class="app">
   <header class="top">
     <div class="mark" aria-hidden="true" style="overflow:hidden;padding:0"><img src="icons/mra-192.png" alt="" width="38" height="38" style="width:100%;height:100%;display:block"></div>
-    <div class="brand">Mr Avenir<small id="sub">Your personal chief of staff · v28</small></div>
+    <div class="brand">Mr Avenir<small id="sub">Your personal chief of staff · v30</small></div>
     <div class="sync hide" id="sync"><i></i><span>On this device</span></div><a href="#settings" aria-label="Settings" style="margin-left:auto;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);color:var(--mut)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a>
   </header>
   <div id="alerts"></div>
@@ -945,7 +945,7 @@ new MutationObserver(ms=>{if(i18nBusy)return;i18nBusy=true;try{for(const m of ms
   .observe(document.documentElement,{childList:true,subtree:true,characterData:true});
 document.addEventListener('change',e=>{if(e.target.id==='s_lang'){put({...settings(),lang:e.target.value},1);render();applyI18n();toast(tx('Language')+': '+UILANGS[curLang()])}});
 setTimeout(()=>applyI18n(),0);
-const APP_VERSION='28';
+const APP_VERSION='30';
 document.addEventListener('change',e=>{const id=e.target.id;if(id==='s_vrate'||id==='s_vpitch'){const st=settings();put({...st,[id==='s_vrate'?'vrate':'vpitch']:e.target.value},1);render();if(tts){const n=st.name;tts.speak(`Very good${n?', '+n:''}. How does this sound?`,st.voiceName?{voice:st.voiceName}:undefined)}}});
 function applyLite(){const on=!!(typeof settings==='function'&&settings().lite);document.body.classList.toggle('lite',on);window.__lite=on;if(!on)window.__bgGo&&window.__bgGo()}
 /* ---------- standalone app: key, speech, Claude API, free local assistant ---------- */
@@ -1165,7 +1165,7 @@ function editTrip(x){x=x||{id:uid('tr'),kind:'trip',date:'',packing:[]};
   form('Trip',[{k:'title',label:'Destination'},{k:'date',label:'Leaving',type:'date'},{k:'end',label:'Back',type:'date'},{k:'notes',label:'Notes',type:'textarea',ph:'Flight, hotel, plans…'}],x,o=>{if(!(o.packing||[]).length)o.packing=PACK.map(t=>({t,done:false}));saveForm(o);autoCal(o,x.created?x:null)},'Trip')}
 const PACK=['Passport / ID','Tickets and bookings','Phone charger','Clothes','Toiletries','Medication','Wallet and cards','Headphones'];
 /* ---------- SOCIAL: accounts, follower tracking, content planner, ideas ---------- */
-const PLATS={youtube:['YouTube','▶️','https://www.youtube.com/@','https://studio.youtube.com/'],tiktok:['TikTok','🎵','https://www.tiktok.com/@','https://www.tiktok.com/tiktokstudio'],instagram:['Instagram','📸','https://www.instagram.com/',''],facebook:['Facebook','📘','https://www.facebook.com/',''],x:['X','✖️','https://x.com/',''],snapchat:['Snapchat','👻','https://www.snapchat.com/add/',''],linkedin:['LinkedIn','💼','https://www.linkedin.com/in/',''],threads:['Threads','🧵','https://www.threads.net/@',''],twitch:['Twitch','🎮','https://www.twitch.tv/','']};
+const PLATS={youtube:['YouTube','▶️','https://www.youtube.com/@','https://studio.youtube.com/'],tiktok:['TikTok','🎵','https://www.tiktok.com/@','https://www.tiktok.com/tiktokstudio'],instagram:['Instagram','📸','https://www.instagram.com/',''],facebook:['Facebook','📘','https://www.facebook.com/',''],x:['X','✖️','https://x.com/',''],snapchat:['Snapchat','👻','https://www.snapchat.com/add/',''],linkedin:['LinkedIn','💼','https://www.linkedin.com/in/',''],threads:['Threads','🧵','https://www.threads.net/@',''],twitch:['Twitch','🎮','https://www.twitch.tv/',''],bluesky:['Bluesky','🦋','https://bsky.app/profile/','']};
 const PSTAT=[['idea','💡 Idea'],['script','✍️ Scripted'],['film','🎬 Filmed'],['edit','✂️ Edited'],['sched','📅 Scheduled'],['posted','✅ Posted']];
 const platName=k=>(PLATS[k]||[k])[0],platIcon=k=>(PLATS[k]||['','🌐'])[1];
 function acctUrl(a){if(a.link)return a.link;const P=PLATS[a.plat];return P&&a.handle?P[2]+String(a.handle).replace(/^@/,''):''}
@@ -1187,6 +1187,39 @@ const PTIPS={youtube:['Best times: weekday evenings 6–9 PM, weekends late morn
  linkedin:['Post 2–4 times a week, mornings on weekdays','Personal stories with a lesson perform best','First line must stop the scroll','Comment on others to grow faster'],
  threads:['Conversational posts win','Post daily, reply a lot','Share quick opinions and questions','Cross post your Instagram ideas'],
  twitch:['Stream on a fixed schedule','Clip your best moments for TikTok and Shorts','Talk to chat constantly','Raid and network with similar streamers']};
+/* ---------- Social auto-sync (free): YouTube with your own free key, Bluesky public ---------- */
+const AUTOSYNC={youtube:'key',bluesky:'free'};
+const ytKey=()=>{try{return localStorage.getItem('mr-avenir.ytkey')||''}catch(_){return''}};
+async function socFetchCount(a){const h=String(a.handle||'').trim().replace(/^https?:\/\/[^/]+\/(?:@|profile\/)?/,'').replace(/^@/,'');if(!h)throw new Error('Add your @name first');
+  if(a.plat==='youtube'){const k=ytKey();if(!k)throw new Error('Add your free YouTube key');
+    const q=/^UC[\w-]{20,}$/.test(h)?'id='+encodeURIComponent(h):'forHandle='+encodeURIComponent('@'+h);
+    const r=await fetch(`https://www.googleapis.com/youtube/v3/channels?part=statistics,snippet&${q}&key=${encodeURIComponent(k)}`,{cache:'no-store'});const j=await r.json();
+    if(j.error)throw new Error(j.error.message||'YouTube said no');const it=(j.items||[])[0];if(!it)throw new Error('Channel not found. Check your @name');
+    if(it.statistics.hiddenSubscriberCount)throw new Error('Your subscriber count is hidden on YouTube');
+    return{n:+it.statistics.subscriberCount,views:+it.statistics.viewCount,videos:+it.statistics.videoCount}}
+  if(a.plat==='bluesky'){const r=await fetch('https://public.api.bsky.app/xrpc/app.bsky.actor.getProfile?actor='+encodeURIComponent(h.includes('.')?h:h+'.bsky.social'),{cache:'no-store'});const j=await r.json();
+    if(j.error)throw new Error('Bluesky profile not found');return{n:+j.followersCount,posts:+j.postsCount}}
+  throw new Error('No free connection')}
+async function socSync(force){const ac=list('acct').filter(a=>AUTOSYNC[a.plat]);let ok=0,errs=[];
+  for(const a0 of ac){const a=get(a0.id);if(!force&&a.syncAt&&Date.now()-a.syncAt<6*3600e3)continue;
+    try{const r=await socFetchCount(a);const cur=get(a.id);put({...cur,followers:String(r.n),stats:r,syncAt:Date.now(),syncErr:'',hist:(cur.hist||[]).filter(x=>x.d!==today()).concat({d:today(),n:r.n}).slice(-120)},1);ok++}
+    catch(e){const cur=get(a.id);put({...cur,syncErr:String(e.message||e),syncAt:force?cur.syncAt:Date.now()},1);errs.push(platName(a.plat)+': '+(e.message||e))}}
+  return{ok,errs}}
+function syncAgo(t){if(!t)return'never';const m=Math.round((Date.now()-t)/60000);return m<1?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' days ago'}
+function socSyncCard(a){const how=AUTOSYNC[a.plat];
+  if(!how)return`<section class="card"><h2>Automatic updates</h2><p class="small" style="margin:6px 0">${esc(platName(a.plat))} doesn't let free apps read follower numbers. That needs a business account, the network's approval and a paid server. Update your number below whenever you check your profile, and Mr Avenir does the maths.</p></section>`;
+  let h=`<section class="card"><h2>Automatic updates <span class="meta" style="font-size:13px">· ${a.syncErr?'⚠️ '+esc(a.syncErr):a.syncAt?'✅ updated '+syncAgo(a.syncAt):'not set up yet'}</span></h2>`;
+  if(a.plat==='youtube'&&!ytKey())h+=`<p class="small" style="margin:6px 0">YouTube can update your subscribers by itself, for free. It needs a free YouTube key (about 3 minutes, once):</p>
+    <ol class="small" style="margin:6px 0 10px 18px;line-height:1.6"><li>Open <a href="https://console.cloud.google.com/apis/library/youtube.googleapis.com" target="_blank" rel="noopener">YouTube Data API</a>, sign in with Google and tap <b>Enable</b> (create a project if asked).</li><li>Go to <a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener">Credentials</a>, tap <b>Create credentials › API key</b>, and copy it.</li><li>Paste it here. It stays on this phone and is never in backups.</li></ol>
+    <div class="row" style="gap:8px"><input class="f grow" id="ytKeyIn" placeholder="Paste YouTube key (AIza…)" autocomplete="off"><button class="btn sm" data-ytkey="1">Save</button></div>`;
+  else h+=`<p class="small" style="margin:6px 0">${a.plat==='youtube'?'Your subscribers, views and videos':'Your followers'} update by themselves each time you open the app (every few hours).${a.stats&&a.stats.views?` Channel views: <b>${(+a.stats.views).toLocaleString()}</b> · videos: <b>${(+a.stats.videos).toLocaleString()}</b>.`:''}</p>
+    <div class="row wrap" style="gap:8px"><button class="btn sm" data-socsync="1">🔄 Update now</button>${a.plat==='youtube'?`<button class="btn ghost sm" data-ytkey="clear">Remove key</button>`:''}</div>`;
+  return h+'</section>'}
+document.addEventListener('click',async e=>{let b;
+  if(b=e.target.closest('[data-ytkey]')){if(b.dataset.ytkey==='clear'){localStorage.removeItem('mr-avenir.ytkey');render();return}
+    const el=$('ytKeyIn'),v=(el&&el.value||'').trim();if(!/^AIza[\w-]{20,}$/.test(v)){toast('That doesn’t look like a YouTube key (it starts with AIza)');return}localStorage.setItem('mr-avenir.ytkey',v);el.value='';el.blur();toast('Key saved. Checking your channel…');const r=await socSync(true);render();toast(r.errs.length?r.errs[0]:'YouTube connected ✅');return}
+  if(b=e.target.closest('[data-socsync]')){b.disabled=true;b.textContent='Updating…';const r=await socSync(true);render();toast(r.errs.length?r.errs.join(' · '):r.ok?'Updated ✅':'Nothing to update')}});
+setTimeout(()=>{if(navigator.onLine&&list('acct').some(a=>AUTOSYNC[a.plat]))socSync(false).then(r=>{if(r.ok)render()}).catch(()=>{})},4000);
 function socNetDash(a){const P=PLATS[a.plat]||[],u=acctUrl(a),g=socGrowth(a),posts=list('post').filter(p=>p.plat===a.plat),ws=weekStart(today());
   const pct=a.goal?Math.min(100,Math.round(100*(+a.followers||0)/+a.goal)):0;let eta='';if(g&&g.rate>0&&a.goal&&+a.goal>+a.followers)eta=`Goal in about ${Math.ceil((+a.goal-+a.followers)/g.rate)} days at this pace`;
   const hist=(a.hist||[]).slice().sort((x,y)=>x.d.localeCompare(y.d)).map(h=>[h.d,h.n]);const wk=posts.filter(p=>p.status==='posted'&&(p.date||'')>=ws).length,goal=+a.postGoal||+settings().postGoal||3;
@@ -1197,6 +1230,7 @@ function socNetDash(a){const P=PLATS[a.plat]||[],u=acctUrl(a),g=socGrowth(a),pos
     ${a.goal?`<div class="bar" style="margin-top:8px"><i style="width:${pct}%"></i></div><div class="meta">${pct}% of your goal of ${(+a.goal).toLocaleString()}${eta?' · '+eta:''}</div>`:''}
     <div class="row" style="gap:8px;margin-top:10px"><input class="f grow" id="socFol" type="number" inputmode="numeric" placeholder="Followers today"><button class="btn sm" data-socfol="${a.id}">Update</button></div>
     <div style="margin-top:10px">${spark(hist)}</div></section>
+  ${socSyncCard(a)}
   <section class="card"><h2>This week on ${esc(P[0]||'')}</h2><div class="row" style="gap:12px;align-items:center"><div style="font:700 28px Sora;white-space:nowrap">${wk}<span class="meta" style="font-size:15px;display:inline"> / ${goal} posts</span></div><div class="grow"><div class="bar"><i style="width:${Math.min(100,100*wk/goal)}%"></i></div></div></div>
     <div class="row" style="gap:8px;margin-top:8px"><span class="meta">Goal</span>${[1,3,5,7,14].map(n=>`<button class="chip${n===goal?' on':''}" data-netgoal="${a.id}:${n}">${n}</button>`).join('')}</div></section>
   <section class="card"><div class="row"><h2 class="grow">My ${esc(P[0]||'')} posts</h2><button class="btn ghost sm" data-netpost="${a.plat}">+ Post</button></div>
@@ -2521,6 +2555,16 @@ function start(){
     navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!reloaded){reloaded=true;location.reload()}});
     navigator.serviceWorker.register('sw.js?v='+APP_VERSION,{updateViaCache:'none'}).then(reg=>{reg.update().catch(()=>{});
       document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')reg.update().catch(()=>{})})}).catch(()=>{})}
+  /* self-update: check version.json on open, on return, and every 2 minutes; reload when idle */
+  let updWant=null;
+  const idleNow=()=>!(typeof busyField==='function'&&busyField())&&!$('scrim').classList.contains('open')&&!(typeof convo!=='undefined'&&convo)&&!(typeof speaking!=='undefined'&&speaking);
+  const applyUpd=()=>{if(!updWant)return;if(!idleNow()){setTimeout(applyUpd,5000);return}try{sessionStorage.setItem('mra-updated',updWant)}catch(_){}location.replace(location.pathname+'?u='+updWant+location.hash)};
+  const checkUpd=()=>{if(!navigator.onLine||location.protocol!=='https:'&&location.hostname!=='localhost')return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.v&&String(j.v)!==APP_VERSION&&+j.v>+APP_VERSION&&!updWant){updWant=String(j.v);
+      if('serviceWorker' in navigator)navigator.serviceWorker.getRegistration().then(r=>r&&r.update()).catch(()=>{});setTimeout(applyUpd,1500)}}).catch(()=>{})};
+  setTimeout(checkUpd,3000);setInterval(checkUpd,120000);
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpd()});addEventListener('online',checkUpd);
+  try{const u=sessionStorage.getItem('mra-updated');if(u){sessionStorage.removeItem('mra-updated');setTimeout(()=>toast('Mr Avenir updated itself to v'+APP_VERSION+' ✨'),1200)}
+    if(/[?&]u=/.test(location.search))history.replaceState(null,'',location.pathname+location.hash)}catch(_){}
 }
 start();
 }
