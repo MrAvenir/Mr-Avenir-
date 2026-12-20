@@ -637,7 +637,7 @@ body .card.rmh .lbl,body.th-warm .card.rmh .lbl{color:#3a5487!important;opacity:
 <div class="app">
   <header class="top">
     <div class="mark" aria-hidden="true" style="overflow:hidden;padding:0"><img src="icons/mra-192.png" alt="" width="38" height="38" style="width:100%;height:100%;display:block"></div>
-    <div class="brand">Mr Avenir<small id="sub">Your personal chief of staff · v44</small></div>
+    <div class="brand">Mr Avenir<small id="sub">Your personal chief of staff · v45</small></div>
     <div class="sync hide" id="sync"><i></i><span>On this device</span></div><a href="#settings" aria-label="Settings" style="margin-left:auto;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);color:var(--mut)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a>
   </header>
   <div id="alerts"></div>
@@ -1425,7 +1425,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-al]'
     const n=await alSchedule();if(n)render()}});
 setTimeout(()=>alSchedule().then(n=>{if(n&&S.route==='settings')render()}).catch(()=>{}),5000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')alSchedule().catch(()=>{})});
-const APP_VERSION='44';
+const APP_VERSION='45';
 document.addEventListener('change',e=>{const id=e.target.id;if(id==='s_vrate'||id==='s_vpitch'){const st=settings();put({...st,[id==='s_vrate'?'vrate':'vpitch']:e.target.value},1);render();if(tts){const n=st.name;tts.speak(`Very good${n?', '+n:''}. How does this sound?`,st.voiceName?{voice:st.voiceName}:undefined)}}});
 function applyLite(){const on=!!(typeof settings==='function'&&settings().lite);document.body.classList.toggle('lite',on);window.__lite=on;if(!on)window.__bgGo&&window.__bgGo()}
 /* ---------- standalone app: key, speech, Claude API, free local assistant ---------- */
@@ -3230,7 +3230,8 @@ const ymdC=d=>d.toISOString().slice(0,10).replace(/-/g,'');
 function fEv(e,lg){const c=e.competitions?.[0]||{},cs=c.competitors||[];const side=h=>{const x=cs.find(y=>y.homeAway===h)||{};const sc=x.score;return{n:x.team?.displayName||x.team?.name||'?',a:x.team?.abbreviation||'',id:String(x.team?.id||''),logo:x.team?.logo||x.team?.logos?.[0]?.href||'',s:sc==null?'':typeof sc==='object'?(sc.displayValue??sc.value??''):String(sc)}};
   const st=(c.status||e.status||{}).type||{};return{id:String(e.id),date:e.date,lg:lg||e.league?.slug||'',comp:c.league?.name||e.league?.name||'',h:side('home'),aw:side('away'),state:st.state||'pre',det:st.shortDetail||st.detail||'',done:!!st.completed}}
 function fNews(j){return(j.articles||[]).map(a=>({h:a.headline||a.title||'',d:a.description||'',p:a.published||a.lastModified||'',u:a.links?.web?.href||a.links?.mobile?.href||'',img:a.images?.[0]?.url||''})).filter(a=>a.h)}
-async function footLoad(k,force){if(footBusy[k])return;if(!force&&fAge(k)<10*60e3)return;footBusy[k]=1;
+const fTry={};let fRT=0;
+async function footLoad(k,force){if(footBusy[k])return;if(!force&&fAge(k)<10*60e3)return;if(!force&&Date.now()-(fTry[k]||0)<3*60e3)return;fTry[k]=Date.now();footBusy[k]=1;let ok=false;const before=JSON.stringify(fGet(k)??null);
   try{
     if(k==='rm'){const[a,b]=await Promise.all([fJ(FB+'esp.1/teams/'+RMID+'/schedule').catch(()=>({})),fJ(FB+'esp.1/teams/'+RMID+'/schedule?fixture=true').catch(()=>({}))]);
       const evs=[...(a.events||[]),...(b.events||[])].map(e=>fEv(e));const m=new Map();evs.forEach(e=>m.set(e.id,e));fPut('rm',[...m.values()].sort((x,y)=>x.date.localeCompare(y.date)))}
@@ -3244,8 +3245,10 @@ async function footLoad(k,force){if(footBusy[k])return;if(!force&&fAge(k)<10*60e
     else if(k.startsWith('tb:')){const lg=k.slice(3);const j=await fJ(FBS+lg+'/standings');const g=(j.children?.[0]?.standings||j.standings||{}).entries||[];
       fPut(k,g.map(x=>{const st=Object.fromEntries((x.stats||[]).map(s=>[s.name,s.displayValue??s.value]));return{n:x.team?.displayName||'',a:x.team?.abbreviation||'',id:String(x.team?.id||''),pts:st.points??'',gp:st.gamesPlayed??'',gd:st.pointDifferential??st.goalDifference??'',r:+(st.rank||0)}}).sort((a,b)=>(a.r||99)-(b.r||99)||(+b.pts)-(+a.pts)))}
     else if(k.startsWith('nw:')){const lg=k.slice(3);fPut(k,fNews(await fJ(FB+lg+'/news?limit=12')).slice(0,10))}
+    ok=JSON.stringify(fGet(k)??null)!==before;
   }catch(_){}finally{footBusy[k]=0}
-  if(S.route==='life'&&S.seg.life==='foot'&&!busyField())renderView()}
+  if((ok||!fGet(k))&&S.route==='life'&&S.seg.life==='foot'&&!fRT){fRT=setTimeout(()=>{fRT=0;if(S.route==='life'&&S.seg.life==='foot'&&!busyField())renderView()},250)}}
+function fLM(k){return fTry[k]&&!footBusy[k]?tx('Couldn’t load right now. Check your internet, then tap ↻.'):tx('Loading…')}
 function fWhen(iso){const d=new Date(iso);if(isNaN(d))return'';const t=today(),ds=d.toLocaleDateString('en-CA');const dl=ds===t?tx('Today'):ds===addDays(t,1)?tx('Tomorrow'):ds===addDays(t,-1)?tx('Yesterday'):d.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});return dl+' · '+d.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})}
 function fAgo(iso){const m=Math.round((Date.now()-new Date(iso))/60000);if(!(m>=0))return'';return m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' d ago'}
 function fCount(iso){const ms=new Date(iso)-Date.now();if(ms<=0)return'';const h=Math.floor(ms/36e5),d=Math.floor(h/24);return d?`in ${d}d ${h%24}h`:h?`in ${h}h ${Math.floor(ms/6e4)%60}m`:`in ${Math.floor(ms/6e4)}m`}
@@ -3253,7 +3256,7 @@ function fLogo(s){return s.logo?`<img class="flogo" src="${esc(s.logo)}" alt="" 
 function fMatch(e,big){const live=e.state==='in',post=e.state==='post';const sc=(live||post)?`<b class="fsc${live?' live':''}">${esc(e.h.s)} – ${esc(e.aw.s)}</b>`:`<b class="fsc vs">vs</b>`;
   return`<div class="fm${big?' big':''}"><div class="fmt">${fLogo(e.h)}<span>${esc(big?e.h.n:(e.h.a||e.h.n))}</span></div>${sc}<div class="fmt r"><span>${esc(big?e.aw.n:(e.aw.a||e.aw.n))}</span>${fLogo(e.aw)}</div></div>
    <div class="meta fmd">${live?`<span class="flive">● LIVE</span> ${esc(e.det)}`:post?esc(tx('Full time'))+' · '+fWhen(e.date):fWhen(e.date)+(fCount(e.date)?' · '+fCount(e.date):'')}${e.comp||LGN[e.lg]?' · '+esc(e.comp||LGN[e.lg]):''}</div>`}
-function fNewsList(a,n){if(!a)return`<p class="meta">${tx('Loading news…')}</p>`;if(!a.length)return`<p class="meta">${tx('No news right now. Check your connection and pull to refresh.')}</p>`;
+function fNewsList(a,n,k){if(!a)return`<p class="meta">${k&&fTry[k]&&!footBusy[k]?fLM(k):tx('Loading news…')}</p>`;if(!a.length)return`<p class="meta">${tx('No news right now. Check your connection and pull to refresh.')}</p>`;
   return a.slice(0,n||8).map(x=>`<a class="fnews" href="${esc(x.u||'#')}" target="_blank" rel="noopener">${x.img?`<img src="${esc(x.img)}" alt="" loading="lazy" onerror="this.remove()">`:''}<span><b>${esc(x.h)}</b><span class="meta">${esc(fAgo(x.p))}</span></span></a>`).join('')}
 function fNextLast(evs){const now=Date.now();const live=(evs||[]).find(e=>e.state==='in');const next=(evs||[]).find(e=>e.state==='pre'&&new Date(e.date)>now-3*36e5);const past=(evs||[]).filter(e=>e.state==='post').slice(-5).reverse();return{live,next,past}}
 function fForm(past,id){return past.map(e=>{const me=e.h.id===id?e.h:e.aw.id===id?e.aw:null,op=me===e.h?e.aw:e.h;if(!me)return'';const a=+me.s,b=+op.s;const r=a>b?'W':a<b?'L':'D';return`<i class="ff ${r}">${r}</i>`}).join('')}
@@ -3262,26 +3265,26 @@ function footView(){const c=footCfg();
   let h=`<div class="seg fseg" style="margin-bottom:12px">${tabs.map(([k,n])=>`<button class="${footTab===k?'on':''}" data-ftab="${k}">${n}</button>`).join('')}</div>`;
   if(footTab==='rm'){footLoad('rm');footLoad('rmnews');footLoad('tb:esp.1');const{live,next,past}=fNextLast(fGet('rm'));const m=live||next;
     h+=`<section class="card fhero rmh"><div class="row" style="align-items:center;gap:10px"><span class="fcrest">RM</span><div class="grow"><h2 style="margin:0">Real Madrid</h2><div class="meta">${tx('Form')} ${fForm(past.slice().reverse(),RMID)||'—'}</div></div><button class="btn ghost sm" data-frefresh="rm">↻</button></div>
-      <div class="lbl" style="margin-top:14px">${live?tx('Live now'):tx('Next match')}</div>${m?fMatch(m,1):`<p class="meta">${fGet('rm')?tx('No match scheduled yet.'):tx('Loading…')}</p>`}</section>`;
+      <div class="lbl" style="margin-top:14px">${live?tx('Live now'):tx('Next match')}</div>${m?fMatch(m,1):`<p class="meta">${fGet('rm')?tx('No match scheduled yet.'):fLM('rm')}</p>`}</section>`;
     if(past.length)h+=`<section class="card"><h2>${tx('Latest results')}</h2>${past.map(e=>fMatch(e)).join('<hr class="fhr">')}</section>`;
     const tb=fGet('tb:esp.1');if(tb&&tb.length){const i=tb.findIndex(x=>x.id===RMID);const rows=tb.slice(0,5);if(i>4)rows.push(tb[i]);h+=`<section class="card"><h2>LaLiga ${tx('table')}</h2>${fTable(rows,RMID)}<button class="btn ghost sm" data-flg="esp.1" style="margin-top:8px">${tx('Full table')}</button></section>`}
-    h+=`<section class="card"><h2>${tx('Real Madrid news')}</h2>${fNewsList(fGet('rmnews'),8)}</section>`}
+    h+=`<section class="card"><h2>${tx('Real Madrid news')}</h2>${fNewsList(fGet('rmnews'),8,'rmnews')}</section>`}
   else if(footTab==='cr'){footLoad('cr');footLoad('crnews');const tm=fGet('crteam');const{live,next,past}=fNextLast(fGet('cr'));const m=live||next;
     h+=`<section class="card fhero crh"><div class="row" style="align-items:center;gap:10px"><span class="fcrest cr">CR7</span><div class="grow"><h2 style="margin:0">Cristiano Ronaldo</h2><div class="meta">${tm?esc(tm.n)+' · ':''}${tx('Portugal')}</div></div><button class="btn ghost sm" data-frefresh="cr">↻</button></div>
-      <div class="lbl" style="margin-top:14px">${live?tx('Live now'):tx('Next match')}</div>${m?fMatch(m,1):`<p class="meta">${fGet('cr')?tx('No match scheduled yet.'):tx('Loading…')}</p>`}</section>`;
+      <div class="lbl" style="margin-top:14px">${live?tx('Live now'):tx('Next match')}</div>${m?fMatch(m,1):`<p class="meta">${fGet('cr')?tx('No match scheduled yet.'):fLM('cr')}</p>`}</section>`;
     if(past.length)h+=`<section class="card"><h2>${tx('Latest results')}</h2>${past.map(e=>fMatch(e)).join('<hr class="fhr">')}</section>`;
-    h+=`<section class="card"><h2>${tx('Ronaldo news')}</h2>${fNewsList(fGet('crnews'),8)}<a class="btn ghost sm" style="margin-top:8px" href="https://news.google.com/search?q=Cristiano%20Ronaldo" target="_blank" rel="noopener">${tx('More Ronaldo news')} ↗</a></section>
+    h+=`<section class="card"><h2>${tx('Ronaldo news')}</h2>${fNewsList(fGet('crnews'),8,'crnews')}<a class="btn ghost sm" style="margin-top:8px" href="https://news.google.com/search?q=Cristiano%20Ronaldo" target="_blank" rel="noopener">${tx('More Ronaldo news')} ↗</a></section>
     <section class="card"><h2>${tx('Legend facts')}</h2><div class="fgrid"><div><b>5</b><span>Ballon d’Or</span></div><div><b>5</b><span>${tx('Champions League titles')}</span></div><div><b>#1</b><span>${tx('All-time top scorer in men’s international football')}</span></div><div><b>2016</b><span>${tx('Euro winner with Portugal')}</span></div></div></section>`}
   else if(footTab==='lg'){footLoad('sb:'+footLg);footLoad('nw:'+footLg);const cup=/champions|copa/.test(footLg);if(!cup)footLoad('tb:'+footLg);
     h+=`<div class="chips" style="margin-bottom:12px">${LEAGUES.map(([k,n,f])=>`<button class="chip ${footLg===k?'on':''}" data-flg="${k}">${f} ${esc(n)}</button>`).join('')}</div>`;
     const sb=fGet('sb:'+footLg);const lv=(sb||[]).filter(e=>e.state==='in'),up=(sb||[]).filter(e=>e.state==='pre').slice(0,8),rs=(sb||[]).filter(e=>e.state==='post').slice(-8).reverse();
     h+=`<section class="card"><div class="row" style="align-items:center"><h2 class="grow" style="margin:0">${esc(LGN[footLg])}</h2><button class="btn ghost sm" data-frefresh="lg">↻</button></div>
-      ${!sb?`<p class="meta">${tx('Loading…')}</p>`:!sb.length?`<p class="meta">${tx('No matches this week.')}</p>`:''}
+      ${!sb?`<p class="meta">${fLM('sb:'+footLg)}</p>`:!sb.length?`<p class="meta">${tx('No matches this week.')}</p>`:''}
       ${lv.length?`<div class="lbl" style="margin-top:12px">${tx('Live now')}</div>`+lv.map(e=>fMatch(e)).join('<hr class="fhr">'):''}
       ${up.length?`<div class="lbl" style="margin-top:12px">${tx('Coming up')}</div>`+up.map(e=>fMatch(e)).join('<hr class="fhr">'):''}
       ${rs.length?`<div class="lbl" style="margin-top:12px">${tx('Results')}</div>`+rs.map(e=>fMatch(e)).join('<hr class="fhr">'):''}</section>`;
     const tb=fGet('tb:'+footLg);if(!cup&&tb&&tb.length)h+=`<section class="card"><h2>${tx('Table')}</h2>${fTable(tb,RMID)}</section>`;
-    h+=`<section class="card"><h2>${tx('News')}</h2>${fNewsList(fGet('nw:'+footLg),6)}</section>`}
+    h+=`<section class="card"><h2>${tx('News')}</h2>${fNewsList(fGet('nw:'+footLg),6,'nw:'+footLg)}</section>`}
   else{const al=typeof alCfg==='function'&&alCfg().topic;const T=(k,t,d)=>`<div class="kv"><div><b>${t}</b><div class="meta">${d}</div></div><button class="sw${c[k]?' on':''}" data-ftog="${k}" role="switch" aria-checked="${!!c[k]}" aria-label="${t}"></button></div>`;
     h+=`<section class="card"><h2>${tx('Football alerts')}</h2>${T('rm','Follow Real Madrid','Matches in every competition')}${T('cr','Follow Cristiano Ronaldo','His club matches and news')}${T('ko','Kick-off alerts','1 hour before and at kick-off')}${T('goals','Goal and full-time alerts','While the app is open')}${T('news','Breaking news alerts','New Real Madrid and Ronaldo headlines, while the app is open')}
       <p class="meta" style="margin-top:10px">${al?tx('Kick-off alerts also reach your phone when the app is closed, through ntfy.'):tx('Want kick-off alerts when the app is closed? Turn on “Alerts when the app is closed” in Settings.')}</p>
