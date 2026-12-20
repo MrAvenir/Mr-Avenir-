@@ -358,7 +358,7 @@ img,canvas,svg,video{max-width:100%}
 <div class="app">
   <header class="top">
     <div class="mark" aria-hidden="true" style="overflow:hidden;padding:0"><img src="icons/mra-192.png" alt="" width="38" height="38" style="width:100%;height:100%;display:block"></div>
-    <div class="brand">Mr Avenir<small id="sub">Your personal chief of staff · v30</small></div>
+    <div class="brand">Mr Avenir<small id="sub">Your personal chief of staff · v31</small></div>
     <div class="sync hide" id="sync"><i></i><span>On this device</span></div><a href="#settings" aria-label="Settings" style="margin-left:auto;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);color:var(--mut)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a>
   </header>
   <div id="alerts"></div>
@@ -548,7 +548,7 @@ function home0(){
     <div class="focus"><div class="fring${focus.run?' run':''}" id="fring"><svg viewBox="0 0 112 112"><circle cx="56" cy="56" r="50" fill="none" stroke="#172540" stroke-width="7"/><circle id="farc" cx="56" cy="56" r="50" fill="none" stroke="url(#fg)" stroke-width="7" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="${314.16*(1-focusLeft()/(focus.mins*60))}"/><defs><linearGradient id="fg"><stop offset="0" stop-color="#c24e14"/><stop offset="1" stop-color="#ffb27a"/></linearGradient></defs></svg><b id="ftime">${fmtClock(focusLeft())}</b></div>
     <div><div class="mut small">Deep work, no distractions. Pick a length and go.</div>
       <div class="fmins">${[15,25,50].map(m=>`<button data-fmins="${m}" class="${focus.mins===m?'on':''}">${m} min</button>`).join('')}</div>
-      <div class="row" style="gap:8px"><button class="btn sm" data-focus="toggle">${focus.run?'Pause':focusLeft()<focus.mins*60?'Resume':'Start focus'}</button>${focusLeft()<focus.mins*60?'<button class="btn ghost sm" data-focus="reset">Reset</button>':''}</div></div></div></section>
+      <div class="row" style="gap:8px"><button class="btn sm" data-focus="toggle">${focus.run?'Pause':focusLeft()<focus.mins*60?'Resume':'Start focus'}</button>${focusLeft()<focus.mins*60?'<button class="btn ghost sm" data-focus="reset">Reset</button>':''}${fmButtons()}</div><div class="meta" data-fmnow style="margin-top:6px">${FM.on?"🎧 "+esc(FM.name):""}</div></div></div></section>
   <section class="card"><h2>Top priorities <button class="lnk" data-go="tasks">All tasks</button></h2>
     <div class="list">${pri.length?pri.map(taskRow).join(''):'<div class="empty">No urgent tasks. Add one above or tap + in Tasks.</div>'}</div></section>
   <section class="card"><h2>Today’s schedule <button class="lnk" data-newevent="1">Add event</button> <button class="lnk" data-annnew="1">+ Every year</button></h2>
@@ -945,7 +945,56 @@ new MutationObserver(ms=>{if(i18nBusy)return;i18nBusy=true;try{for(const m of ms
   .observe(document.documentElement,{childList:true,subtree:true,characterData:true});
 document.addEventListener('change',e=>{if(e.target.id==='s_lang'){put({...settings(),lang:e.target.value},1);render();applyI18n();toast(tx('Language')+': '+UILANGS[curLang()])}});
 setTimeout(()=>applyI18n(),0);
-const APP_VERSION='30';
+/* ---------- Focus music: generated on the phone, different every time ---------- */
+const FM={ctx:null,out:null,nodes:[],timers:[],on:false,last:-1,name:''};
+const FMSTYLES=['Lo-fi chords','Soft rain','Ocean waves','Ambient piano','Deep drone','Night pads'];
+const NOTE=n=>440*Math.pow(2,(n-69)/12);
+function fmCtx(){if(!FM.ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;FM.ctx=new C()}if(FM.ctx.state==='suspended')FM.ctx.resume();return FM.ctx}
+function fmNoise(c,brown){const len=c.sampleRate*4,b=c.createBuffer(1,len,c.sampleRate),d=b.getChannelData(0);let l=0;for(let i=0;i<len;i++){const w=Math.random()*2-1;if(brown){l=(l+0.02*w)/1.02;d[i]=l*3.5}else d[i]=w}const s=c.createBufferSource();s.buffer=b;s.loop=true;return s}
+function fmVerb(c){const len=c.sampleRate*3,b=c.createBuffer(2,len,c.sampleRate);for(let ch=0;ch<2;ch++){const d=b.getChannelData(ch);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.5)}const v=c.createConvolver();v.buffer=b;return v}
+function fmKeep(...n){FM.nodes.push(...n);return n[0]}
+function fmEvery(ms,f){f();FM.timers.push(setInterval(f,ms))}
+function fmTone(c,dest,f,t,dur,type,vol,att){const o=c.createOscillator(),g=c.createGain();o.type=type||'sine';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+(att||0.02));g.gain.exponentialRampToValueAtTime(0.0001,t+dur);o.connect(g);g.connect(dest);o.start(t);o.stop(t+dur+0.05)}
+function fmPlay(){const c=fmCtx();if(!c)return;fmStop(true);
+  let k;do{k=Math.floor(Math.random()*FMSTYLES.length)}while(k===FM.last&&FMSTYLES.length>1);FM.last=k;
+  const root=48+Math.floor(Math.random()*7),minor=Math.random()<0.6,KEYS=['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'];
+  const vol=(+settings().fmVol||50)/100;
+  const out=c.createGain();out.gain.setValueAtTime(0,c.currentTime);out.gain.linearRampToValueAtTime(0.5*vol,c.currentTime+3);out.connect(c.destination);FM.out=out;
+  const lp=fmKeep(c.createBiquadFilter());lp.type='lowpass';lp.frequency.value=1800;lp.connect(out);
+  const verb=fmKeep(fmVerb(c)),wet=fmKeep(c.createGain());wet.gain.value=0.45;verb.connect(wet);wet.connect(out);
+  const bus=fmKeep(c.createGain());bus.connect(lp);bus.connect(verb);
+  const sc=minor?[0,2,3,5,7,8,10]:[0,2,4,5,7,9,11],pent=minor?[0,3,5,7,10]:[0,2,4,7,9];
+  const chord=(deg)=>[0,2,4].map(i=>root+sc[(deg+i)%7]+12*Math.floor((deg+i)/7));
+  const progs=[[0,5,3,4],[0,3,4,3],[0,4,5,3],[5,3,0,4],[0,2,5,4]];const prog=progs[Math.floor(Math.random()*progs.length)];
+  const bpm=60+Math.floor(Math.random()*20);let step=0;
+  const pad=(notes,dur,v)=>{const t=c.currentTime;notes.forEach(n=>{[0,-7,7].forEach(dt=>{const o=c.createOscillator(),g=c.createGain();o.type='triangle';o.frequency.value=NOTE(n);o.detune.value=dt;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+1.2);g.gain.linearRampToValueAtTime(0,t+dur);o.connect(g);g.connect(bus);o.start(t);o.stop(t+dur+0.1)})})};
+  const name=FMSTYLES[k];
+  if(k===0){const cr=fmKeep(fmNoise(c)),hp=fmKeep(c.createBiquadFilter()),cg=fmKeep(c.createGain());hp.type='highpass';hp.frequency.value=4000;cg.gain.value=0.012;cr.connect(hp);hp.connect(cg);cg.connect(out);cr.start();
+    const bar=4*60000/bpm;fmEvery(bar,()=>{const ch=chord(prog[step%4]);pad(ch.map(n=>n+12),bar/1000+0.3,0.035);fmTone(c,bus,NOTE(ch[0]-12),c.currentTime,bar/1000,'sine',0.12,0.05);
+      for(let i=0;i<4;i++)if(Math.random()<0.7){const n=root+24+pent[Math.floor(Math.random()*5)];fmTone(c,bus,NOTE(n),c.currentTime+i*bar/4000+0.1,1.6,'sine',0.05)}step++})}
+  if(k===1){const r=fmKeep(fmNoise(c)),bp=fmKeep(c.createBiquadFilter()),g=fmKeep(c.createGain());bp.type='lowpass';bp.frequency.value=2500;g.gain.value=0.22;r.connect(bp);bp.connect(g);g.connect(out);r.start();
+    const bar=8000;fmEvery(bar,()=>{pad(chord(prog[step%4]),bar/1000+0.5,0.022);step++})}
+  if(k===2){const n=fmKeep(fmNoise(c,true)),g=fmKeep(c.createGain()),lfo=fmKeep(c.createOscillator()),lg=fmKeep(c.createGain());g.gain.value=0.25;lfo.frequency.value=0.08+Math.random()*0.05;lg.gain.value=0.2;lfo.connect(lg);lg.connect(g.gain);n.connect(g);g.connect(out);n.start();lfo.start();
+    fmEvery(10000,()=>{pad([root,root+7].map(x=>x+12),10.5,0.02)})}
+  if(k===3){fmEvery(60000/bpm,()=>{if(Math.random()<0.75){const n=root+12+pent[Math.floor(Math.random()*5)]+12*Math.floor(Math.random()*2);fmTone(c,bus,NOTE(n),c.currentTime,3.5,'sine',0.11);fmTone(c,bus,NOTE(n)*2,c.currentTime,1.5,'sine',0.02)}if(step%8===0)fmTone(c,bus,NOTE(chord(prog[(step/8)%4|0])[0]-12),c.currentTime,6,'sine',0.08,0.3);step++})}
+  if(k===4){const n=fmKeep(fmNoise(c,true)),g=fmKeep(c.createGain());g.gain.value=0.18;n.connect(g);g.connect(out);n.start();
+    [0,7,12].forEach((iv,i)=>{const o=fmKeep(c.createOscillator()),gg=fmKeep(c.createGain());o.type='sine';o.frequency.value=NOTE(root-12+iv);o.detune.value=i*3;gg.gain.value=0.05;o.connect(gg);gg.connect(bus);o.start()})}
+  if(k===5){const bar=6000;fmEvery(bar,()=>{const ch=chord(prog[step%4]);pad(ch,bar/1000+1,0.03);if(Math.random()<0.5)fmTone(c,bus,NOTE(ch[2]+12),c.currentTime+2,4,'sine',0.04,0.5);step++})}
+  FM.on=true;FM.name=`${name} · ${KEYS[root%12]} ${minor?'minor':'major'}`;toast('🎧 '+FM.name);fmUI()}
+function fmStop(quick){FM.timers.forEach(clearInterval);FM.timers=[];const c=FM.ctx,o=FM.out,ns=FM.nodes;FM.nodes=[];FM.out=null;
+  if(c&&o){const t=c.currentTime;try{o.gain.cancelScheduledValues(t);o.gain.setValueAtTime(o.gain.value,t);o.gain.linearRampToValueAtTime(0,t+(quick?0.2:1.5))}catch(_){}
+    setTimeout(()=>{ns.forEach(n=>{try{n.stop&&n.stop()}catch(_){}try{n.disconnect()}catch(_){}});try{o.disconnect()}catch(_){}},quick?300:1700)}
+  if(!quick){FM.on=false;FM.name='';fmUI()}}
+function fmUI(){document.querySelectorAll('[data-fmnow]').forEach(el=>el.textContent=FM.on?'🎧 '+FM.name:'')}
+function fmWanted(){return settings().fmusic!==false}
+function fmSync(){if(focus.run&&fmWanted()&&!FM.on)fmPlay();else if((!focus.run||!fmWanted())&&FM.on)fmStop()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-focus],[data-fmusic],[data-fmnext]');if(!b)return;
+  if(b.dataset.fmusic){put({...settings(),fmusic:!fmWanted()},1);render()}
+  if(b.dataset.fmnext!=null){if(FM.on||focus.run)fmPlay();return}
+  const was=FM.on;fmSync();if(was!==FM.on)renderView()});
+setInterval(()=>{if(FM.on&&!focus.run){fmStop();renderView()}},700);
+function fmButtons(){return`<button class="btn ghost sm" data-fmusic="1" title="Focus music">${fmWanted()?'🎧 Music on':'🔇 Music off'}</button>${FM.on?'<button class="btn ghost sm" data-fmnext="1">⏭ New music</button>':''}`}
+const APP_VERSION='31';
 document.addEventListener('change',e=>{const id=e.target.id;if(id==='s_vrate'||id==='s_vpitch'){const st=settings();put({...st,[id==='s_vrate'?'vrate':'vpitch']:e.target.value},1);render();if(tts){const n=st.name;tts.speak(`Very good${n?', '+n:''}. How does this sound?`,st.voiceName?{voice:st.voiceName}:undefined)}}});
 function applyLite(){const on=!!(typeof settings==='function'&&settings().lite);document.body.classList.toggle('lite',on);window.__lite=on;if(!on)window.__bgGo&&window.__bgGo()}
 /* ---------- standalone app: key, speech, Claude API, free local assistant ---------- */
@@ -1732,7 +1781,7 @@ function home(){
   h+=`<div class="mod cut"><div class="mh"><button data-go="life" data-seg="trade" class="lbl">Markets</button></div>${wl.length?wl.map(x=>{const p=prices[x.title.toUpperCase()];return`<div class="kv" style="padding:4px 0;border:0"><span class="hx" style="font-size:12px">${esc(x.title.toUpperCase())}</span><span style="font-size:12.5px">${p?pxFmt(p):'–'}${p&&p.c!=null?` <span style="color:${p.c>=0?'var(--ok)':'var(--red)'}">${p.c>=0?'▲':'▼'}${Math.abs(p.c).toFixed(1)}%</span>`:''}</span></div>`}).join(''):'<div class="s">Add BTC or ETH to your watchlist for live prices.</div>'}</div>`;
   h+=`<div class="mod cut"><div class="mh"><button data-go="life" data-seg="people" class="lbl">People</button></div>${bdp?`<div class="v" style="font-size:17px">🎂 ${esc(bdp[0].title)}</div><div class="s">${daysTo(bdp[1])===0?'Birthday today!':'Birthday in '+daysTo(bdp[1])+' days'}</div>`:'<div class="s">Save birthdays and I’ll never let you forget one.</div>'}</div>`;
   h+=`<div class="mod cut"><div class="mh"><button data-go="life" data-seg="learn" class="lbl">Learn</button></div>${sk.length||fc?`<div class="v" style="font-size:17px">${sk.length?esc(sk[0].title):fc+' cards'}</div><div class="s">${sk.length?'Practice due today':''}${fc?(sk.length?' · ':'')+fc+' flashcards to review':''}</div>`:'<div class="s">Nothing due. Add a skill to learn.</div>'}</div>`;
-  h+=`<div class="mod cut"><div class="mh"><span class="lbl">Focus</span></div><div class="v" id="ftime">${fmtClock(Math.ceil(focusLeft()))}</div><div class="row" style="gap:6px;margin-top:8px"><button class="btn sm" data-focus="toggle">${focus.run?'Pause':'Start'}</button>${focus.run?'':`<button class="btn ghost sm" data-fmins="${focus.mins===25?50:25}">${focus.mins===25?50:25}m</button>`}</div></div>`;
+  h+=`<div class="mod cut"><div class="mh"><span class="lbl">Focus</span></div><div class="v" id="ftime">${fmtClock(Math.ceil(focusLeft()))}</div><div class="row" style="gap:6px;margin-top:8px"><button class="btn sm" data-focus="toggle">${focus.run?'Pause':'Start'}</button>${focus.run?'':`<button class="btn ghost sm" data-fmins="${focus.mins===25?50:25}">${focus.mins===25?50:25}m</button>`}</div><div class="row wrap" style="gap:6px;margin-top:6px">${fmButtons()}</div><div class="meta" data-fmnow style="margin-top:4px">${FM.on?'🎧 '+esc(FM.name):''}</div></div>`;
   h+=`</div>`;
   return h}
 setInterval(()=>{if(S.route==='home'&&!busyField()&&!$('scrim').classList.contains('open')){const el=document.querySelector('.mod .lbl[style*="ffb27a"]');const nu=nextUp();if(el&&nu)el.textContent='T-minus '+tminus(nu)}},30000);
