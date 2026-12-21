@@ -630,6 +630,29 @@ body .card.rmh,body.th-warm .card.rmh,body.th-warm.th-sky .card.rmh{background:l
 body .card.crh,body.th-warm .card.crh,body.th-warm.th-sky .card.crh{background:linear-gradient(150deg,#2563eb,#0b2a7a)!important;border-color:#3b6fe0!important}
 body.th-warm.th-sky .card.rmh .btn.ghost,body .card.rmh .btn.ghost{background:#0b1f4b12!important;color:#0b1f4b!important;border-color:#0b1f4b2a!important}
 body .card.rmh .lbl,body.th-warm .card.rmh .lbl{color:#3a5487!important;opacity:1}
+/* 7 tabs */
+nav.tabs .in{grid-template-columns:repeat(7,minmax(0,1fr))!important}
+nav.tabs .ind{width:calc(100%/7)!important}
+@media(max-width:430px){.tabs a{font-size:9.5px!important}.tabs a svg{width:21px;height:21px}}
+/* plan */
+.plhero{background:linear-gradient(150deg,#1d4ed8,#0e2a78)!important;border-color:#3b6fe0!important}
+.plo{display:flex;align-items:center;gap:10px;padding:11px 12px;margin-top:8px;border-radius:16px;background:#ffffff12;border:1px solid #ffffff1c;transition:background .2s}
+.plo.yes{background:#22b07d2b;border-color:#22b07d66}.plo.yes .plt{text-decoration:line-through;opacity:.75}.plo.no{background:#e2544d24;border-color:#e2544d55}
+.pln{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#ff7a1a;color:#fff;font-weight:800;font-size:13px;flex:none}
+.plt{font-weight:600;line-height:1.3;min-width:0;overflow-wrap:anywhere}
+.plb{min-width:40px;height:36px;border-radius:12px;border:1px solid #ffffff30;background:#ffffff10;color:inherit;font-weight:700;padding:0 10px;flex:none}
+.plb.y.on{background:#22b07d;border-color:#22b07d;color:#fff}.plb.n.on{background:#e2544d;border-color:#e2544d;color:#fff}
+.pldone{margin:12px 0 0;font-weight:700}
+.plpct{font-size:26px;font-weight:800;color:#ffa463}
+.pbar{height:8px;border-radius:9px;background:#ffffff18;overflow:hidden}.pbar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#ff7a1a,#ffa463)}
+.plweek{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:14px;text-align:center}
+.pld b{display:block;font-size:12px;margin-top:4px}.pld span{font-size:11px;opacity:.65}.pld.t span{color:#ffa463;opacity:1;font-weight:700}.pld.f{opacity:.45}
+.plcol{height:64px;border-radius:10px;background:#ffffff12;display:flex;align-items:flex-end;overflow:hidden}.plcol i{display:block;width:100%;background:linear-gradient(0deg,#3b82f6,#8db8ff);border-radius:10px}
+.pld.t .plcol i{background:linear-gradient(0deg,#ff6a00,#ffa463)}
+.plring{--p:0;width:84px;height:84px;border-radius:50%;flex:none;display:grid;place-items:center;background:conic-gradient(#ff7a1a calc(var(--p)*1%),#ffffff1a 0)}
+.plring b{width:66px;height:66px;border-radius:50%;display:grid;place-items:center;background:var(--s1,#0e2147);font-size:18px;font-weight:800}
+.plsteps{margin:0 0 12px;padding-left:20px;line-height:1.5}.plsteps li{margin-bottom:6px}
+#sheet .plin{width:100%}
 </style>
 </head>
 <body>
@@ -637,7 +660,7 @@ body .card.rmh .lbl,body.th-warm .card.rmh .lbl{color:#3a5487!important;opacity:
 <div class="app">
   <header class="top">
     <div class="mark" aria-hidden="true" style="overflow:hidden;padding:0"><img src="icons/mra-192.png" alt="" width="38" height="38" style="width:100%;height:100%;display:block"></div>
-    <div class="brand">Mr Avenir<small id="sub">Your personal chief of staff · v45</small></div>
+    <div class="brand">Mr Avenir<small id="sub">Your personal chief of staff · v46</small></div>
     <div class="sync hide" id="sync"><i></i><span>On this device</span></div><a href="#settings" aria-label="Settings" style="margin-left:auto;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);color:var(--mut)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a>
   </header>
   <div id="alerts"></div>
@@ -687,13 +710,14 @@ const fmtTime=t=>{if(!t)return'';const[h,m]=t.split(':').map(Number);const d=new
 const I={
 home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
 assistant:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.5"/><path d="M12 3.5v2M12 18.5v2M3.5 12h2M18.5 12h2"/>',
+plan:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',
 life:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/><path d="M7.5 11.5h2.5l1.2-2 1.8 4 1.2-2h2.3"/>',
 tasks:'<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
 goals:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',
 notes:'<path d="M6 3h9l4 4v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v5h5M8.5 13h7M8.5 17h5"/>',
 settings:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>'
 };
-const ROUTES=[['home','Home'],['assistant','Assistant'],['tasks','Tasks'],['life','Life'],['goals','Goals'],['notes','Notes']];
+const ROUTES=[['home','Home'],['assistant','Assistant'],['tasks','Tasks'],['plan','Plan'],['life','Life'],['goals','Goals'],['notes','Notes']];
 $('tabs').innerHTML=ROUTES.map(([k,l])=>`<a href="#${k}" data-r="${k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${I[k]}</svg>${l}</a>`).join('');
 
 /* ---------- store ---------- */
@@ -1069,7 +1093,7 @@ let pend=false;
 function busyField(){const a=document.activeElement;return a&&$('view').contains(a)&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)}
 function renderView(){
   const r=S.route;
-  $('view').innerHTML=r==='home'?home():r==='tasks'?tasksView():r==='goals'?goalsView():r==='notes'?notesView():r==='life'?lifeView():r==='settings'?settingsView():assistantView();
+  $('view').innerHTML=r==='home'?home():r==='tasks'?tasksView():r==='goals'?goalsView():r==='notes'?notesView():r==='life'?lifeView():r==='plan'?planView():r==='settings'?settingsView():assistantView();
   document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.r===r));moveInd();
   $('composer').classList.toggle('hide',r!=='assistant');
   $('fab').classList.toggle('hide',!['tasks','goals','notes','life'].includes(r));
@@ -1425,7 +1449,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-al]'
     const n=await alSchedule();if(n)render()}});
 setTimeout(()=>alSchedule().then(n=>{if(n&&S.route==='settings')render()}).catch(()=>{}),5000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')alSchedule().catch(()=>{})});
-const APP_VERSION='45';
+const APP_VERSION='46';
 document.addEventListener('change',e=>{const id=e.target.id;if(id==='s_vrate'||id==='s_vpitch'){const st=settings();put({...st,[id==='s_vrate'?'vrate':'vpitch']:e.target.value},1);render();if(tts){const n=st.name;tts.speak(`Very good${n?', '+n:''}. How does this sound?`,st.voiceName?{voice:st.voiceName}:undefined)}}});
 function applyLite(){const on=!!(typeof settings==='function'&&settings().lite);document.body.classList.toggle('lite',on);window.__lite=on;if(!on)window.__bgGo&&window.__bgGo()}
 /* ---------- standalone app: key, speech, Claude API, free local assistant ---------- */
@@ -3347,6 +3371,109 @@ function footAnswer(s,l){const c=footCfg();
     footLg=lg;footTab='lg';outLinks=[{label:'🏆 Open '+LGN[lg],go:'life',seg:'foot'}];return r.length>LGN[lg].length+3?r:`Getting the latest ${LGN[lg]} scores and news. Open Life › Football.`}
   return null}
 {const _ja=jarvisAnswer;jarvisAnswer=function(s,l){try{const r=footAnswer(s,l);if(r)return r}catch(_){}return _ja(s,l)}}
+/* ---------- PLAN: 3 objectives a day, evening check-in, weekly report ---------- */
+const PCFG=()=>({on:true,morning:'05:00',evening:'21:00',...(settings().plan||{})});
+const pid=d=>'plan-'+d;
+function planOf(d){return get(pid(d))}
+function planSave(d,objs){const o=planOf(d)||{id:pid(d),kind:'plan',date:d,title:'Plan '+d};put({...o,objs:objs.map(t=>typeof t==='string'?{t,done:null}:t),set:o.set||Date.now()},1)}
+function planMark(d,i,v){const o=planOf(d);if(!o)return;const objs=o.objs.map((x,j)=>j===i?{...x,done:v}:x);put({...o,objs},1)}
+const nowHM=()=>{const n=new Date();return String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0')};
+function wkStart(d){const x=pd(d);const k=(x.getDay()+6)%7;return addDays(d,-k)}
+function weekStats(ws){const days=[...Array(7)].map((_,i)=>addDays(ws,i));let set=0,done=0,full=0,ans=0;const per=days.map(d=>{const p=planOf(d);const o=p?.objs||[];const k=o.filter(x=>x.done===true).length;set+=o.length;done+=k;ans+=o.filter(x=>x.done!=null).length;if(o.length&&k===o.length)full++;return{d,n:o.length,k,ans:o.filter(x=>x.done!=null).length}});return{days:per,set,done,full,ans,pct:set?Math.round(100*done/set):0}}
+function planStreak(){let n=0,d=today();const p0=planOf(d);if(!(p0&&p0.objs.length&&p0.objs.every(x=>x.done===true)))d=addDays(d,-1);for(let i=0;i<400;i++){const p=planOf(d);if(p&&p.objs.length&&p.objs.every(x=>x.done===true)){n++;d=addDays(d,-1)}else break}return n}
+function weekVerdict(s){if(!s.set)return'No objectives were set that week. Start fresh this week: 3 small wins a day.';if(s.pct>=90)return'Outstanding. You kept almost every promise to yourself. Keep this rhythm.';if(s.pct>=70)return'Strong week. You did most of what you planned. Push for one more full day this week.';if(s.pct>=50)return'Halfway there. Make your objectives smaller and clearer, and do the hardest one first.';return'A tough week. Choose 3 easy objectives tomorrow and rebuild momentum one day at a time.'}
+function planPctBar(s){return`<div class="pbar"><i style="width:${s.pct}%"></i></div>`}
+function planView(){const t=today(),c=PCFG(),p=planOf(t),ws=wkStart(t),s=weekStats(ws),lw=weekStats(addDays(ws,-7));
+  let h=`<div class="row" style="align-items:center;margin:2px 2px 10px"><h1 class="grow ptitle" style="margin:0">${tx('Plan')}</h1><span class="meta">${new Date().toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric'})}</span></div><i class="scribble"></i>`;
+  // today
+  if(!p||!p.objs.length)h+=`<section class="card plhero"><div class="lbl">${tx('Today')}</div><h2 style="margin:6px 0 4px">${tx('What are your 3 objectives today?')}</h2><p class="meta" style="margin:0 0 12px">${tx('Small, clear and doable. You’ll check them off tonight.')}</p>${planInputs([])}<button class="btn" data-plsave="${t}" style="width:100%;margin-top:10px">${tx('Set my 3 objectives')}</button></section>`;
+  else{const k=p.objs.filter(x=>x.done===true).length;h+=`<section class="card plhero"><div class="row" style="align-items:center"><div class="lbl grow">${tx('Today')} · ${k}/${p.objs.length}</div><button class="btn ghost sm" data-pledit="${t}">✎ ${tx('Edit')}</button></div>
+    ${p.objs.map((o,i)=>`<div class="plo ${o.done===true?'yes':o.done===false?'no':''}"><span class="pln">${i+1}</span><span class="grow plt">${esc(o.t)}</span><button class="plb y${o.done===true?' on':''}" data-plmark="${t}|${i}|1" aria-label="Done">✓</button><button class="plb n${o.done===false?' on':''}" data-plmark="${t}|${i}|0" aria-label="Not done">✕</button></div>`).join('')}
+    ${k===p.objs.length?`<p class="pldone">🎉 ${tx('All 3 done. Great day!')}</p>`:''}</section>`}
+  // week
+  const dn=['M','T','W','T','F','S','S'];
+  h+=`<section class="card"><div class="row" style="align-items:baseline"><h2 class="grow" style="margin:0">${tx('This week')}</h2><b class="plpct">${s.pct}%</b></div><p class="meta" style="margin:4px 0 10px">${s.done} ${tx('of')} ${s.set} ${tx('objectives kept')} · ${planStreak()} ${tx('day streak')}</p>${planPctBar(s)}
+    <div class="plweek">${s.days.map((x,i)=>`<div class="pld${x.d===t?' t':''}${x.d>t?' f':''}"><div class="plcol"><i style="height:${x.n?Math.round(100*x.k/x.n):0}%"></i></div><b>${x.n?x.k+'/'+x.n:x.d>t?'':'–'}</b><span>${dn[i]}</span></div>`).join('')}</div></section>`;
+  // last week report
+  h+=`<section class="card"><h2>${tx('Last week’s report')}</h2>${lw.set?`<div class="row" style="align-items:center;gap:14px"><div class="plring" style="--p:${lw.pct}"><b>${lw.pct}%</b></div><div class="grow"><div><b>${lw.done}/${lw.set}</b> ${tx('objectives kept')}</div><div class="meta">${lw.full} ${tx('perfect days out of 7')}</div></div></div><p style="margin:12px 0 0">${esc(weekVerdict(lw))}</p>`:`<p class="meta">${tx('Your first report arrives after a full week of objectives.')}</p>`}
+    ${planHistory()}</section>`;
+  // settings + wake up
+  h+=`<section class="card"><h2>${tx('Daily rhythm')}</h2>
+    <div class="kv"><div><b>${tx('Morning objectives')}</b><div class="meta">${tx('Mr Avenir asks for your 3 objectives')}</div></div><input class="f" type="time" value="${c.morning}" data-plcfg="morning" style="width:auto;min-width:132px"></div>
+    <div class="kv"><div><b>${tx('Evening check-in')}</b><div class="meta">${tx('Mr Avenir asks what you did')}</div></div><input class="f" type="time" value="${c.evening}" data-plcfg="evening" style="width:auto;min-width:132px"></div>
+    <div class="kv"><div><b>${tx('Pop-ups and alerts')}</b><div class="meta">${tx('Morning, evening and Sunday report')}</div></div><button class="sw${c.on?' on':''}" data-pltog="1" role="switch" aria-checked="${c.on}" aria-label="Plan pop-ups"></button></div></section>
+  <section class="card"><h2>⏰ ${tx('Wake up at')} ${fmtTime(c.morning)}</h2><p class="meta" style="margin:0 0 10px">${tx('iPhone does not let any web app open itself or ring like an alarm. This is the closest way:')}</p>
+    <ol class="plsteps"><li>${tx('Set an alarm in the iPhone')} <b>Clock</b> ${tx('app for')} ${fmtTime(c.morning)}. ${tx('It will ring even on silent.')}</li><li>${tx('Tap below to add a daily calendar alert at the same time that says “Open Mr Avenir and set your 3 objectives”.')}</li><li>${tx('When you open Mr Avenir after')} ${fmtTime(c.morning)}${tx(', the objectives pop-up appears by itself.')}</li></ol>
+    <button class="btn ghost sm" data-plics="1">📅 ${tx('Add daily wake-up alert to Calendar')}</button>
+    <p class="meta" style="margin:10px 0 0">${typeof alCfg==='function'&&alCfg().topic?tx('Your ntfy alerts are on, so morning and evening reminders also reach you when the app is closed.'):tx('Tip: turn on “Alerts when the app is closed” in Settings for morning and evening reminders too.')}</p></section>`;
+  return h}
+function planHistory(){const ws=wkStart(today());const rows=[];for(let i=1;i<=8;i++){const w=addDays(ws,-7*i),s=weekStats(w);if(s.set)rows.push([w,s])}if(!rows.length)return'';return`<div class="lbl" style="margin-top:14px">${tx('Past weeks')}</div>${rows.map(([w,s])=>`<div class="kv"><span>${fmtDay(w)} – ${fmtDay(addDays(w,6))}</span><span><b>${s.pct}%</b> <span class="meta">${s.done}/${s.set}</span></span></div>`).join('')}`}
+function planInputs(v){const carry=(planOf(addDays(today(),-1))?.objs||[]).filter(x=>x.done!==true).map(x=>x.t);
+  return[0,1,2].map(i=>`<input class="f plin" data-pli="${i}" maxlength="80" placeholder="${tx('Objective')} ${i+1}" value="${esc(v[i]||'')}" style="margin-top:${i?8:0}px">`).join('')+(carry.length?`<div class="meta" style="margin-top:10px">${tx('Not done yesterday, tap to carry over:')}</div><div class="chips" style="margin-top:6px">${carry.map(x=>`<button class="chip" data-plcarry="${esc(x)}">↺ ${esc(x)}</button>`).join('')}</div>`:'')}
+function readPlanInputs(root){return[...root.querySelectorAll('.plin')].map(x=>x.value.trim()).filter(Boolean)}
+/* pop-ups */
+function planMorningSheet(d){d=d||today();const p=planOf(d);const n=settings().name;
+  openSheet(`<h2 style="margin:0 0 4px">☀️ ${tx('Good morning')}${n?', '+esc(n):''}</h2><p class="meta" style="margin:0 0 14px">${tx('What are the 3 objectives you will get done today?')}</p>${planInputs((p?.objs||[]).map(x=>x.t))}<div class="row" style="gap:8px;margin-top:14px"><button class="btn ghost grow" data-plskip="m">${tx('Later')}</button><button class="btn grow" data-plsave="${d}" data-plsheet="1">${tx('Set my day')}</button></div>`);
+  setTimeout(()=>document.querySelector('#sheet .plin')?.focus(),350)}
+function planEveningSheet(d){d=d||today();const p=planOf(d);if(!p)return;const lbl=d===today()?tx('today'):fmtDay(d);
+  openSheet(`<h2 style="margin:0 0 4px">🌙 ${tx('How did')} ${lbl} ${tx('go?')}</h2><p class="meta" style="margin:0 0 12px">${tx('Did you do each objective? Be honest. It’s just for you.')}</p>
+   ${p.objs.map((o,i)=>`<div class="plo ${o.done===true?'yes':o.done===false?'no':''}" data-plrow="${i}"><span class="pln">${i+1}</span><span class="grow plt">${esc(o.t)}</span><button class="plb y${o.done===true?' on':''}" data-plmark="${d}|${i}|1">${tx('Yes')}</button><button class="plb n${o.done===false?' on':''}" data-plmark="${d}|${i}|0">${tx('No')}</button></div>`).join('')}
+   <div class="row" style="gap:8px;margin-top:14px"><button class="btn ghost grow" data-plskip="e">${tx('Later')}</button><button class="btn grow" data-pldoneday="${d}">${tx('Done')}</button></div>`)}
+function planWeekSheet(ws){const s=weekStats(ws);const st=settings();put({...st,planWeekShown:ws},1);
+  openSheet(`<h2 style="margin:0 0 4px">📊 ${tx('Your week')}</h2><p class="meta" style="margin:0 0 12px">${fmtDay(ws)} – ${fmtDay(addDays(ws,6))}</p>
+   <div class="row" style="align-items:center;gap:14px"><div class="plring" style="--p:${s.pct}"><b>${s.pct}%</b></div><div class="grow"><div><b>${s.done}/${s.set}</b> ${tx('objectives kept')}</div><div class="meta">${s.full} ${tx('perfect days out of 7')}</div></div></div>
+   <div class="plweek" style="margin-top:14px">${s.days.map((x,i)=>`<div class="pld"><div class="plcol"><i style="height:${x.n?Math.round(100*x.k/x.n):0}%"></i></div><b>${x.n?x.k+'/'+x.n:'–'}</b><span>${['M','T','W','T','F','S','S'][i]}</span></div>`).join('')}</div>
+   <p style="margin:14px 0 0">${esc(weekVerdict(s))}</p><button class="btn" style="width:100%;margin-top:14px" data-plclose="1">${tx('Let’s go')}</button>`)}
+const PST='mr-avenir.planst';const pst=()=>{try{return JSON.parse(localStorage.getItem(PST)||'{}')}catch(_){return{}}};const pstSet=o=>{try{localStorage.setItem(PST,JSON.stringify({...pst(),...o}))}catch(_){}};
+function planTick(){const c=PCFG();if(!c.on||document.visibilityState!=='visible')return;if((typeof hudOn!=='undefined'&&hudOn)||$('scrim').classList.contains('open')||busyField())return;
+  const t=today(),hm=nowHM(),st=pst(),y=addDays(t,-1);
+  // 1) yesterday not answered → ask first (only in the morning window, once a day)
+  const py=planOf(y);if(py&&py.objs.length&&py.objs.some(x=>x.done==null)&&st.askedY!==t){pstSet({askedY:t});planEveningSheet(y);return}
+  // 2) weekly report on Sunday after check-in time, or first open Mon-Tue
+  const ws=wkStart(t),lastWs=addDays(ws,-7),dow=(pd(t).getDay()+6)%7;const sh=settings().planWeekShown;
+  if(dow===6&&hm>=c.evening&&sh!==ws&&weekStats(ws).set&&planOf(t)?.objs?.every(x=>x.done!=null)){planWeekSheet(ws);return}
+  if(dow<=1&&sh!==lastWs&&sh!==ws&&weekStats(lastWs).set){planWeekSheet(lastWs);return}
+  // 3) morning
+  const p=planOf(t);if((!p||!p.objs.length)&&hm>=c.morning&&st.skipM!==t){pstSet({skipM:t});planMorningSheet(t);return}
+  // 4) evening
+  if(p&&p.objs.length&&p.objs.some(x=>x.done==null)&&hm>=c.evening&&st.skipE!==t){pstSet({skipE:t});planEveningSheet(t);return}}
+setTimeout(planTick,2500);setInterval(planTick,30e3);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')setTimeout(planTick,1200)});
+document.addEventListener('click',e=>{let b;
+  if(b=e.target.closest('[data-plsave]')){const d=b.dataset.plsave,root=b.closest('#sheet')||b.closest('.card');const v=readPlanInputs(root);if(!v.length){toast(tx('Write at least one objective'));return}
+    const old=planOf(d)?.objs||[];planSave(d,v.map(t=>old.find(o=>o.t===t)||{t,done:null}));if(b.dataset.plsheet)closeSheet();toast('🎯 '+tx('Objectives set. Go get them!'));burst(e.clientX,e.clientY);if(S.route==='plan')renderView();return}
+  if(b=e.target.closest('[data-pledit]')){planMorningSheet(b.dataset.pledit);return}
+  if(b=e.target.closest('[data-plcarry]')){const root=b.closest('#sheet')||b.closest('.card');const empty=[...root.querySelectorAll('.plin')].find(x=>!x.value.trim());if(empty){empty.value=b.dataset.plcarry;b.remove()}else toast(tx('All 3 are filled'));return}
+  if(b=e.target.closest('[data-plmark]')){const[d,i,v]=b.dataset.plmark.split('|');const cur=planOf(d)?.objs?.[+i]?.done;const nv=v==='1';planMark(d,+i,cur===nv?null:nv);if(nv&&cur!==nv){burst(e.clientX,e.clientY,8);if(navigator.vibrate)navigator.vibrate(12)}
+    const row=b.closest('.plo');if(row&&b.closest('#sheet')){const o=planOf(d).objs[+i];row.className='plo '+(o.done===true?'yes':o.done===false?'no':'');row.querySelectorAll('.plb').forEach(x=>x.classList.remove('on'));if(o.done!=null)row.querySelector(o.done?'.y':'.n').classList.add('on')}
+    else if(S.route==='plan')renderView();else render();return}
+  if(b=e.target.closest('[data-pldoneday]')){const d=b.dataset.pldoneday,p=planOf(d);closeSheet();if(!p)return;const k=p.objs.filter(x=>x.done===true).length;
+    toast(k===p.objs.length?'🎉 '+tx('All objectives done. Proud of you!'):k?`💪 ${k}/${p.objs.length} — ${tx('good effort. Tomorrow, one more.')}`:tx('Tomorrow is a new chance. Keep them small.'));if(k===p.objs.length)burst(innerWidth/2,innerHeight/2,26);if(S.route==='plan')renderView();setTimeout(planTick,800);return}
+  if(b=e.target.closest('[data-plskip]')){closeSheet();toast(tx('Okay, I’ll ask again later from the Plan tab.'));return}
+  if(b=e.target.closest('[data-plclose]')){closeSheet();return}
+  if(b=e.target.closest('[data-pltog]')){const c=PCFG();put({...settings(),plan:{...c,on:!c.on}},1);renderView();try{alSchedule()}catch(_){}return}
+  if(b=e.target.closest('[data-plics]')){planIcs();return}});
+document.addEventListener('change',e=>{const b=e.target.closest('[data-plcfg]');if(!b||!b.value)return;const c=PCFG();put({...settings(),plan:{...c,[b.dataset.plcfg]:b.value}},1);toast(tx('Saved'));try{alSchedule()}catch(_){}});
+function planIcs(){const c=PCFG(),t=today().replace(/-/g,''),hm=c.morning.replace(':',''),stamp=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
+  const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Mr Avenir//EN','CALSCALE:GREGORIAN','BEGIN:VEVENT','UID:wake-'+hm+'@mr-avenir','DTSTAMP:'+stamp,'DTSTART:'+t+'T'+hm+'00','DURATION:PT10M','RRULE:FREQ=DAILY','SUMMARY:☀️ Open Mr Avenir: set your 3 objectives','DESCRIPTION:'+location.origin+location.pathname+'#plan','URL:'+location.origin+location.pathname+'#plan','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Good morning! Set your 3 objectives','TRIGGER:PT0M','END:VALARM','END:VEVENT','END:VCALENDAR'];
+  const url=URL.createObjectURL(new Blob([L.join('\r\n')],{type:'text/calendar'}));const a=document.createElement('a');a.href=url;a.download='mr-avenir-wake-up.ics';document.body.appendChild(a);a.click();a.remove();toast(tx('Open the file, then tap Add'))}
+/* closed-app reminders (ntfy) */
+function planAlerts(){const c=PCFG();if(!c.on)return[];const now=Date.now(),end=now+71*3600e3,out=[];const at=(d,hm)=>{const[h,m]=hm.split(':').map(Number);const x=pd(d);x.setHours(h,m,0,0);return+x};
+  for(let i=0;i<4;i++){const d=addDays(today(),i);out.push({k:'plm@'+d+'@'+c.morning,f:at(d,c.morning),ti:'☀️ Good morning! Set your 3 objectives',m:'Open Mr Avenir and plan your day.'},{k:'ple@'+d+'@'+c.evening,f:at(d,c.evening),ti:'🌙 Did you do your 3 objectives?',m:'Open Mr Avenir and check them off.'});
+    if((pd(d).getDay())===0)out.push({k:'plw@'+d,f:at(d,c.evening)+15*60e3,ti:'📊 Your weekly report is ready',m:'See how well you kept your objectives this week.'})}
+  return out.filter(x=>x.f>now+60000&&x.f<end)}
+{const _alU2=alUpcoming;alUpcoming=function(){let a=_alU2();try{a=a.concat(planAlerts())}catch(_){}return a}}
+/* Home card + voice */
+{const _hs2=homeStories;homeStories=function(){let h=_hs2();try{const p=planOf(today());const k=p?p.objs.filter(x=>x.done===true).length:0;
+  const card=`<button class="story g1" data-go="plan"><span class="si">${document.body.classList.contains('th-warm')?`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${PLI}</svg>`:'🎯'}</span><span class="sk">${tx('Today’s objectives')}</span><span class="sv">${p&&p.objs.length?k+'/'+p.objs.length+' '+tx('done'):tx('Set your 3')}</span><span class="ss">${esc(p&&p.objs.length?(p.objs.find(x=>x.done==null)?.t||(k===p.objs.length?tx('All done!'):tx('Checked in for today'))):tx('Tap to plan your day'))}</span></button>`;
+  h=h.replace('<div class="stories" id="stories">','<div class="stories" id="stories">'+card).replace('<div class="sdots">','<div class="sdots"><i></i>')}catch(_){}return h}}
+const PLI='<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>';
+function planAnswer(s,l){let m;const t=today();
+  if(m=s.match(/^(?:my\s+)?(?:3\s+|three\s+)?(?:objectives?|goals for today|plan for today)\s*(?:today)?\s*(?:are|is|:)\s+(.+)$/i)){const v=m[1].split(/\s*(?:;|,|\band\b|\bet\b)\s*/i).map(x=>x.trim()).filter(Boolean).slice(0,3).map(cap);if(v.length){planSave(t,v.map(x=>({t:x,done:null})));return`Your objectives for today are set: ${v.map((x,i)=>(i+1)+'. '+x).join(' ')}. I’ll check in with you tonight.`}}
+  if(/\b(my|today'?s)\s+(objectives|plan)\b|\bwhat are my objectives\b/.test(l)){const p=planOf(t);if(!p||!p.objs.length){setTimeout(()=>planMorningSheet(t),400);return'You haven’t set today’s 3 objectives yet. Tell me, for example: “my objectives are gym, finish the video and call mom”.'}return'Today: '+p.objs.map((o,i)=>`${i+1}. ${o.t}${o.done===true?' ✓':o.done===false?' ✗':''}`).join(' ')}
+  if(/\b(weekly report|my week|how did i do this week|progress report)\b/.test(l)){const s=weekStats(wkStart(t)),lw=weekStats(addDays(wkStart(t),-7));return`This week so far: ${s.done} of ${s.set} objectives kept (${s.pct}%). Last week: ${lw.pct}%. ${weekVerdict(lw.set?lw:s)}`}
+  if(m=l.match(/\b(?:objective|goal)\s*(\d)\s*(?:is\s*)?(done|finished|complete|not done|missed)\b/)){const i=+m[1]-1,p=planOf(t);if(p&&p.objs[i]){planMark(t,i,!/not|missed/.test(m[2]));return`Marked “${p.objs[i].t}” as ${/not|missed/.test(m[2])?'not done':'done'}.`}}
+  return null}
+{const _ja2=jarvisAnswer;jarvisAnswer=function(s,l){try{const r=planAnswer(s,l);if(r)return r}catch(_){}return _ja2(s,l)}}
 
 start();
 }
