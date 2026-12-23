@@ -666,7 +666,7 @@ body.th-warm.th-sky .orb{background:radial-gradient(circle at 50% 42%,#ffffff 0,
 <div class="app">
   <header class="top">
     <div class="mark" aria-hidden="true" style="overflow:hidden;padding:0"><img src="icons/mra-192.png" alt="" width="38" height="38" style="width:100%;height:100%;display:block"></div>
-    <div class="brand">Mr Avenir<small id="sub">Your personal chief of staff · v47</small></div>
+    <div class="brand">Mr Avenir<small id="sub">Your personal chief of staff · v48</small></div>
     <div class="sync hide" id="sync"><i></i><span>On this device</span></div><a href="#settings" aria-label="Settings" style="margin-left:auto;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);color:var(--mut)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a>
   </header>
   <div id="alerts"></div>
@@ -1427,17 +1427,23 @@ const alSet=o=>{try{localStorage.setItem(AK,JSON.stringify({...alCfg(),...o}))}c
 function alUpcoming(){const now=Date.now(),end=now+71*3600e3,out=[],t=today();
   const at=(d,hm)=>{const[h,m]=(hm||'09:00').split(':').map(Number);const x=pd(d);x.setHours(h||0,m||0,0,0);return x.getTime()};
   for(const e of list('event')){if(!e.date||e.remind===''||e.remind==null)continue;const f=at(e.date,e.time)-(+e.remind)*60000;out.push({k:e.id+'@'+f+'@'+e.title,f,ti:'🔔 '+e.title,m:`${fmtDay(e.date)}${e.time?' at '+fmtTime(e.time):''}${e.place?' · '+e.place:''}`})}
-  try{for(const b of list('bill')){const due=billDue(b);if(!due||billPaid(b,due.slice(0,7)))continue;const rd=billRemind(b);const f=at(addDays(due,-rd),'09:00');out.push({k:b.id+'@'+f+'@'+b.amount,f,ti:'💳 '+b.title+' · '+money(b.amount),m:`Due ${fmtDay(due)} (in ${rd} days)`})}}catch(_){}
+  try{for(const b of list('bill'))for(const o of billOcc(b)){const rd=billRemind(b);const f=at(addDays(o.due,-rd),'09:00');if(rd>0)out.push({k:b.id+'@'+f+'@'+b.amount,f,ti:'💳 '+b.title+' · '+money(b.amount),m:`Due ${fmtDay(o.due)} (in ${rd} days)`});const f0=at(o.due,'09:00');out.push({k:b.id+'@d0@'+f0+'@'+b.amount,f:f0,ti:'💳 '+b.title+' · '+money(b.amount)+' due today',m:'Tap to open Mr Avenir and mark it paid.'})}}catch(_){}
   for(let i=0;i<4;i++){const d=addDays(t,i),md=d.slice(5);
     for(const p of list('person'))if(p.birthday&&p.birthday.slice(5)===addDays(d,1).slice(5))out.push({k:p.id+'@bd@'+d,f:at(d,'09:00'),ti:'🎂 '+p.title+'’s birthday is tomorrow',m:'Send a message or plan a gift.'});
     try{for(const a of list('anniv'))if(annOn(a,+addDays(d,+(a.remind||1)).slice(0,4))===addDays(d,+(a.remind||1)))out.push({k:a.id+'@an@'+d,f:at(d,'09:00'),ti:'🎉 '+a.title,m:`In ${a.remind||1} day${(a.remind||1)>1?'s':''}`})}catch(_){}
     try{for(const c of list('chore'))if(choreDue(c)===d)out.push({k:c.id+'@ch@'+d,f:at(d,'10:00'),ti:'🧹 '+c.title,m:'Chore due today'})}catch(_){}
     for(const x of list('post'))if(x.date===d&&x.status!=='posted')out.push({k:x.id+'@po@'+d,f:at(d,'17:00'),ti:'📱 Post today: '+x.title,m:'On '+platName(x.plat)})}
   return out.filter(x=>x.f>now+60000&&x.f<end)}
-async function alSchedule(force){const c=alCfg();if(!c.topic||!navigator.onLine)return 0;const sent=c.sent||{},now=Date.now();let n=0;
-  for(const k of Object.keys(sent))if(sent[k]<now-86400e3)delete sent[k];
-  for(const a of alUpcoming()){if(sent[a.k])continue;
-    try{const r=await fetch('https://ntfy.sh/',{method:'POST',body:JSON.stringify({topic:c.topic,title:a.ti,message:a.m,delay:String(Math.floor(a.f/1000)),tags:['bell'],click:location.origin+location.pathname})});if(r.ok){sent[a.k]=a.f;n++}}catch(_){break}}
+const alSid=k=>{let h=5381;for(let i=0;i<k.length;i++)h=((h*33)^k.charCodeAt(i))>>>0;return'ma'+h.toString(36)+k.length.toString(36)};
+let alBusy=false,alAgain=false;
+async function alSchedule(force){const c=alCfg();if(!c.topic||!navigator.onLine)return 0;if(alBusy){alAgain=true;return 0}alBusy=true;const sent=c.sent||{},now=Date.now();let n=0;
+  try{const up=alUpcoming(),keys=new Set(up.map(a=>a.k));
+  for(const k of Object.keys(sent)){const v=sent[k],f=typeof v==='object'?v.f:v;if(f<now-86400e3){delete sent[k];continue}
+    /* cancel alerts that are no longer needed: a bill marked paid, an event moved or deleted */
+    if(typeof v==='object'&&v.sid&&f>now+60000&&!keys.has(k)){try{const r=await fetch('https://ntfy.sh/'+encodeURIComponent(c.topic)+'/'+v.sid+'/delete');if(r.ok||r.status===404)delete sent[k]}catch(_){break}}}
+  for(const a of up){if(sent[a.k])continue;const sid=alSid(a.k);
+    try{const r=await fetch('https://ntfy.sh/',{method:'POST',body:JSON.stringify({topic:c.topic,sequence_id:sid,title:a.ti,message:a.m,delay:String(Math.floor(a.f/1000)),tags:['bell'],click:location.origin+location.pathname})});if(r.ok){sent[a.k]={f:a.f,sid};n++}}catch(_){break}}
+  }finally{alBusy=false;if(alAgain){alAgain=false;alSet({sent,last:now});setTimeout(()=>alSchedule().catch(()=>{}),50)}}
   alSet({sent,last:now});return n}
 function alCard(){const c=alCfg();return`<section class="card"><h2>Alerts when the app is closed</h2>
   ${c.topic?`<div class="kv"><span>Status</span><span class="gold">On · ${Object.keys(c.sent||{}).length} alerts lined up</span></div>
@@ -1455,7 +1461,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-al]'
     const n=await alSchedule();if(n)render()}});
 setTimeout(()=>alSchedule().then(n=>{if(n&&S.route==='settings')render()}).catch(()=>{}),5000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')alSchedule().catch(()=>{})});
-const APP_VERSION='47';
+const APP_VERSION='48';
 document.addEventListener('change',e=>{const id=e.target.id;if(id==='s_vrate'||id==='s_vpitch'){const st=settings();put({...st,[id==='s_vrate'?'vrate':'vpitch']:e.target.value},1);render();if(tts){const n=st.name;tts.speak(`Very good${n?', '+n:''}. How does this sound?`,st.voiceName?{voice:st.voiceName}:undefined)}}});
 function applyLite(){const on=!!(typeof settings==='function'&&settings().lite);document.body.classList.toggle('lite',on);window.__lite=on;if(!on)window.__bgGo&&window.__bgGo()}
 /* ---------- standalone app: key, speech, Claude API, free local assistant ---------- */
@@ -1539,6 +1545,7 @@ function daysTo(s){return Math.round((pd(s)-pd(today()))/864e5)}
 function choreDue(c){return c.last?addDays(c.last,+c.every||7):today()}
 function nextYm(k){let y=+k.slice(0,4),m=+k.slice(5,7)+1;if(m>12){m=1;y++}return y+'-'+pad(m)}
 function billStart(b){if(b.from)return b.from;const t=today();return(+b.day||1)<+t.slice(8,10)?nextYm(ym(t)):ym(t)}
+function billOcc(b){const t=today(),out=[];let k=ym(t);for(let i=0;i<2;i++){const y=+k.slice(0,4),m=+k.slice(5,7);if(k>=billStart(b)&&!billPaid(b,k)){const dim=new Date(y,m,0).getDate();const due=`${y}-${pad(m)}-${pad(Math.min(+b.day||1,dim))}`;if(due>=t)out.push({k,due})}const n=new Date(y,m,1);k=n.getFullYear()+'-'+pad(n.getMonth()+1)}return out}
 function billDue(b){const t=today();let k=ym(t);const st=billStart(b);if(k<st)k=st;const y=+k.slice(0,4),m=+k.slice(5,7);const dim=new Date(y,m,0).getDate();return`${y}-${pad(m)}-${pad(Math.min(+b.day||1,dim))}`}
 const BILLTYPES=[['rent','🏠 Rent / mortgage'],['power','💡 Electricity'],['water','🚿 Water'],['gas','🔥 Gas'],['phone','📱 Phone'],['internet','🌐 Internet / TV'],['insurance','🛡 Insurance'],['car','🚗 Car'],['loan','🏦 Loan'],['card','💳 Credit card'],['sub','🎬 Subscription'],['school','🎓 School'],['health','🩺 Health'],['other','📄 Other']];
 const billTypeName=k=>(BILLTYPES.find(x=>x[0]===k)||BILLTYPES[BILLTYPES.length-1])[1];
@@ -1642,7 +1649,7 @@ function lifeView0(){
       ${bills.length?BILLTYPES.filter(([k])=>groups[k]).map(([k,l])=>`<div class="meta" style="margin:12px 0 2px;justify-content:space-between;display:flex"><span>${esc(l)}</span><span>${money(bt.by[k])}</span></div>`+groups[k].map(b=>{const due=billDue(b),pd_=billPaid(b),dl=daysTo(due);
       return`<div class="kv"><span class="tap" data-ledit="${b.id}"><b>${esc(b.title)}</b><span class="meta"> · ${money(b.amount)} · ${pd_?'paid ✓ · next '+fmtDay(billNextDue(b)):dl<0?'<span class="over">overdue</span>':dl===0?'due today':'due '+fmtDay(due)}</span></span><button class="btn ${pd_?'ghost ':''}sm" data-billpay="${b.id}">${pd_?'Paid ✓':'Mark paid'}</button></div>`}).join('')).join('')+
       `<div class="kv" style="border-top:1px solid var(--line);margin-top:10px;padding-top:8px"><b>All bills per month</b><b class="gold">${money(bt.total)}</b></div>
-      <div class="row wrap" style="gap:8px;margin-top:10px">${lifeBtn('bill','+ Bill')}<button class="btn ghost sm" data-billcal="1">📅 Add bill reminders to iPhone Calendar</button></div>
+      <div class="row wrap" style="gap:8px;margin-top:10px">${lifeBtn('bill','+ Bill')}<button class="btn ghost sm" data-billcal="1">📅 Add bill reminders to iPhone Calendar</button></div>${billRemNote()}
       <p class="mut small">Each time you add or change a bill, Mr Avenir opens your iPhone Calendar with the reminder ready (3 days before, with the amount). You just tap <b>Add</b>. Use this button to add them all at once.</p>`
       :'<p class="mut small">Add your rent, phone and subscriptions. Mr Avenir reminds you 3 days before each one, with the amount.</p>'}</section>`;
     const top=Object.entries(ms.cats).sort((a,b)=>b[1]-a[1]);
@@ -1699,7 +1706,7 @@ function editTxn(x){x=x||{id:uid('x'),kind:'txn',type:'out',date:today(),cat:'ot
   form(x.type==='in'?'Income':'Expense',[{k:'amount',label:'Amount',type:'number',ph:'0.00'},{k:'note',label:'What for',ph:'Lunch, salary…'},{k:'cat',label:'Category',type:'select',opts:CATS},{k:'date',label:'Date',type:'date'}],x,o=>{o.amount=num(o.amount);if(!o.cat||o.cat==='other')o.cat=guessCat(o.note||'');saveForm(o)},'Entry')}
 function editBill(b){b=b||{id:uid('b'),kind:'bill',day:'1',paid:{}};
   b={type:guessBillType(b.title),remind:'3',...b};
-  form('Bill',[{k:'type',label:'Type of bill',type:'select',opts:BILLTYPES},{k:'title',label:'Name',ph:'Rent, phone, Netflix…'},{k:'amount',label:'Amount',type:'number'},{k:'day',label:'Due day of the month',type:'number',ph:'1'},{k:'remind',label:'Remind me this many days before',type:'number',ph:'3'}],b,o=>{o.amount=num(o.amount);if(!o.title)o.title=billTypeName(o.type).replace(/^\S+\s/,'');o.remind=String(o.remind===''?3:Math.max(0,Math.min(30,+o.remind||0)));if(!b.from||o.day!==b.day)o.from=billStart({day:o.day});const ch=!b.amount||num(b.amount)!==o.amount||b.day!==o.day||b.remind!==o.remind||b.title!==o.title;saveForm(o);if(ch&&settings().billCal!==false)billIcs([o.id])},'Bill')}
+  form('Bill',[{k:'type',label:'Type of bill',type:'select',opts:BILLTYPES},{k:'title',label:'Name',ph:'Rent, phone, Netflix…'},{k:'amount',label:'Amount',type:'number'},{k:'day',label:'Due day of the month',type:'number',ph:'1'},{k:'remind',label:'Remind me this many days before',type:'number',ph:'3'}],b,o=>{o.amount=num(o.amount);if(!o.title)o.title=billTypeName(o.type).replace(/^\S+\s/,'');o.remind=String(o.remind===''?3:Math.max(0,Math.min(30,+o.remind||0)));if(!b.from||o.day!==b.day)o.from=billStart({day:o.day});const ch=!b.amount||num(b.amount)!==o.amount||b.day!==o.day||b.remind!==o.remind||b.title!==o.title;saveForm(o);if(ch&&settings().billCal!==false&&!(typeof alCfg==='function'&&alCfg().topic))billIcs([o.id])},'Bill')}
 function editBudget(){const st=settings();openSheet(`<h2>Monthly budget</h2>${field({k:'budget',label:'Budget per month',type:'number'},st.budget||'')}${field({k:'currency',label:'Currency',type:'select',opts:['USD','EUR','GBP','CAD','HTG','CHF','AUD','JPY','INR','BRL','MXN','DOP','XOF','XAF'].map(c=>[c,c])},cur())}<div class="acts"><button class="btn grow" data-act="save">Save</button><button class="btn ghost" data-act="close">Cancel</button></div>`,()=>{put({...settings(),budget:num($('f_budget').value),currency:$('f_currency').value},1);closeSheet();render()})}
 function editHealth(k){const d=healthDoc();const L={sleep:'Hours slept last night',weight:'Weight',steps:'Steps today'};
   openSheet(`<h2>${L[k]}</h2>${field({k:'v',label:L[k],type:'number'},d[k])}<div class="acts"><button class="btn grow" data-act="save">Save</button><button class="btn ghost" data-act="close">Cancel</button></div>`,()=>{put({...healthDoc(),[k]:$('f_v').value.trim()},1);closeSheet();render()})}
@@ -1884,7 +1891,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button,[data-led
   else if(d.hinc){hInc(d.hinc,d.hinc==='water'?1:10);buzz();render()}
   else if(d.hdec){hInc(d.hdec,d.hdec==='water'?-1:-10);render()}
   else if(d.hset)editHealth(d.hset);
-  else if(d.billpay){const x=get(d.billpay);if(x){const p={...(x.paid||{})},m=billDue(x).slice(0,7);let was=!!p[m];if(was)delete p[m];else{p[m]=Date.now();burst(e.clientX,e.clientY,10)}put({...x,paid:p});const bt2=billTotals();toast(was?`↩︎ ${x.title} ${tx('marked unpaid')} · ${money(bt2.left)} ${tx('left to pay')}`:`✓ ${x.title} ${tx('paid')} (−${money(num(x.amount))}) · ${bt2.left>0?money(bt2.left)+' '+tx('left to pay'):tx('All bills paid this month! 🎉')}`)}}
+  else if(d.billpay){const x=get(d.billpay);if(x){const p={...(x.paid||{})},m=billDue(x).slice(0,7);let was=!!p[m];if(was)delete p[m];else{p[m]=Date.now();burst(e.clientX,e.clientY,10)}put({...x,paid:p});billAfterPay(x,was);const bt2=billTotals();toast(was?`↩︎ ${x.title} ${tx('marked unpaid')} · ${money(bt2.left)} ${tx('left to pay')}`:`✓ ${x.title} ${tx('paid')} (−${money(num(x.amount))}) · ${bt2.left>0?money(bt2.left)+' '+tx('left to pay'):tx('All bills paid this month! 🎉')}`)}}
   else if(d.shop){const x=get(d.shop);if(x)put({...x,done:!x.done})}
   else if(d.shopclear){list('shop').filter(x=>x.done).forEach(x=>{S.items.delete(x.id)});saveLocal();render()}
   else if(d.touch){const x=get(d.touch);if(x){put({...x,last:today()});toast('Nice. Logged that you caught up with '+x.title)}}
@@ -1919,7 +1926,7 @@ function lifeAnswer(s,l){
   if(/\b(my |our )?(anniversaries|yearly dates|important dates)\b/.test(l)){const as=list('anniv').map(a=>[a,nextAnniv(a)]).sort((a,b)=>a[1].localeCompare(b[1]));if(!as.length)return'No yearly dates yet. Say “anniversary wedding on June 12”.';return'**Coming up every year**\n\n'+as.map(([a,n])=>`- ${annIcon(a.type)} ${a.title}: ${fmtY(n)}${daysTo(n)>1?` (in ${daysTo(n)} days)`:''}`).join('\n')}
   if(/\b(my bills|left to pay|still (have )?to pay|bills left|all (my )?bills|bills? total|total (of )?(my )?bills|list (my )?bills|what bills)\b/.test(l)){const bt=billTotals();if(!bt.bs.length)return'You have no bills yet. Say “bill rent 1200 on the 1st”.';const ms=monthStats();
     return`**Your bills: ${money(bt.total)} a month**\n\n`+bt.bs.slice().sort((a,b)=>(+a.day||0)-(+b.day||0)).map(b=>`- ${b.title}: ${money(b.amount)}, day ${b.day}${billPaid(b)?' (paid)':''}`).join('\n')+`\n\nPaid ${money(bt.paid)}, still to pay ${money(bt.left)}.`+(ms.inc?` Income ${money(ms.inc)}, spending ${money(ms.out)}, so ${ms.inc-ms.out-bt.total>=0?'left over':'short by'} **${money(Math.abs(ms.inc-ms.out-bt.total))}**.`:'')}
-  if((m=l.match(/^(?:i\s+)?paid\s+(?:the\s+|my\s+)?([a-z].*?)(?:\s+bill)?$/))){const b=best(list('bill'),m[1]);if(b){const p={...(b.paid||{})};p[billDue(b).slice(0,7)]=true;put({...b,paid:p},1);did.push('Paid: '+b.title);return`Marked **${b.title}** as paid for this month.`}}
+  if((m=l.match(/^(?:i\s+)?paid\s+(?:the\s+|my\s+)?([a-z].*?)(?:\s+bill)?$/))){const b=best(list('bill'),m[1]);if(b){const p={...(b.paid||{})};p[billDue(b).slice(0,7)]=Date.now();put({...b,paid:p},1);billAfterPay(b,false);did.push('Paid: '+b.title);return`Marked **${b.title}** as paid for this month.`}}
   // health
   if((m=l.match(/(?:(\d+|a|one|two|three|four)\s*(?:glass(?:es)?|cups?|bottles?)\s+of\s+water)|\b(?:drank|drink|had)\b.*\bwater\b|^water\b/))){const mm=l.match(/(\d+|a|one|two|three|four|five)\s*(?:glass|cup|bottle)/);const n=mm?({a:1,one:1,two:2,three:3,four:4,five:5}[mm[1]]||+mm[1]||1):1;hInc('water',n);did.push('Water +'+n);const w=healthDoc().water;return`Logged ${n} glass${n>1?'es':''} of water. You’re at **${w}/8** today.${w>=8?' Goal reached!':''}`}
   if((m=l.match(/\bslept\s+(?:for\s+)?(\d+(?:[.,]\d)?)\s*(?:h|hrs?|hours?)?/))){put({...healthDoc(),sleep:m[1].replace(',','.')},1);did.push('Sleep '+m[1]+'h');const h=num(m[1]);return`Logged **${m[1]} hours** of sleep. ${h<6?'That’s short. Go easy today and aim for an earlier night.':h>=7?'Well rested.':'Not bad.'}`}
@@ -2008,7 +2015,7 @@ function annCard(){const as=list('anniv').map(a=>[a,nextAnniv(a)]).sort((a,b)=>a
 function lifeNudges(fire,t,now){
   for(const a of list('anniv')){const n=nextAnniv(a),dl=daysTo(n),r=+a.remind||0,yr=annYears(a,n);if(dl===r&&r>0)fire('an'+r+a.id+t,`${annIcon(a.type)} ${a.title}${yr>0?' ('+yr+' years)':''} is ${r===1?'tomorrow':'in '+r+' days'}, ${fmtDay(n)}.`);if(dl===0)fire('an0'+a.id+t,`${annIcon(a.type)} Today: ${a.title}${yr>0?', '+yr+' years':''}.`)}
   for(const p of list('person')){if(!p.birthday)continue;const dl=daysTo(nextBday(p));if(dl===1)fire('bd1'+p.id+t,`Tomorrow is ${p.title}’s birthday. Time to plan a message or gift.`);if(dl===0)fire('bd0'+p.id+t,`Today is ${p.title}’s birthday 🎂. Send your wishes.`)}
-  for(const b of list('bill')){if(billPaid(b))continue;const dl=daysTo(billDue(b)),rd=billRemind(b);if(dl===rd&&rd>1)fire('blr'+b.id+t,`Bill reminder: ${b.title}, ${money(b.amount)}, is due in ${rd} days (${fmtDay(billDue(b))}).`);if(dl===1)fire('bl'+b.id+t,`${b.title} (${money(b.amount)}) is due tomorrow.`);if(dl===0)fire('bl0'+b.id+t,`${b.title} (${money(b.amount)}) is due today.`)}
+  for(const b of list('bill'))for(const o of billOcc(b)){const dl=daysTo(o.due),rd=billRemind(b);if(dl===rd&&rd>1)fire('blr'+b.id+o.k+t,`Bill reminder: ${b.title}, ${money(b.amount)}, is due in ${rd} days (${fmtDay(o.due)}).`);if(dl===1)fire('bl'+b.id+o.k+t,`${b.title} (${money(b.amount)}) is due tomorrow.`);if(dl===0)fire('bl0'+b.id+o.k+t,`${b.title} (${money(b.amount)}) is due today.`)}
   const ch=list('chore').filter(c=>daysTo(choreDue(c))<0);if(ch.length&&now.getHours()>=10)fire('ch'+t,`Chores waiting: ${ch.map(c=>c.title).join(', ')}.`);
   if(now.getHours()>=15&&(healthDoc().water||0)<4&&list('health').length)fire('wa'+t,'Hydration check: you’re under 4 glasses of water today.');
   for(const p of list('person'))if(+p.every&&p.last&&daysTo(addDays(p.last,+p.every))===0)fire('kt'+p.id+t,`It’s been ${p.every} days. Maybe catch up with ${p.title}?`);
@@ -2968,10 +2975,13 @@ async function notify(title,body){
   try{if(!('Notification' in window)||Notification.permission!=='granted')return;
     const reg=await navigator.serviceWorker?.getRegistration();if(reg)reg.showNotification(title,{body,icon:'icons/mra-192.png',badge:'icons/mra-192.png'});else new Notification(title,{body})}catch(_){}
 }
+function billRemNote(){const on=typeof alCfg==='function'&&alCfg().topic;return on?`<p class="meta" style="margin:8px 0 0">🔔 ${tx('Bill alerts come to your phone 3 days before and on the day. They stop by themselves as soon as you mark a bill paid.')}</p>`:`<p class="meta" style="margin:8px 0 0">${tx('Tip: turn on')} <a class="tap" data-go="settings"><b>${tx('Alerts when the app is closed')}</b></a> ${tx('in Settings. Then a paid bill stops reminding you by itself. Reminders saved in iPhone Calendar can’t be removed by the app.')}</p>`}
+function billAfterPay(b,undo){try{if(typeof alSchedule==='function')setTimeout(()=>alSchedule().catch(()=>{}),200)}catch(_){}
+  if(!undo&&b.calAt&&!(typeof alCfg==='function'&&alCfg().topic))setTimeout(()=>toast(tx('Also in iPhone Calendar: open this bill, tap Delete Event, then Delete This Event Only.')),2600)}
 function billIcs(ids){const bs=ids?ids.map(get).filter(Boolean):list('bill');if(!bs.length)return toast('Add a bill first.');
   const z=s=>String(s||'').replace(/[\\;,]/g,m=>'\\'+m).replace(/\n/g,'\\n');const stamp=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
   const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Mr Avenir//EN','CALSCALE:GREGORIAN','X-WR-CALNAME:Mr Avenir bills'];
-  for(const b of bs){const d=Math.max(1,Math.min(31,+b.day||1));const first=billDue(b)<today()?(()=>{const n=new Date();n.setDate(1);n.setMonth(n.getMonth()+1);const dim=new Date(n.getFullYear(),n.getMonth()+1,0).getDate();return n.getFullYear()+pad(n.getMonth()+1)+pad(Math.min(d,dim))})():billDue(b).replace(/-/g,'');
+  for(const b of bs){if(!b.calAt)put({...b,calAt:Date.now()},1);const d=Math.max(1,Math.min(31,+b.day||1));const first=billDue(b)<today()?(()=>{const n=new Date();n.setDate(1);n.setMonth(n.getMonth()+1);const dim=new Date(n.getFullYear(),n.getMonth()+1,0).getDate();return n.getFullYear()+pad(n.getMonth()+1)+pad(Math.min(d,dim))})():billDue(b).replace(/-/g,'');
     const rd=billRemind(b),title=`💳 ${b.title}: ${money(b.amount)} due`;
     L.push('BEGIN:VEVENT','UID:bill-'+b.id+'@mr-avenir','DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+first,'RRULE:FREQ=MONTHLY;BYMONTHDAY='+(d>28?'-1':d),'SUMMARY:'+z(title),'DESCRIPTION:'+z(`${billTypeName(b.type||guessBillType(b.title))}. Amount ${money(b.amount)}. Added by Mr Avenir.`),
       'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+z(`${b.title} ${money(b.amount)} is due in ${rd} days`),(rd>0?'TRIGGER:-P'+(rd-1)+'DT15H':'TRIGGER:PT9H'),'END:VALARM',
@@ -2982,7 +2992,7 @@ function billIcs(ids){const bs=ids?ids.map(get).filter(Boolean):list('bill');if(
 document.addEventListener('click',e=>{if(e.target.closest('[data-billcal]'))billIcs();const one=e.target.closest('[data-billcal1]');if(one){const o=get(one.dataset.billcal1);if(o&&o.kind==='bill')billIcs([o.id]);else if(o)calAdd([o.id]);one.textContent='✓ Sent to Calendar'}});
 /* ---------- calendar: everything with a date, plus phone-calendar alerts ---------- */
 function calExtras(s){const out=[],k=s.slice(0,7),y=+s.slice(0,4),mo=+s.slice(5,7),dim=new Date(y,mo,0).getDate();
-  for(const b of list('bill')){if(k<billStart(b))continue;const d=Math.min(+b.day||1,dim);if(s.slice(8)===pad(d))out.push({i:'💳',t:`${b.title} · ${money(b.amount)}`,m:billPaid(b,k)?'Bill · paid':'Bill due',id:b.id,a:'ledit'})}
+  for(const b of list('bill')){if(k<billStart(b))continue;const d=Math.min(+b.day||1,dim);if(s.slice(8)===pad(d)&&!billPaid(b,k))out.push({i:'💳',t:`${b.title} · ${money(b.amount)}`,m:'Bill due',id:b.id,a:'ledit'})}
   for(const p of list('person'))if(p.birthday&&p.birthday.slice(5)===s.slice(5)&&s>=p.birthday){const age=+s.slice(0,4)-+p.birthday.slice(0,4);out.push({i:'🎂',t:`${p.title}’s birthday`,m:age>0&&age<120&&p.birthday.slice(0,4)>'1900'?`Turns ${age}`:'Birthday',id:p.id,a:'ledit'})}
   for(const a of list('anniv'))if(annOn(a,+s.slice(0,4))===s){const yr=annYears(a,s);out.push({i:annIcon(a.type),t:a.title,m:(yr>0?yr+' years · ':'')+'Every year',id:a.id,a:'annedit'})}
   for(const x of list('trip'))if(x.date&&s>=x.date&&s<=(x.end||x.date))out.push({i:'✈️',t:x.title,m:s===x.date?'Trip starts':s===(x.end||x.date)?'Back home':'On your trip',id:x.id,a:'ledit'});
