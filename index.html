@@ -691,7 +691,7 @@ body.th-warm.th-sky .orb{background:radial-gradient(circle at 50% 42%,#ffffff 0,
 <div class="app">
   <header class="top">
     <div class="mark" aria-hidden="true" style="overflow:hidden;padding:0"><img src="icons/mra-192.png" alt="" width="38" height="38" style="width:100%;height:100%;display:block"></div>
-    <div class="brand">Mr Avenir<small id="sub">Your personal chief of staff · v52</small></div>
+    <div class="brand">Mr Avenir<small id="sub">Your personal chief of staff · v53</small></div>
     <div class="sync hide" id="sync"><i></i><span>On this device</span></div><a href="#settings" aria-label="Settings" style="margin-left:auto;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);color:var(--mut)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a>
   </header>
   <div id="alerts"></div>
@@ -1021,7 +1021,7 @@ function settingsView(){
     <div class="row wrap" style="gap:8px;margin-top:10px"><button class="btn ghost sm" id="exp">Copy backup</button><button class="btn ghost sm" id="imp">Restore backup</button><button class="btn danger sm" id="wipe">Erase everything</button></div>
     <p class="mut small">Copy backup copies everything as text, if you prefer pasting it into Notes.</p>
   </section>
-  ${typeof installCard==="function"?installCard(true):""}<section class="card"><h2>Look</h2><p class="meta" style="margin:0 0 10px">Choose how Mr Avenir looks.</p><div class="row" style="gap:8px"><button class="btn ${(settings().theme||'sky')==='sky'?'':'ghost'} grow" data-theme="sky">🌊 Sky</button><button class="btn ${settings().theme==='warm'?'':'ghost'} grow" data-theme="warm">☕ Warm</button><button class="btn ${settings().theme==='future'?'':'ghost'} grow" data-theme="future">🛰 Future</button></div></section><section class="card"><h2>Install on iPhone</h2><p class="meta" style="margin:0 0 6px">App version ${APP_VERSION} · new logo, gym board, messages</p><p class="mut small" style="margin:0">${standalone?'Mr Avenir is installed. It opens full screen from your Home Screen and works offline.':'In <b>Safari</b>, tap the Share button, then <b>Add to Home Screen</b>, then <b>Add</b>. Mr Avenir then opens full screen like a normal app and works offline.'}</p></section>`}
+  ${typeof installCard==="function"?installCard(true):""}${typeof devicesCard==="function"?devicesCard():""}<section class="card"><h2>Look</h2><p class="meta" style="margin:0 0 10px">Choose how Mr Avenir looks.</p><div class="row" style="gap:8px"><button class="btn ${(settings().theme||'sky')==='sky'?'':'ghost'} grow" data-theme="sky">🌊 Sky</button><button class="btn ${settings().theme==='warm'?'':'ghost'} grow" data-theme="warm">☕ Warm</button><button class="btn ${settings().theme==='future'?'':'ghost'} grow" data-theme="future">🛰 Future</button></div></section><section class="card"><h2>Install on iPhone</h2><p class="meta" style="margin:0 0 6px">App version ${APP_VERSION} · new logo, gym board, messages</p><p class="mut small" style="margin:0">${standalone?'Mr Avenir is installed. It opens full screen from your Home Screen and works offline.':'In <b>Safari</b>, tap the Share button, then <b>Add to Home Screen</b>, then <b>Add</b>. Mr Avenir then opens full screen like a normal app and works offline.'}</p></section>`}
 
 /* ---------- assistant ---------- */
 let sample=null,tts=null,dict=null,busy=false,ctl=null;
@@ -1487,7 +1487,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-al]'
     const n=await alSchedule();if(n)render()}});
 setTimeout(()=>alSchedule().then(n=>{if(n&&S.route==='settings')render()}).catch(()=>{}),5000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')alSchedule().catch(()=>{})});
-const APP_VERSION='52';
+const APP_VERSION='53';
 document.addEventListener('change',e=>{const id=e.target.id;if(id==='s_vrate'||id==='s_vpitch'){const st=settings();put({...st,[id==='s_vrate'?'vrate':'vpitch']:e.target.value},1);render();if(tts){const n=st.name;tts.speak(`Very good${n?', '+n:''}. How does this sound?`,st.voiceName?{voice:st.voiceName}:undefined)}}});
 function applyLite(){const on=!!(typeof settings==='function'&&settings().lite);document.body.classList.toggle('lite',on);window.__lite=on;if(!on)window.__bgGo&&window.__bgGo()}
 /* ---------- standalone app: key, speech, Claude API, free local assistant ---------- */
@@ -3576,6 +3576,46 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-inst
 /* app shortcuts (right-click the icon) open a section */
 function shortcutHash(h){if(h==='money'||h==='gym'||h==='football'){go('life',h==='football'?'foot':h);return true}if(h==='newtask'){go('tasks');setTimeout(()=>{try{editTask()}catch(_){}},300);return true}return false}
 {const h0=location.hash.slice(1);setTimeout(()=>shortcutHash(h0),400)}addEventListener('hashchange',e=>{const h=((e&&e.newURL)||'').split('#')[1]||'';setTimeout(()=>shortcutHash(h),0)});
+/* ---------- Devices: link phone and computer; send things between them (needs sync) ---------- */
+const DVK='mr-avenir.dev';
+function myDev(){let d;try{d=JSON.parse(localStorage.getItem(DVK)||'null')}catch(_){}if(!d){const ua=navigator.userAgent;const kind=/iPhone/.test(ua)?'iPhone':/iPad/.test(ua)?'iPad':/Android/.test(ua)?'Android':/Windows/.test(ua)?'Windows PC':/Mac/.test(ua)?'Mac':'Computer';d={id:'dev-'+Math.random().toString(36).slice(2,10),name:'My '+kind,kind};try{localStorage.setItem(DVK,JSON.stringify(d))}catch(_){}}return d}
+function devRegister(){try{const d=myDev(),o=get(d.id);if(!o||o.name!==d.name||Date.now()-(o.seenAt||0)>6*3600e3)put({id:d.id,kind:'device',title:d.name,dkind:d.kind,seenAt:Date.now()},1)}catch(_){}}
+const otherDevs=()=>list('device').filter(x=>x.id!==myDev().id);
+const isPhoneDev=()=>/iPhone|iPad|Android/.test(myDev().kind);
+function sendToOther(text,url){const ds=otherDevs();if(!syncCfg().token){toast(tx('Turn on Backup and sync on both devices first (Settings).'));return false}
+  if(!ds.length){toast(tx('Open Mr Avenir on your other device once, with sync on, so it shows up here.'));return false}
+  for(const d of ds)put({id:uid('ho'),kind:'handoff',to:d.id,from:myDev().name,title:text||url||'',url:url||'',at:Date.now()},1);try{syncNow(true)}catch(_){}toast('📤 '+tx('Sent to')+' '+ds.map(d=>d.title).join(', '));return true}
+function handoffCheck(){if(document.querySelector("#scrim.open"))return;const me=myDev().id;const h=list('handoff').filter(x=>x.to===me&&!x.seen).sort((a,b)=>a.at-b.at)[0];if(!h)return;
+  put({...h,seen:Date.now()},1);const u=h.url||(/^https?:\/\/\S+$/.test(h.title)?h.title:'');try{chime(true)}catch(_){}
+  openSheet(`<h2>📥 ${tx('From')} ${esc(h.from||tx('your other device'))}</h2><p style="font-size:17px;margin:10px 0 14px;word-break:break-word">${esc(h.title)}</p><div class="row wrap" style="gap:8px">${u?`<a class="btn" href="${esc(u)}" target="_blank" rel="noopener">${tx('Open link')}</a>`:''}<button class="btn ${u?'ghost':''}" data-hotask="${esc(h.id)}">${tx('Add as task')}</button><button class="btn ghost" data-hocopy="${esc(h.id)}">${tx('Copy')}</button><button class="btn ghost" data-devclose="1">${tx('Close')}</button></div>`)}
+function devicesCard(){const ds=otherDevs(),sc=syncCfg().token,me=myDev(),ph=isPhoneDev();
+  return`<section class="card" id="devcard"><h2>${tx('Phone and computer')}</h2>
+  <div class="kv"><span>${tx('This device')}</span><span class="tap" data-devname="1"><b>${esc(me.name)}</b> ✎</span></div>
+  <div class="kv"><span>${tx('Linked devices')}</span><span>${sc?(ds.length?ds.map(d=>esc(d.title)).join(', '):tx('None yet: open Mr Avenir on the other one')):tx('Turn on sync below first')}</span></div>
+  <div class="row wrap" style="gap:8px;margin:10px 0 4px"><button class="btn sm" data-devsend="1">📤 ${tx('Send to my other device')}</button></div>
+  <h3 style="margin:16px 0 6px">${ph?tx('Control your computer from this phone'):tx('Control this computer from your phone')}</h3>
+  <ol class="small" style="margin:0 0 8px 18px;line-height:1.6">${ph?`<li>${tx('On the computer, open')} <b>remotedesktop.google.com/access</b> ${tx('in Chrome or Edge, sign in with Google and tap “Set up remote access” (one time).')}</li><li>${tx('On this iPhone, install')} <a href="https://apps.apple.com/app/chrome-remote-desktop/id944025852" target="_blank" rel="noopener">Chrome Remote Desktop</a> ${tx('(free) and sign in with the same Google account.')}</li><li>${tx('Tap your computer and enter your PIN. You see its screen and can use it.')}</li>`
+   :`<li><a href="https://remotedesktop.google.com/access" target="_blank" rel="noopener">${tx('Open Chrome Remote Desktop')}</a>, ${tx('sign in with Google and choose “Set up remote access”. Pick a PIN.')}</li><li>${tx('On your iPhone, install the free Chrome Remote Desktop app with the same Google account.')}</li><li>${tx('Keep this computer on and awake when you want to reach it.')}</li>`}</ol>
+  <div class="row wrap" style="gap:8px">${ph?`<a class="btn ghost sm" href="https://apps.apple.com/app/chrome-remote-desktop/id944025852" target="_blank" rel="noopener">${tx('Get the iPhone app')}</a>`:''}<a class="btn ghost sm" href="https://remotedesktop.google.com/access" target="_blank" rel="noopener">${ph?tx('Open my computer'):tx('Set up remote access')}</a></div>
+  <h3 style="margin:16px 0 6px">${tx('Your iPhone on the computer')}</h3>
+  <p class="small" style="margin:0">${tx('iPhone does not let any app control it from another device. The closest free option is Microsoft')} <b>Phone Link</b> ${tx('on Windows 11: read and answer texts, make calls and see your iPhone notifications on the PC. On the PC open Phone Link, choose iPhone and follow the Bluetooth pairing steps.')}</p>
+  <p class="meta" style="margin:8px 0 0">${tx('Remote access is private to your Google account and PIN. Mr Avenir never sees your screen or passwords.')}</p></section>`}
+document.addEventListener('click',e=>{let b;
+  if(e.target.closest('[data-devclose]')){closeSheet();return}
+  if(b=e.target.closest('[data-devsend]')){openSheet(`<h2>📤 ${tx('Send to my other device')}</h2><p class="meta">${tx('A link, a note or something to do. It pops up there next time Mr Avenir is open.')}</p><textarea id="devtxt" class="f" rows="3" style="width:100%;margin:10px 0" placeholder="${tx('Paste a link or type a note')}"></textarea><div class="row" style="gap:8px"><button class="btn" data-devgo="1">${tx('Send')}</button><button class="btn ghost" data-devclose="1">${tx('Cancel')}</button></div>`);setTimeout(()=>$('devtxt')&&$('devtxt').focus(),200);return}
+  if(b=e.target.closest('[data-devgo]')){const v=($('devtxt').value||'').trim();if(!v)return;const u=/^https?:\/\/\S+$/.test(v)?v:'';if(sendToOther(v,u))closeSheet();return}
+  if(b=e.target.closest('[data-devname]')){const d=myDev();openSheet(`<h2>${tx('Name this device')}</h2><input id="devnm" class="f" value="${esc(d.name)}" style="width:100%;margin:10px 0"><div class="row" style="gap:8px"><button class="btn" data-devnmok="1">${tx('Save')}</button><button class="btn ghost" data-devclose="1">${tx('Cancel')}</button></div>`);return}
+  if(b=e.target.closest('[data-devnmok]')){const d={...myDev(),name:($('devnm').value||'').trim()||myDev().name};localStorage.setItem(DVK,JSON.stringify(d));devRegister();closeSheet();render();return}
+  if(b=e.target.closest('[data-hotask]')){const h=get(b.dataset.hotask);if(h){put({id:uid('t'),kind:'task',title:h.title,due:today(),priority:'med'});toast(tx('Added to your tasks'))}closeSheet();return}
+  if(b=e.target.closest('[data-hocopy]')){const h=get(b.dataset.hocopy);if(h&&navigator.clipboard)navigator.clipboard.writeText(h.url||h.title).then(()=>toast(tx('Copied')));return}});
+/* voice / typed commands */
+function devAnswer(q){const l=q.toLowerCase().trim();let m;
+  if(/^(open|show|control|access|go to)( my)? (computer|pc|laptop)\b/.test(l)){outLinks=[{label:isPhoneDev()?'🖥 '+tx('Open my computer'):'🖥 '+tx('Set up remote access'),href:'https://remotedesktop.google.com/access'}];return isPhoneDev()?tx('Opening Chrome Remote Desktop. Tap your computer and enter your PIN. If it is not set up yet, see Settings, Phone and computer.'):tx('To reach this computer from your phone, set up Chrome Remote Desktop once. The steps are in Settings, Phone and computer.')}
+  if((m=l.match(/^send (?:this |it )?(?:to )?(?:my )?(?:other device|computer|pc|laptop|phone|iphone)[:,]?\s*(.*)$/))||(m=q.match(/^send\s+(.+?)\s+to\s+my\s+(?:other device|computer|pc|laptop|phone|iphone)$/i))){const v=(m[1]||'').trim();if(!v)return tx('What should I send? Say for example: send to my computer, call the bank tomorrow.');const u=/^https?:\/\/\S+$/.test(v)?v:'';return sendToOther(v,u)?tx('Sent')+': “'+v+'”':tx('I could not send it yet. Turn on Backup and sync on both devices first.')}
+  return null}
+{const _ja=jarvisAnswer;jarvisAnswer=function(q,ql){const r=devAnswer(q);return r!=null?r:_ja.apply(this,arguments)}}
+setTimeout(devRegister,1500);setInterval(()=>{if(document.visibilityState==='visible'){handoffCheck();}},4000);
+setInterval(()=>{if(document.visibilityState==='visible'&&syncCfg().token&&otherDevs().length)try{syncNow(true)}catch(_){}},90000);
 
 start();
 }
