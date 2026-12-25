@@ -553,6 +553,17 @@ body.lite .orb::before{animation:none}
 .hudlvl{display:flex;flex-direction:column;align-items:center;gap:5px;font:600 11px/1 Inter,system-ui;letter-spacing:.14em;text-transform:uppercase;color:#9fc6ff;margin-top:-4px}
 .hudlvl span{display:block;width:120px;height:3px;border-radius:3px;background:rgba(159,198,255,.18);overflow:hidden}
 .hudlvl i{display:block;height:100%;background:linear-gradient(90deg,#4da3ff,#ff8a3d);border-radius:3px}
+.hudap{display:none;width:min(92vw,420px);max-height:42vh;overflow:auto;background:rgba(8,18,38,.92);border:1px solid rgba(120,180,255,.25);border-radius:20px;padding:14px;text-align:left;font-size:14px}
+.hudap.open{display:block}
+.appanel h4{margin:14px 0 6px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#9fc6ff}
+.aprow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid rgba(120,180,255,.12)}
+.aprow>span:first-child{flex:1;min-width:0}
+.ap3{display:inline-flex;border:1px solid rgba(120,180,255,.3);border-radius:999px;overflow:hidden;flex:none}
+.ap3 button{background:transparent;color:#cfe3ff;border:0;padding:6px 10px;font:600 12px Inter,system-ui;cursor:pointer}
+.ap3 button.on{background:linear-gradient(90deg,#ff8a3d,#ff6a00);color:#fff}
+#hudapbtn{min-width:48px}
+@media(max-width:380px){.aprow{flex-direction:column;align-items:flex-start}}
+.apcard .kv{gap:10px}.apcard .kv>span:first-child{flex:1;min-width:0}.apcard .btn,.aprow .btn{white-space:nowrap;flex:none}
 /* responsive + performance */
 .cc::after{top:0;transform:translateY(-80px);animation:sweep2 6s linear infinite;will-change:transform}
 @keyframes sweep2{to{transform:translateY(900px)}}
@@ -691,7 +702,7 @@ body.th-warm.th-sky .orb{background:radial-gradient(circle at 50% 42%,#ffffff 0,
 <div class="app">
   <header class="top">
     <div class="mark" aria-hidden="true" style="overflow:hidden;padding:0"><img src="icons/mra-192.png" alt="" width="38" height="38" style="width:100%;height:100%;display:block"></div>
-    <div class="brand">Mr Avenir<small id="sub">Your personal chief of staff · v53</small></div>
+    <div class="brand">Mr Avenir<small id="sub">Your personal chief of staff · v54</small></div>
     <div class="sync hide" id="sync"><i></i><span>On this device</span></div><a href="#settings" aria-label="Settings" style="margin-left:auto;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);color:var(--mut)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a>
   </header>
   <div id="alerts"></div>
@@ -721,7 +732,8 @@ body.th-warm.th-sky .orb{background:radial-gradient(circle at 50% 42%,#ffffff 0,
   <div class="hudyou" id="hudyou"></div>
   <div class="hudme" id="hudme"></div>
   <div class="hudchips" id="hudchips"></div>
-  <div class="hudacts"><button class="btn" id="hudgo">Wake Mr Avenir</button><button class="btn ghost" id="hudend">Not now</button></div>
+  <div class="hudacts"><button class="btn" id="hudgo">Wake Mr Avenir</button><button class="btn ghost" id="hudend">Not now</button><button class="btn ghost" id="hudapbtn" aria-label="Autopilot">⚡</button></div>
+  <div class="hudap" id="hudap"></div>
 </div>
 <div class="toast" id="toast"><span id="toastT"></span><button id="toastB">Undo</button></div>
 
@@ -1021,7 +1033,7 @@ function settingsView(){
     <div class="row wrap" style="gap:8px;margin-top:10px"><button class="btn ghost sm" id="exp">Copy backup</button><button class="btn ghost sm" id="imp">Restore backup</button><button class="btn danger sm" id="wipe">Erase everything</button></div>
     <p class="mut small">Copy backup copies everything as text, if you prefer pasting it into Notes.</p>
   </section>
-  ${typeof installCard==="function"?installCard(true):""}${typeof devicesCard==="function"?devicesCard():""}<section class="card"><h2>Look</h2><p class="meta" style="margin:0 0 10px">Choose how Mr Avenir looks.</p><div class="row" style="gap:8px"><button class="btn ${(settings().theme||'sky')==='sky'?'':'ghost'} grow" data-theme="sky">🌊 Sky</button><button class="btn ${settings().theme==='warm'?'':'ghost'} grow" data-theme="warm">☕ Warm</button><button class="btn ${settings().theme==='future'?'':'ghost'} grow" data-theme="future">🛰 Future</button></div></section><section class="card"><h2>Install on iPhone</h2><p class="meta" style="margin:0 0 6px">App version ${APP_VERSION} · new logo, gym board, messages</p><p class="mut small" style="margin:0">${standalone?'Mr Avenir is installed. It opens full screen from your Home Screen and works offline.':'In <b>Safari</b>, tap the Share button, then <b>Add to Home Screen</b>, then <b>Add</b>. Mr Avenir then opens full screen like a normal app and works offline.'}</p></section>`}
+  ${typeof installCard==="function"?installCard(true):""}${typeof devicesCard==="function"?devicesCard():""}<section class="card"><div id="apset">${typeof apPanelHtml==="function"?apPanelHtml():""}</div></section><section class="card"><h2>Look</h2><p class="meta" style="margin:0 0 10px">Choose how Mr Avenir looks.</p><div class="row" style="gap:8px"><button class="btn ${(settings().theme||'sky')==='sky'?'':'ghost'} grow" data-theme="sky">🌊 Sky</button><button class="btn ${settings().theme==='warm'?'':'ghost'} grow" data-theme="warm">☕ Warm</button><button class="btn ${settings().theme==='future'?'':'ghost'} grow" data-theme="future">🛰 Future</button></div></section><section class="card"><h2>Install on iPhone</h2><p class="meta" style="margin:0 0 6px">App version ${APP_VERSION} · new logo, gym board, messages</p><p class="mut small" style="margin:0">${standalone?'Mr Avenir is installed. It opens full screen from your Home Screen and works offline.':'In <b>Safari</b>, tap the Share button, then <b>Add to Home Screen</b>, then <b>Add</b>. Mr Avenir then opens full screen like a normal app and works offline.'}</p></section>`}
 
 /* ---------- assistant ---------- */
 let sample=null,tts=null,dict=null,busy=false,ctl=null;
@@ -1487,7 +1499,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-al]'
     const n=await alSchedule();if(n)render()}});
 setTimeout(()=>alSchedule().then(n=>{if(n&&S.route==='settings')render()}).catch(()=>{}),5000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')alSchedule().catch(()=>{})});
-const APP_VERSION='53';
+const APP_VERSION='54';
 document.addEventListener('change',e=>{const id=e.target.id;if(id==='s_vrate'||id==='s_vpitch'){const st=settings();put({...st,[id==='s_vrate'?'vrate':'vpitch']:e.target.value},1);render();if(tts){const n=st.name;tts.speak(`Very good${n?', '+n:''}. How does this sound?`,st.voiceName?{voice:st.voiceName}:undefined)}}});
 function applyLite(){const on=!!(typeof settings==='function'&&settings().lite);document.body.classList.toggle('lite',on);window.__lite=on;if(!on)window.__bgGo&&window.__bgGo()}
 /* ---------- standalone app: key, speech, Claude API, free local assistant ---------- */
@@ -3148,7 +3160,7 @@ function localWithControl(text){
   did.length=0;return tracked(()=>did.join(' · ')||text,()=>localAnswer(text));
 }
 function suggest(label,fn){suggestions.push({id:uid('s'),label,fn})}
-function runAutopilot(){
+function runAutopilot(){return[];
   const mode=aset('auto');if(mode==='off')return[];
   const t=today(),k='mr-avenir.auto.'+t;try{if(localStorage.getItem(k))return[];localStorage.setItem(k,'1')}catch(_){}
   const notes=[],act=mode==='act';suggestions=[];
@@ -3213,6 +3225,7 @@ const VXK='mr-avenir.vx',VXSTAGES=[[0,'Spark'],[8,'Swirl'],[25,'Storm'],[60,'Nov
 const vxCount=()=>+(localStorage.getItem(VXK)||0);
 function vxStage(){const n=vxCount();let i=0;VXSTAGES.forEach(([m],k)=>{if(n>=m)i=k});return i}
 function vxBump(){const st0=vxStage();try{localStorage.setItem(VXK,String(vxCount()+1))}catch(_){}const st=vxStage();if(st>st0){VX=null;try{toast('✨ '+tx('Mr Avenir evolved')+': '+VXSTAGES[st][1]);chime(true)}catch(_){}}vxLabel()}
+let vxP=0;function vxPulse(label){vxP=1;try{if(hudOn&&label){const el=document.getElementById('hudst');const prev=el.textContent;el.textContent='⚡ '+label;setTimeout(()=>{if(el.textContent==='⚡ '+label)el.textContent=prev},3500)}}catch(_){}}
 function vxReset(){VX=null;vxLabel()}
 function vxLabel(){const el=document.getElementById('hudlvl');if(!el)return;const st=vxStage(),n=vxCount(),nx=VXSTAGES[st+1];el.innerHTML=`<b>${tx('Level')} ${st+1} · ${VXSTAGES[st][1]}</b>${nx?`<span><i style="width:${Math.round((n-VXSTAGES[st][0])/(nx[0]-VXSTAGES[st][0])*100)}%"></i></span>`:''}`}
 function vxInit(n){const st=vxStage();n=Math.round(n*(.55+st*.4));const P=[];for(let k=0;k<n;k++)P.push({a:Math.random()*Math.PI*2,r:Math.random(),s:.4+Math.random()*.9,z:Math.random(),o:Math.random()<.22});const L=[];for(let k=0;k<(st>=3?5:0);k++)L.push({a:Math.random()*6.28,r:.25+Math.random()*.55,ttl:0});return{P,L,st,lv:0,spin:0,t0:0}}
@@ -3232,11 +3245,16 @@ function drawHud(ts){
   /* glow halo */
   const g=x.createRadialGradient(c,cy,0,c,cy,R*(.62+.18*lv));g.addColorStop(0,`rgba(${tg.hot>.5?'255,150,70':'90,170,255'},${.22+.25*lv})`);g.addColorStop(.45,'rgba(40,110,230,.10)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.beginPath();x.arc(c,cy,R,0,Math.PI*2);x.fill();
   /* spiral arms */
-  const ST=VX.st,tilt=.86+.08*Math.sin(t*.4);const arms=2+ST;for(let a=0;a<arms;a++){x.beginPath();for(let k=0;k<=60;k++){const f=k/60,ang=VX.spin*1.4+a*2*Math.PI/arms+f*4.2,rr=R*(.08+.9*f)*(1+.05*lv*Math.sin(f*20-t*8));const px=c+Math.cos(ang)*rr,py=cy+Math.sin(ang)*rr*tilt;k?x.lineTo(px,py):x.moveTo(px,py)}
+  const ST=VX.st,tilt=.86+.08*Math.sin(t*.4);vxP=Math.max(0,vxP-dt*.9);
+  /* 3D funnel: rings recede into the core, the whole thing pulls inward */
+  const NF=lite?9:16,pullT=(t*(m==='listen'?.9:m==='busy'?1.4:.35))%1;
+  for(let k=0;k<NF;k++){const d=((k+pullT)/NF),rr=R*Math.pow(1-d,1.35)*(1+.04*lv),oy=R*.22*d*d,al=(1-d)*(.08+.12*lv+.25*vxP)+(d>.85?0:.02);
+    x.beginPath();x.ellipse(c,cy+oy,rr,rr*tilt*(.55+.45*(1-d)),0,0,6.283);x.strokeStyle=`rgba(${k%5===0?'255,150,70':'90,170,255'},${al})`;x.lineWidth=(1+1.5*(1-d))*dpr;x.stroke()}
+  if(vxP>0){x.beginPath();x.arc(c,cy,R*(1.05-vxP*.9),0,6.283);x.strokeStyle=`rgba(255,190,120,${vxP*.8})`;x.lineWidth=3*dpr;x.stroke()}const arms=2+ST;for(let a=0;a<arms;a++){x.beginPath();for(let k=0;k<=60;k++){const f=k/60,ang=VX.spin*1.4+a*2*Math.PI/arms+f*4.2,rr=R*(.08+.9*f)*(1+.05*lv*Math.sin(f*20-t*8));const px=c+Math.cos(ang)*rr,py=cy+Math.sin(ang)*rr*tilt;k?x.lineTo(px,py):x.moveTo(px,py)}
     x.strokeStyle=`rgba(${a%3===1?'255,138,61':a%3===2&&ST>=2?'190,140,255':'77,163,255'},${.16+.25*lv+.03*ST})`;x.lineWidth=(1.2+2.2*lv)*dpr;x.stroke()}
   /* particles flowing in a spiral (in when listening/thinking, out when talking) */
   for(const q of VX.P){q.a+=dt*q.s*tg.sp*(1.6-q.r)*2.2;q.r-=dt*q.s*tg.pull*.35;if(q.r<.04){q.r=1;q.a=Math.random()*Math.PI*2}if(q.r>1){q.r=.05;q.a=Math.random()*Math.PI*2}
-    const rr=R*q.r*(1+.08*lv*Math.sin(q.a*3+t*6)),px=c+Math.cos(q.a)*rr,py=cy+Math.sin(q.a)*rr*tilt,sz=(.6+1.8*q.z*(1-q.r*.5)+lv*1.2)*dpr;
+    const rr=R*q.r*(1+.08*lv*Math.sin(q.a*3+t*6)),px=c+Math.cos(q.a)*rr,py=cy+Math.sin(q.a)*rr*tilt*(.55+.45*q.r)+R*.22*(1-q.r)*(1-q.r),sz=(.6+1.8*q.z*(1-q.r*.5)+lv*1.2)*dpr;
     const col=q.o||tg.hot>.9&&q.z>.5?'255,150,70':q.r<.3?'235,245,255':'90,175,255';x.fillStyle=`rgba(${col},${.35+.55*(1-q.r)})`;x.fillRect(px-sz/2,py-sz/2,sz,sz)}
   /* evolution: orbiting moons (Storm+), lightning (Nova+), hex lattice (Singularity) */
   if(ST>=2)for(let k=0;k<ST;k++){const a=VX.spin*(.6+k*.25)+k*2.1,rr=R*(.55+.1*k),px=c+Math.cos(a)*rr,py=cy+Math.sin(a)*rr*tilt;const mg=x.createRadialGradient(px,py,0,px,py,16*dpr);mg.addColorStop(0,'rgba(255,255,255,.95)');mg.addColorStop(1,'rgba(255,150,70,0)');x.fillStyle=mg;x.beginPath();x.arc(px,py,16*dpr,0,6.28);x.fill();x.beginPath();x.ellipse(c,cy,rr,rr*tilt,0,0,6.28);x.strokeStyle='rgba(255,170,90,.12)';x.lineWidth=dpr;x.stroke()}
@@ -3616,6 +3634,55 @@ function devAnswer(q){const l=q.toLowerCase().trim();let m;
 {const _ja=jarvisAnswer;jarvisAnswer=function(q,ql){const r=devAnswer(q);return r!=null?r:_ja.apply(this,arguments)}}
 setTimeout(devRegister,1500);setInterval(()=>{if(document.visibilityState==='visible'){handoffCheck();}},4000);
 setInterval(()=>{if(document.visibilityState==='visible'&&syncCfg().token&&otherDevs().length)try{syncNow(true)}catch(_){}},90000);
+/* ---------- Autopilot skills: each one Act / Ask / Off, runs every 15 min while the app is open ---------- */
+const APSK=[
+ ['roll','Move overdue tasks to today','act'],
+ ['billtask','Add a “Pay …” task 3 days before each unpaid bill','act'],
+ ['bdtask','Add a task to prepare for birthdays 3 days ahead','act'],
+ ['chore','Add today’s due chores to my tasks','ask'],
+ ['carry','Carry yesterday’s missed objectives into today’s plan','ask'],
+ ['plan','Give today’s tasks time slots','off'],
+ ['tidy','Clear finished tasks older than 30 days','off']];
+const APK='mr-avenir.apdone';
+function apMode(k){const m=(settings().apSkills||{})[k];if(m)return m;if(k==='roll')return aset('autoRoll')?'act':'off';if(k==='plan')return aset('autoPlan')?'act':'off';return(APSK.find(x=>x[0]===k)||[])[2]||'off'}
+function apDone(){try{return JSON.parse(localStorage.getItem(APK)||'{}')}catch(_){return{}}}
+function apMark(key){const d=apDone();d[key]=Date.now();for(const k of Object.keys(d))if(d[k]<Date.now()-40*864e5)delete d[k];try{localStorage.setItem(APK,JSON.stringify(d))}catch(_){}}
+let apAsk=[];
+function apJobs(){const t=today(),out=[];const has=(title)=>list('task').some(x=>!x.done&&x.title===title);
+  const ov=openTasks().filter(x=>x.due&&x.due<t);if(ov.length)out.push(['roll','roll'+t,`Moved ${ov.length} overdue task${ov.length>1?'s':''} to today`,()=>ov.forEach(x=>{const o=get(x.id);if(o&&!o.done)put({...o,due:t},1)})]);
+  try{for(const b of list('bill'))for(const o of billOcc(b)){const dl=daysTo(o.due);if(dl<=3&&dl>=0){const ti=`Pay ${b.title} (${money(b.amount)})`;if(!has(ti))out.push(['billtask','bt'+b.id+o.k,`Added task: ${ti}, due ${fmtDay(o.due)}`,()=>put({id:uid('t'),kind:'task',title:ti,due:o.due,priority:'high',bill:b.id},1)])}}}catch(_){}
+  for(const p of list('person')){const n=nextBday(p);if(n&&daysTo(n)<=3&&daysTo(n)>=0){const ti=`🎁 Gift or message for ${p.title} (${fmtDay(n)})`;if(!has(ti))out.push(['bdtask','bd'+p.id+n,`Added task: ${ti}`,()=>put({id:uid('t'),kind:'task',title:ti,due:addDays(n,-1)<t?t:addDays(n,-1),priority:'med'},1)])}}
+  try{for(const c of list('chore'))if(choreDue(c)<=t){const ti=`Chore: ${c.title}`;if(!has(ti))out.push(['chore','ch'+c.id+t,`Added task: ${ti}`,()=>put({id:uid('t'),kind:'task',title:ti,due:t,priority:'low'},1)])}}catch(_){}
+  try{const y=get('plan-'+addDays(t,-1)),td=get('plan-'+t);const miss=y&&(y.objs||[]).filter(o=>o.t&&o.done!==true).map(o=>o.t);if(miss&&miss.length&&(!td||!(td.objs||[]).some(o=>o.t))){const objs=miss.slice(0,3).map(x=>({t:x,done:null}));out.push(['carry','cy'+t,`Carried ${objs.length} missed objective${objs.length>1?'s':''} into today’s plan`,()=>put({...(td||{id:'plan-'+t,kind:'plan',date:t}),objs},1)])}}catch(_){}
+  try{planDay(t);if(lastPlan&&lastPlan.assign.length){const as=lastPlan.assign.slice();out.push(['plan','pl'+t,`Gave ${as.length} task${as.length>1?'s':''} a time slot today`,()=>as.forEach(([id,tm])=>{const o=get(id);if(o&&!o.done)put({...o,time:tm,due:t},1)})])}}catch(_){}
+  const old=list('task').filter(x=>x.done&&(x.doneAt||x.updated||0)<Date.now()-30*864e5);if(old.length)out.push(['tidy','td'+t,`Cleared ${old.length} finished task${old.length>1?'s':''} older than 30 days`,()=>old.forEach(x=>S.items.delete(x.id))]);
+  return out}
+function apRun(){if(aset('auto')==='off')return 0;const done=apDone();let n=0;apAsk=apAsk.filter(a=>!done[a.key]);
+  for(const [sk,key,label,fn] of apJobs()){if(done[key])continue;let m=apMode(sk);if(aset('auto')==='suggest'&&m==='act')m='ask';if(m==='off')continue;
+    if(m==='act'){tracked(label,fn,true);apMark(key);n++;apFeed(label)}else if(!apAsk.some(a=>a.key===key))apAsk.push({key,label,fn,sk})}
+  if(n){saveLocal();render()}else if(apAsk.length&&(S.route==='home'))render();return n}
+function apFeed(label){try{toast('⚡ '+label);if(typeof vxPulse==='function')vxPulse(label)}catch(_){}}
+function apApprove(key,yes){const a=apAsk.find(x=>x.key===key);if(!a)return;apAsk=apAsk.filter(x=>x!==a);apMark(key);if(yes){tracked(a.label,a.fn,true);saveLocal();apFeed(a.label)}render();apPanel(true)}
+/* Home card: questions waiting for you + what it did today */
+{const _h3=home;home=function(){let h=_h3();try{if(!apAsk.length)return h;const card=`<section class="card apcard"><div class="row" style="justify-content:space-between;align-items:center"><h2>⚡ ${tx('Autopilot asks')}</h2><span class="meta">${apAsk.length}</span></div>${apAsk.slice(0,4).map(a=>`<div class="kv"><span>${esc(a.label.replace(/^Added task: /,'Add task: ').replace(/^Moved/,'Move').replace(/^Carried/,'Carry').replace(/^Gave/,'Give').replace(/^Cleared/,'Clear'))}?</span><span class="row" style="gap:6px"><button class="btn sm" data-apyes="${esc(a.key)}">${tx('Yes')}</button><button class="btn ghost sm" data-apno="${esc(a.key)}">${tx('No')}</button></span></div>`).join('')}</section>`;const i=h.indexOf('<div class="stories"');h=i>=0?h.slice(0,i)+card+h.slice(i):h+card}catch(_){}return h}}
+/* Control panel, shown on the vortex screen and in Settings */
+function apPanelHtml(){const mode=aset('auto'),today_=ymd(new Date());const done=logs().filter(x=>x.auto).slice(0,6);
+  const m3=(k)=>{const v=apMode(k);return`<span class="ap3">${[['act','Do it'],['ask','Ask me'],['off','Off']].map(([a,b])=>`<button class="${v===a?'on':''}" data-apsk="${k}" data-apv="${a}">${tx(b)}</button>`).join('')}</span>`};
+  return`<div class="appanel"><div class="row" style="justify-content:space-between;align-items:center;gap:8px"><b>⚡ ${tx('Autopilot')}</b><span class="ap3">${[['act','On'],['suggest','Ask first'],['off','Off']].map(([a,b])=>`<button class="${mode===a?'on':''}" data-apmode="${a}">${tx(b)}</button>`).join('')}</span></div>
+  <p class="meta" style="margin:6px 0 10px">${mode==='off'?tx('Mr Avenir only acts when you ask.'):mode==='suggest'?tx('Mr Avenir asks before every action.'):tx('Mr Avenir acts on its own for the skills set to “Do it”, asks for the others, and logs everything so you can undo it.')}</p>
+  ${APSK.map(([k,t])=>`<div class="aprow"><span>${tx(t)}</span>${m3(k)}</div>`).join('')}
+  ${apAsk.length?`<h4>${tx('Waiting for your OK')}</h4>`+apAsk.map(a=>`<div class="aprow"><span>${esc(a.label)}</span><span class="row" style="gap:6px"><button class="btn sm" data-apyes="${esc(a.key)}">${tx('Yes')}</button><button class="btn ghost sm" data-apno="${esc(a.key)}">${tx('No')}</button></span></div>`).join(''):''}
+  <h4>${tx('Done on its own')}</h4>${done.length?done.map(x=>`<div class="aprow"><span>✓ ${esc(x.label)}<span class="meta"> · ${new Date(x.t).toLocaleString(undefined,{weekday:'short',hour:'numeric',minute:'2-digit'})}</span></span><button class="btn ghost sm" data-undo="${x.id}">${tx('Undo')}</button></div>`).join(''):`<p class="meta">${tx('Nothing yet.')}</p>`}
+  <p class="meta" style="margin-top:10px">${tx('It works while Mr Avenir is open. iPhone pauses web apps when they are closed, so it catches up the next time you open it. Phone alerts still reach you when it is closed.')}</p></div>`}
+function apPanel(refresh){const el=document.getElementById('hudap');if(!el)return;if(refresh&&!el.classList.contains('open'))return;el.innerHTML=apPanelHtml();if(!refresh)el.classList.toggle('open')}
+document.addEventListener('click',e=>{let b;
+  if(b=e.target.closest('[data-apyes]')){apApprove(b.dataset.apyes,true);return}
+  if(b=e.target.closest('[data-apno]')){apApprove(b.dataset.apno,false);return}
+  if(b=e.target.closest('[data-apsk]')){const st=settings();put({...st,apSkills:{...(st.apSkills||{}),[b.dataset.apsk]:b.dataset.apv}},1);apPanel(true);document.querySelectorAll('#apset').forEach(x=>x.innerHTML=apPanelHtml());setTimeout(apRun,50);return}
+  if(b=e.target.closest('[data-apmode]')){put({...settings(),auto:b.dataset.apmode},1);apPanel(true);document.querySelectorAll('#apset').forEach(x=>x.innerHTML=apPanelHtml());setTimeout(apRun,50);return}
+  if(b=e.target.closest('#hudapbtn')){e.stopPropagation();apPanel(false);return}
+  if(e.target.closest('[data-undo]'))setTimeout(()=>{apPanel(true);document.querySelectorAll('#apset').forEach(x=>x.innerHTML=apPanelHtml())},80)});
+setTimeout(apRun,3000);setInterval(()=>{if(document.visibilityState==='visible')apRun()},15*60000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')setTimeout(apRun,1500)});
 
 start();
 }
