@@ -615,11 +615,13 @@ body.calm #tabs [data-r="tasks"],body.calm #tabs [data-r="plan"]{display:none!im
 .hc{text-align:center;padding:44px 12px 6px;grid-column:1/-1}.hc-date{font-size:13px;letter-spacing:.12em;opacity:.7;font-weight:700}.hc-hi{font-size:34px;font-weight:800;margin:8px 0 0;line-height:1.15}.hc-q{font-style:italic;opacity:.72;margin:14px 18px 0;font-size:15px;line-height:1.45;cursor:pointer}
 .hc-next{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;gap:6px;margin:34px 4px 0;padding:24px 18px;border-radius:28px;background:rgba(120,180,255,.1);border:1px solid rgba(120,180,255,.25);color:inherit;font:inherit;cursor:pointer;width:auto}
 .hc-next small{font-size:12px;letter-spacing:.14em;opacity:.7;font-weight:700}.hc-ni{font-size:30px}.hc-next b{font-size:26px;line-height:1.2}.hc-next span:last-child{font-size:16px;opacity:.85}
-.hc-sp{grid-column:1/-1;min-height:18vh}
+.hc-sp{grid-column:1/-1;min-height:4vh}
 .hc-menu{grid-column:1/-1;margin:0 4px 20px;height:66px;border-radius:24px;border:0;background:#ff8a3d;color:#fff;font-family:inherit;font-size:22px;font-weight:800;line-height:1;box-shadow:0 10px 30px rgba(255,138,61,.4);cursor:pointer}
 body.calm #view>.apcard,body.calm #view>.bknudge{margin-top:14px}
 @media(min-width:700px){.hc,.hc-next,.hc-menu{max-width:520px;margin-left:auto;margin-right:auto;width:100%}}
 body.calm #tabs{display:flex!important}body.calm #tabs a{flex:1 1 0!important;width:auto!important;max-width:none!important}body.calm #tabs .ind{display:none!important}
+.hc-menu{position:sticky;bottom:calc(var(--bot,0px) + 78px);z-index:5}.hcmbtn{color:#ff8a3d!important}
+@media(min-width:700px){.hc-menu{bottom:20px}}
 /* responsive + performance */
 .cc::after{top:0;transform:translateY(-80px);animation:sweep2 6s linear infinite;will-change:transform}
 @keyframes sweep2{to{transform:translateY(900px)}}
@@ -758,7 +760,7 @@ body.th-warm.th-sky .orb{background:radial-gradient(circle at 50% 42%,#ffffff 0,
 <div class="app">
   <header class="top">
     <div class="mark" aria-hidden="true" style="overflow:hidden;padding:0"><img src="icons/mra-192.png" alt="" width="38" height="38" style="width:100%;height:100%;display:block"></div>
-    <div class="brand">Mr Avenir<small id="sub">Your personal chief of staff · v62</small></div>
+    <div class="brand">Mr Avenir<small id="sub">Your personal chief of staff · v63</small></div>
     <div class="sync hide" id="sync"><i></i><span>On this device</span></div><a href="#settings" aria-label="Settings" style="margin-left:auto;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);color:var(--mut)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a>
   </header>
   <div id="alerts"></div>
@@ -1555,7 +1557,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-al]'
     const n=await alSchedule();if(n)render()}});
 setTimeout(()=>alSchedule().then(n=>{if(n&&S.route==='settings')render()}).catch(()=>{}),5000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')alSchedule().catch(()=>{})});
-const APP_VERSION='62';
+const APP_VERSION='63';
 document.addEventListener('change',e=>{const id=e.target.id;if(id==='s_vrate'||id==='s_vpitch'){const st=settings();put({...st,[id==='s_vrate'?'vrate':'vpitch']:e.target.value},1);render();if(tts){const n=st.name;tts.speak(`Very good${n?', '+n:''}. How does this sound?`,st.voiceName?{voice:st.voiceName}:undefined)}}});
 function applyLite(){const on=!!(typeof settings==='function'&&settings().lite);document.body.classList.toggle('lite',on);window.__lite=on;if(!on)window.__bgGo&&window.__bgGo()}
 /* ---------- standalone app: key, speech, Claude API, free local assistant ---------- */
@@ -4022,9 +4024,10 @@ function hcHome(cards){const d=new Date(),h=d.getHours(),nm=settings().name||'';
   ${cards}
   <button class="hc-next" data-dash="${n.go}"><small>${tx('NEXT UP')}</small><span class="hc-ni">${n.ic}</span><b>${n.a}</b><span>${n.b}</span></button>
   <div class="hc-sp"></div>
-  <button class="hc-menu" data-hcmenu="1">☰ ${tx('Menu')}</button>`}
-{const _hm=home;home=function(){if(!calmOn())return _hm();
+  <button class="hc-menu" id="hcmenu" data-hcmenu="1">☰ ${tx('Menu')}</button>`}
+{const _hm=home;home=function(){
   if(window.__dash==='menu')return`<div class="dash-back"><button class="btn ghost sm" data-hchome="1">‹ ${tx('Home')}</button><h1>☰ ${tx('Menu')}</h1></div>`+dashHome()+`<button class="ez-all ez-small" data-ezall="1">🔍 ${tx('Search everything I can do')}</button>`;
+  if(!calmOn())return _hm();
   if(window.__dash==='day')return _hm();
   let cards='';try{const doc=new DOMParser().parseFromString('<div id="r">'+_hm()+'</div>','text/html');cards=[...doc.getElementById('r').children].filter(c=>c.classList.contains('apcard')||c.classList.contains('bknudge')||/upd/.test(c.className)).map(c=>c.outerHTML).join('')}catch(_){}
   return hcHome(cards)}}
@@ -4037,6 +4040,8 @@ document.addEventListener('click',e=>{
   if(e.target.closest('[data-dashhome]')&&calmOn()){window.__dash='menu';go('home');render();window.scrollTo(0,0);e.stopImmediatePropagation();return}
   if(e.target.closest('[data-hcq]')){try{nextQuote();render()}catch(_){}return}},true);
 window.hcDebug=()=>({dash:window.__dash||null,next:hcNext(),menu:!!document.querySelector('[data-hcmenu]')});
+/* a Menu button in the top bar too, so it is always on screen */
+setTimeout(()=>{const a=document.querySelector('header.top a[href="#settings"]');if(a&&!document.querySelector('.hcmbtn')){const b=document.createElement('button');b.className='gsbtn hcmbtn';b.setAttribute('data-hcmenu','1');b.setAttribute('aria-label','Menu');b.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';const g=document.querySelector('[data-gsearch]')||a;g.parentNode.insertBefore(b,g);b.style.marginRight='8px'}},50);
 
 start();
 }

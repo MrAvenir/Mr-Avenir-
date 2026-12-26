@@ -1,1 +1,1 @@
-{"v": "62", "notes": ["Home is now almost empty: a greeting, a quote, your next thing and one big Menu button", "Menu opens every dashboard, and each page has a ‹ Menu button back", "The bottom bar shows only Home and Assistant"], "preview": "previews/v62-home.png"}
+{"v": "63", "notes": ["The Menu button now stays on screen at the bottom of Home, even on smaller screens", "There is also a ☰ Menu button at the top of every page"], "preview": "previews/v63-home.png"}
