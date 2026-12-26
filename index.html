@@ -600,6 +600,16 @@ body.calm #view > *{grid-column:1/-1}body.calm #view .calm-today{width:100%}
 .ez-hint{padding:14px 16px}.ez-hint b{font-size:15px}.ez-hint ol{font-size:13px;opacity:.9}
 body.calm #view > *{grid-column:1/-1 !important;width:100%}
 .ez-grid{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}
+
+body.calm #tabs [data-r="life"]{display:none!important}
+.hero2.compact{padding-top:16px;padding-bottom:16px}.hero2.compact h1,.hero2.compact .hh{font-size:26px}
+.dash-g{margin:16px 0 6px}.dash-gh{font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;margin:0 4px 8px;color:var(--c)}
+.dash-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.dash-t{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:14px;border-radius:20px;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 22%,transparent),rgba(15,30,60,.55));border:1px solid color-mix(in srgb,var(--c) 40%,transparent);color:inherit;font:inherit;text-align:left;cursor:pointer;min-height:118px}
+.dash-t:active{transform:scale(.98)}.dash-i{font-size:28px;line-height:1}.dash-b{display:flex;flex-direction:column;gap:3px;min-width:0;width:100%}.dash-b b{font-size:16px}.dash-s{font-size:13px;font-weight:600;color:var(--c);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dash-d{font-size:12px;opacity:.65;line-height:1.3}
+.dash-t.big{grid-column:1/-1;flex-direction:row;align-items:center;min-height:0;padding:18px}.dash-t.big .dash-i{font-size:38px}.dash-t.big b{font-size:20px}
+.dash-back{display:flex;align-items:center;gap:12px;margin:2px 2px 12px;grid-column:1/-1}.dash-back h1{margin:0;font-size:24px}
+.ez-small{background:transparent;border:1px solid rgba(120,180,255,.25);color:inherit;font-weight:600;margin:18px 0 10px}
+@media(min-width:700px){.dash-grid{grid-template-columns:repeat(4,1fr)}}
 /* responsive + performance */
 .cc::after{top:0;transform:translateY(-80px);animation:sweep2 6s linear infinite;will-change:transform}
 @keyframes sweep2{to{transform:translateY(900px)}}
@@ -738,7 +748,7 @@ body.th-warm.th-sky .orb{background:radial-gradient(circle at 50% 42%,#ffffff 0,
 <div class="app">
   <header class="top">
     <div class="mark" aria-hidden="true" style="overflow:hidden;padding:0"><img src="icons/mra-192.png" alt="" width="38" height="38" style="width:100%;height:100%;display:block"></div>
-    <div class="brand">Mr Avenir<small id="sub">Your personal chief of staff · v60</small></div>
+    <div class="brand">Mr Avenir<small id="sub">Your personal chief of staff · v61</small></div>
     <div class="sync hide" id="sync"><i></i><span>On this device</span></div><a href="#settings" aria-label="Settings" style="margin-left:auto;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);color:var(--mut)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a>
   </header>
   <div id="alerts"></div>
@@ -1535,7 +1545,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-al]'
     const n=await alSchedule();if(n)render()}});
 setTimeout(()=>alSchedule().then(n=>{if(n&&S.route==='settings')render()}).catch(()=>{}),5000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')alSchedule().catch(()=>{})});
-const APP_VERSION='60';
+const APP_VERSION='61';
 document.addEventListener('change',e=>{const id=e.target.id;if(id==='s_vrate'||id==='s_vpitch'){const st=settings();put({...st,[id==='s_vrate'?'vrate':'vpitch']:e.target.value},1);render();if(tts){const n=st.name;tts.speak(`Very good${n?', '+n:''}. How does this sound?`,st.voiceName?{voice:st.voiceName}:undefined)}}});
 function applyLite(){const on=!!(typeof settings==='function'&&settings().lite);document.body.classList.toggle('lite',on);window.__lite=on;if(!on)window.__bgGo&&window.__bgGo()}
 /* ---------- standalone app: key, speech, Claude API, free local assistant ---------- */
@@ -3933,7 +3943,7 @@ const EZTOP=[0,1,6,10,4,3].map(n=>EZ.flatMap(g=>g[1])[n]);
 const ezAll=()=>EZ.flatMap(g=>g[1]);
 function ezRun(label){const a=ezAll().find(x=>x[1]===label);if(!a)return;closeSheet();setTimeout(()=>{try{a[3]()}catch(_){}},60);try{const n=+(localStorage.getItem('mr-avenir.ezn')||0)+1;localStorage.setItem('mr-avenir.ezn',n)}catch(_){}}
 function ezCard(){return`<section class="card ez"><h2 style="margin:0 0 10px">${tx('What do you want to do?')}</h2><div class="ez-grid">${EZTOP.map(a=>`<button class="ez-t" data-ez="${esc(a[1])}"><span class="ez-i">${a[0]}</span><b>${esc(tx(a[1]))}</b></button>`).join('')}</div><button class="ez-all" data-ezall="1">☰ ${tx('Everything I can do')} ›</button></section>`}
-function ezHint(){if(localStorage.getItem('mr-avenir.ezhint')==='off'||+(localStorage.getItem('mr-avenir.ezn')||0)>=4)return'';return`<section class="card ez-hint"><div class="row" style="justify-content:space-between;align-items:center"><b>👋 ${tx('New here? Here’s how it works')}</b><button class="btn ghost sm" data-ezhint="off">${tx('Got it')}</button></div><ol><li>${tx('Tap a big button below for what you want to do.')}</li><li>${tx('Your day shows in the “Today” card. Tap a circle when a task is done.')}</li><li>${tx('Lost? Tap ☰ Everything I can do, or just talk to me with 🎙.')}</li></ol></section>`}
+function ezHint(){if(localStorage.getItem('mr-avenir.ezhint')==='off'||+(localStorage.getItem('mr-avenir.ezn')||0)>=4)return'';return`<section class="card ez-hint"><div class="row" style="justify-content:space-between;align-items:center"><b>👋 ${tx('New here? Here’s how it works')}</b><button class="btn ghost sm" data-ezhint="off">${tx('Got it')}</button></div><ol><li>${tx('Each tile below is a dashboard for one subject: money, gym, people…')}</li><li>${tx('Tap one to open it. Tap ‹ Dashboards to come back here.')}</li><li>${tx('Start with 📋 My Day to see what’s on today.')}</li></ol></section>`}
 function ezSheet(){openSheet(`<h2>${tx('Everything I can do')}</h2><input class="f" id="ezq" placeholder="${tx('Type what you want, e.g. bill, gym, birthday')}" autocomplete="off"><div id="ezlist">${ezList('')}</div>`);setTimeout(()=>$('ezq')&&$('ezq').focus(),80)}
 function ezList(q){q=(q||'').toLowerCase().trim();const out=EZ.map(([g,l])=>{const m=l.filter(a=>!q||(a[1]+' '+a[2]+' '+tx(a[1])).toLowerCase().includes(q));return m.length?`<div class="meta ez-g">${tx(g)}</div>`+m.map(a=>`<button class="ez-row" data-ez="${esc(a[1])}"><span class="ez-i">${a[0]}</span><span class="ez-b"><b>${esc(tx(a[1]))}</b><span class="meta">${esc(tx(a[2]))}</span></span><span class="ct-a">›</span></button>`).join(''):''}).join('');return out||`<p class="meta">${tx('Nothing found. Try another word, or ask me with 🎙.')}</p>`}
 document.addEventListener('input',e=>{if(e.target.id==='ezq')$('ezlist').innerHTML=ezList(e.target.value)});
@@ -3944,6 +3954,49 @@ document.addEventListener('click',e=>{let b;if(b=e.target.closest('[data-ez]')){
 const LDESC={money:'Bills, spending, budget',trade:'Watchlist and trade journal',health:'Water, sleep, steps, weight',gym:'Your gym, workouts and sets',food:'Meals and shopping list',people:'Contacts and birthdays',home:'Chores and house tasks',travel:'Trips and packing',learn:'Skills to learn and practice',design:'Projects, colors, fonts',social:'Your social accounts',foot:'Real Madrid, Ronaldo, scores'};
 {const _lh2=lifeHub;lifeHub=function(){let h=_lh2();try{h=h.replace(/data-lifego="([a-z]+)"><span class="lic">([\s\S]*?)<\/span><b>([\s\S]*?)<\/b>/g,(m,k,ic,nm)=>LDESC[k]?`data-lifego="${k}"><span class="lic">${ic}</span><b>${nm}</b><span class="ldesc">${esc(tx(LDESC[k]))}</span>`:m)}catch(_){}return h}}
 window.ezDebug=()=>({n:ezAll().length,acts:ezAll().map(a=>a[1])});
+/* ---------- Dashboards: one per subject. Home is a simple screen of dashboard tiles ---------- */
+const DASH=[
+ ['Daily life','#ff8a3d',[['day','📋','My Day','Today’s tasks, events and plan'],['tasks','✅','Tasks','Everything you need to do'],['cal','📅','Calendar','Appointments, events, dates'],['plan','🎯','Objectives','3 goals a day and your week']]],
+ ['Money','#3aa0ff',[['money','💰','Money and bills','Bills left to pay, spending'],['trade','📈','Trading','Watchlist and trade journal']]],
+ ['Body','#2ec4a0',[['gym','🏋️','Gym','Your gym, workouts and sets'],['health','❤️','Health','Water, sleep, steps, weight'],['food','🥗','Food','Meals and shopping list']]],
+ ['People and home','#c77dff',[['people','👥','People','Contacts, birthdays, messages'],['house','🧹','House','Chores and house tasks'],['travel','✈️','Travel','Trips and packing']]],
+ ['Grow','#ffc145',[['goals','🏆','Goals','Big goals with steps'],['habits','🔁','Habits','Things you do every day'],['learn','🎓','Learning','Skills and practice'],['notes','📝','Notes','Ideas and lists'],['journal','📔','Journal','Write about your day']]],
+ ['Fun and media','#ff5d8f',[['foot','⚽','Football','Real Madrid, Ronaldo, scores'],['social','📱','Social media','Your accounts and posts'],['design','🎨','Design','Projects, colors, fonts']]],
+ ['Mr Avenir','#8aa4ff',[['talk','🎙','Talk to Mr Avenir','Ask or tell me anything'],['settings','⚙️','Settings','Language, look, backup']]]];
+const DGO={day:()=>{window.__dash='day';go('home');render()},tasks:()=>go('tasks','planner'),cal:()=>go('tasks','calendar'),plan:()=>go('plan'),money:()=>go('life','money'),trade:()=>go('life','trade'),gym:()=>go('life','gym'),health:()=>go('life','health'),food:()=>go('life','food'),people:()=>go('life','people'),house:()=>go('life','home'),travel:()=>go('life','travel'),goals:()=>go('goals','goals'),habits:()=>go('goals','habits'),learn:()=>go('life','learn'),notes:()=>go('notes','notes'),journal:()=>go('notes','journal'),foot:()=>go('life','foot'),social:()=>go('life','social'),design:()=>go('life','design'),talk:()=>showHud(),settings:()=>go('settings')};
+function dStat(k){const t=today();try{switch(k){
+ case'day':{const n=openTasks().filter(x=>!x.due||x.due<=t).length,e=list('event').filter(x=>x.date===t).length;return n+e?`${n} ${tx(n===1?'task':'tasks')} · ${e} ${tx(e===1?'event':'events')}`:tx('All clear today')}
+ case'tasks':{const n=openTasks().length;return n?n+' '+tx('to do'):tx('Nothing to do')}
+ case'cal':{const e=list('event').filter(x=>x.date>=t).sort((a,b)=>(a.date+(a.time||'')).localeCompare(b.date+(b.time||'')))[0];return e?esc(e.title)+' · '+(e.date===t?tx('today'):fmtDay(e.date)):tx('No upcoming events')}
+ case'plan':{const p=planOf(t);return p&&p.objs&&p.objs.length?`${p.objs.filter(o=>o.done===true).length}/${p.objs.length} ${tx('done today')}`:tx('Not set today')}
+ case'house':return lifeStat('home');
+ case'goals':{const n=list('goal').filter(g=>!g.done).length;return n?n+' '+tx('active'):tx('Set your first goal')}
+ case'habits':{const h=list('habit');return h.length?h.length+' '+tx('habits'):tx('Start a habit')}
+ case'notes':{const n=list('note').length;return n?n+' '+tx('notes'):tx('Write your first note')}
+ case'journal':{const n=list('journal').length;return n?n+' '+tx('entries'):tx('Start writing')}
+ case'talk':return tx('Voice or text');case'settings':return tx('Your preferences');
+ default:return lifeStat(k)||''}}catch(_){return''}}
+function dashHome(){return`<div class="dash">${DASH.map(([g,col,items])=>`<div class="dash-g"><div class="dash-gh" style="--c:${col}">${tx(g)}</div><div class="dash-grid">${items.map(([k,ic,nm,ds])=>`<button class="dash-t${k==='day'?' big':''}" style="--c:${col}" data-dash="${k}"><span class="dash-i">${ic}</span><span class="dash-b"><b>${esc(tx(nm))}</b><span class="dash-s">${dStat(k)}</span><span class="dash-d">${esc(tx(ds))}</span></span></button>`).join('')}</div></div>`).join('')}</div>`}
+function dashBack(title,icon){return`<div class="dash-back"><button class="btn ghost sm" data-dashhome="1">‹ ${tx('Dashboards')}</button>${title?`<h1>${icon||''} ${esc(tx(title))}</h1>`:''}</div>`}
+{const _hd=home;home=function(){if(!calmOn())return _hd();const h=_hd();
+  if(window.__dash==='day'){return dashBack('My Day','📋')+calmToday()+`<button class="calm-more" data-dash="plan">🎯 ${tx('Open my objectives')} ›</button>`}
+  try{const doc=new DOMParser().parseFromString('<div id="r">'+h+'</div>','text/html'),r=doc.getElementById('r');const keep=[...r.children].filter(c=>c.classList.contains('bknudge')||c.classList.contains('apcard')||c.classList.contains('ez-hint')).map(c=>c.outerHTML);
+   const hero=r.querySelector('.hero2');if(hero){hero.classList.add('compact');const q=hero.querySelector('.qt,.quote,i');}
+   return(hero?hero.outerHTML:'')+keep.join('')+dashHome()+`<button class="ez-all ez-small" data-ezall="1">🔍 ${tx('Can’t find something? Search everything I can do')}</button>`}catch(_){return h}}}
+document.addEventListener('click',e=>{let b;
+  if(b=e.target.closest('[data-dash]')){const k=b.dataset.dash;if(k!=='day')window.__dash=null;closeSheet&&$('scrim').classList.contains('open')&&closeSheet();(DGO[k]||(()=>{}))();window.scrollTo(0,0);return}
+  if(e.target.closest('[data-dashhome]')){window.__dash=null;go('home');render();window.scrollTo(0,0);return}
+  const tab=e.target.closest('#tabs a');if(tab&&tab.dataset.r==='home'){window.__dash=null}},true);
+/* every subject page gets a clear way back to the dashboards */
+{const _lv=lifeView;lifeView=function(){let h=_lv();if(!calmOn())return h;return h.replace('<button class="btn ghost sm" data-lifego="hub">‹ Life</button>',`<button class="btn ghost sm" data-dashhome="1">‹ ${tx('Dashboards')}</button>`)}}
+for(const [fn,tt,ic] of [['tasksView','Tasks','✅'],['goalsView','Goals','🏆'],['notesView','Notes','📝'],['planView','Objectives','🎯']]){}
+{const _t=tasksView;tasksView=function(){const h=_t();if(!calmOn())return h;const s=S.seg.tasks;return dashBack(s==='calendar'?'Calendar':s==='projects'?'Projects':'Tasks',s==='calendar'?'📅':'✅')+h}}
+{const _g=goalsView;goalsView=function(){const h=_g();if(!calmOn())return h;return dashBack(S.seg.goals==='habits'?'Habits':'Goals',S.seg.goals==='habits'?'🔁':'🏆')+h}}
+{const _n=notesView;notesView=function(){const h=_n();if(!calmOn())return h;return dashBack(S.seg.notes==='journal'?'Journal':'Notes',S.seg.notes==='journal'?'📔':'📝')+h}}
+{const _p=planView;planView=function(){const h=_p();if(!calmOn())return h;return dashBack('')+h}}
+{const _s=settingsView;settingsView=function(){const h=_s();if(!calmOn())return h;return dashBack('')+h}}
+window.dashDebug=()=>({dash:window.__dash||null,route:S.route,keys:DASH.flatMap(g=>g[2].map(x=>x[0]))});
+{const _mi=moveInd;moveInd=function(){_mi();try{if(calmOn()&&['life','goals','notes','settings'].includes(S.route)){ind.style.transform='translateX(0%)';ind.style.opacity=1;document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.r==='home'))}}catch(_){}}}
 
 start();
 }
