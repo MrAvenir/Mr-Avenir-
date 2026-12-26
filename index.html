@@ -581,6 +581,15 @@ body.lite .orb::before{animation:none}
 .gwk-hol{margin-top:10px;display:flex;flex-wrap:wrap;gap:4px}.pill.ok{background:rgba(80,200,140,.16);padding:8px 12px;border-radius:999px;font-size:13px}.chip.on{background:#ff8a3d;color:#fff;border-color:#ff8a3d}
 .gsdaybtn{min-width:120px;justify-content:flex-start}
 @media(min-width:900px){.gwk-f{font-size:28px}.gdot{width:34px;height:34px}}
+
+body.calm #tabs [data-r="goals"],body.calm #tabs [data-r="notes"]{display:none!important}
+.calm-today h2{font-size:20px}.ct-list{display:flex;flex-direction:column;gap:6px;margin-top:10px}.ct-row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:10px 12px;border-radius:14px;background:rgba(120,180,255,.06);border:0;color:inherit;font:inherit;cursor:pointer}
+.ct-i{font-size:18px;width:26px;text-align:center}.ct-b{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}.ct-b .meta{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ct-a{opacity:.5;font-size:20px}.ct-tasks{margin-top:8px}
+.calm-more{display:block;margin:6px auto 18px;background:transparent;border:1px solid rgba(120,180,255,.22);color:inherit;border-radius:999px;padding:10px 18px;font:600 14px inherit;cursor:pointer}
+.calm-extra{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}.calm-x{display:flex;align-items:center;gap:10px;justify-content:center;padding:14px;border-radius:16px;background:rgba(120,180,255,.08);border:1px solid rgba(120,180,255,.18);color:inherit;font:600 15px inherit;cursor:pointer}.calm-x span{font-size:20px}
+body.calm .hero2{box-shadow:none}body.calm .card{box-shadow:none}
+@media(min-width:900px){body.calm #view{max-width:820px;margin-left:auto;margin-right:auto}}
+body.calm #view > *{grid-column:1/-1}body.calm #view .calm-today{width:100%}
 /* responsive + performance */
 .cc::after{top:0;transform:translateY(-80px);animation:sweep2 6s linear infinite;will-change:transform}
 @keyframes sweep2{to{transform:translateY(900px)}}
@@ -719,7 +728,7 @@ body.th-warm.th-sky .orb{background:radial-gradient(circle at 50% 42%,#ffffff 0,
 <div class="app">
   <header class="top">
     <div class="mark" aria-hidden="true" style="overflow:hidden;padding:0"><img src="icons/mra-192.png" alt="" width="38" height="38" style="width:100%;height:100%;display:block"></div>
-    <div class="brand">Mr Avenir<small id="sub">Your personal chief of staff · v58</small></div>
+    <div class="brand">Mr Avenir<small id="sub">Your personal chief of staff · v59</small></div>
     <div class="sync hide" id="sync"><i></i><span>On this device</span></div><a href="#settings" aria-label="Settings" style="margin-left:auto;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);color:var(--mut)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a>
   </header>
   <div id="alerts"></div>
@@ -1050,7 +1059,7 @@ function settingsView(){
     <div class="row wrap" style="gap:8px;margin-top:10px"><button class="btn ghost sm" id="exp">Copy backup</button><button class="btn ghost sm" id="imp">Restore backup</button><button class="btn danger sm" id="wipe">Erase everything</button></div>
     <p class="mut small">Copy backup copies everything as text, if you prefer pasting it into Notes.</p>
   </section>
-  ${typeof installCard==="function"?installCard(true):""}${typeof devicesCard==="function"?devicesCard():""}<section class="card"><div id="apset">${typeof apPanelHtml==="function"?apPanelHtml():""}</div></section><section class="card"><h2>Look</h2><p class="meta" style="margin:0 0 10px">Choose how Mr Avenir looks.</p><div class="row" style="gap:8px"><button class="btn ${(settings().theme||'sky')==='sky'?'':'ghost'} grow" data-theme="sky">🌊 Sky</button><button class="btn ${settings().theme==='warm'?'':'ghost'} grow" data-theme="warm">☕ Warm</button><button class="btn ${settings().theme==='future'?'':'ghost'} grow" data-theme="future">🛰 Future</button></div></section><section class="card"><h2>Install on iPhone</h2><p class="meta" style="margin:0 0 6px">App version ${APP_VERSION} · new logo, gym board, messages</p><p class="mut small" style="margin:0">${standalone?'Mr Avenir is installed. It opens full screen from your Home Screen and works offline.':'In <b>Safari</b>, tap the Share button, then <b>Add to Home Screen</b>, then <b>Add</b>. Mr Avenir then opens full screen like a normal app and works offline.'}</p></section>`}
+  ${typeof installCard==="function"?installCard(true):""}${typeof devicesCard==="function"?devicesCard():""}<section class="card"><div id="apset">${typeof apPanelHtml==="function"?apPanelHtml():""}</div></section><section class="card"><h2>Look</h2><p class="meta" style="margin:0 0 10px">Choose how Mr Avenir looks.</p><div class="row" style="gap:8px"><button class="btn ${(settings().theme||'sky')==='sky'?'':'ghost'} grow" data-theme="sky">🌊 Sky</button><button class="btn ${settings().theme==='warm'?'':'ghost'} grow" data-theme="warm">☕ Warm</button><button class="btn ${settings().theme==='future'?'':'ghost'} grow" data-theme="future">🛰 Future</button></div><p class="meta" style="margin:12px 0 6px">Home layout</p><div class="row" style="gap:8px"><button class="btn ${settings().calm!==false?'':'ghost'} grow" data-calmset="1">😌 Calm</button><button class="btn ${settings().calm===false?'':'ghost'} grow" data-calmset="0">🧩 Full dashboard</button></div></section><section class="card"><h2>Install on iPhone</h2><p class="meta" style="margin:0 0 6px">App version ${APP_VERSION} · new logo, gym board, messages</p><p class="mut small" style="margin:0">${standalone?'Mr Avenir is installed. It opens full screen from your Home Screen and works offline.':'In <b>Safari</b>, tap the Share button, then <b>Add to Home Screen</b>, then <b>Add</b>. Mr Avenir then opens full screen like a normal app and works offline.'}</p></section>`}
 
 /* ---------- assistant ---------- */
 let sample=null,tts=null,dict=null,busy=false,ctl=null;
@@ -1516,7 +1525,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-al]'
     const n=await alSchedule();if(n)render()}});
 setTimeout(()=>alSchedule().then(n=>{if(n&&S.route==='settings')render()}).catch(()=>{}),5000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')alSchedule().catch(()=>{})});
-const APP_VERSION='58';
+const APP_VERSION='59';
 document.addEventListener('change',e=>{const id=e.target.id;if(id==='s_vrate'||id==='s_vpitch'){const st=settings();put({...st,[id==='s_vrate'?'vrate':'vpitch']:e.target.value},1);render();if(tts){const n=st.name;tts.speak(`Very good${n?', '+n:''}. How does this sound?`,st.voiceName?{voice:st.voiceName}:undefined)}}});
 function applyLite(){const on=!!(typeof settings==='function'&&settings().lite);document.body.classList.toggle('lite',on);window.__lite=on;if(!on)window.__bgGo&&window.__bgGo()}
 /* ---------- standalone app: key, speech, Claude API, free local assistant ---------- */
@@ -3872,6 +3881,36 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-gset]');if
   if(!list('visit').some(x=>x.date===t)&&got===1)try{gymCheckin()}catch(_){}
   render();if(got===tot&&tot){toast('💪 '+tx('Workout complete! Great job.'));try{if(tts&&settings().voice)tts.speak(tx('Workout complete. Great job.'),vopt()).catch(()=>{})}catch(_){}}});
 window.gymDebug3=()=>({sets:gsetsGet(today()),visit:list('visit').length});
+/* ---------- Calm Home: only today's essentials; everything else one tap away ---------- */
+const calmOn=()=>settings().calm!==false;
+const homeFull=()=>localStorage.getItem('mr-avenir.homefull')==='1';
+function calmToday(){const t=today(),rows=[];
+  try{const pl=planOf(t);if(!pl||!pl.objs||!pl.objs.length)rows.push(`<button class="ct-row" data-calmgo="plan"><span class="ct-i">🎯</span><span class="ct-b"><b>${tx('Set today’s 3 objectives')}</b><span class="meta">${tx('Takes 30 seconds')}</span></span><span class="ct-a">›</span></button>`);else{const d=pl.objs.filter(o=>o.done===true).length;rows.push(`<button class="ct-row" data-calmgo="plan"><span class="ct-i">🎯</span><span class="ct-b"><b>${tx('Objectives')} ${d}/${pl.objs.length}</b><span class="meta">${pl.objs.map(o=>esc(o.t)).join(' · ')}</span></span><span class="ct-a">›</span></button>`)}}catch(_){}
+  try{list('event').filter(e=>e.date===t).sort((a,b)=>(a.time||'').localeCompare(b.time||'')).slice(0,3).forEach(e=>rows.push(`<div class="ct-row"><span class="ct-i">📅</span><span class="ct-b"><b>${esc(e.title)}</b><span class="meta">${e.time?fmtTime(e.time):tx('Today')}</span></span></div>`))}catch(_){}
+  try{const p=gymPlanFor(t);if(!p.rest&&p.open&&p.hm){const sc=gsch();rows.push(`<button class="ct-row" data-calmgo="gym"><span class="ct-i">🏋️</span><span class="ct-b"><b>${esc(p.focus)} ${tx('day')} · ${fmtTime(p.hm)}</b><span class="meta">${sc.home?tx('Home workout'):esc(sc.name||tx('Gym'))}</span></span><span class="ct-a">›</span></button>`)}}catch(_){}
+  try{const bs=list('bill').map(b=>{const o=billOcc(b)[0];return o?{b,due:o.due}:null}).filter(x=>x&&daysTo(x.due)<=5).sort((a,c)=>a.due.localeCompare(c.due)).slice(0,2);bs.forEach(x=>rows.push(`<button class="ct-row" data-calmgo="money"><span class="ct-i">💳</span><span class="ct-b"><b>${esc(x.b.title)} · ${money(x.b.amount)}</b><span class="meta">${daysTo(x.due)<=0?tx('Due today'):tx('Due')+' '+fmtDay(x.due)}</span></span><span class="ct-a">›</span></button>`))}catch(_){}
+  let tasks=[];try{tasks=openTasks().filter(x=>!x.due||x.due<=t).sort((a,b)=>(a.due||'9').localeCompare(b.due||'9')).slice(0,5)}catch(_){}
+  const n=openTasks().length;
+  return`<section class="card calm-today"><div class="row" style="justify-content:space-between;align-items:baseline"><h2 style="margin:0">${tx('Today')}</h2><span class="meta">${n?n+' '+tx(n===1?'task':'tasks'):tx('All clear')}</span></div>
+   <div class="ct-list">${rows.join('')}</div>
+   ${tasks.length?`<div class="ct-tasks">${tasks.map(x=>{try{return taskRow(x)}catch(_){return''}}).join('')}</div>`:`<p class="meta" style="margin:10px 0 4px">${tx('Nothing due. Enjoy the calm, or add something below.')}</p>`}
+   <div class="row" style="gap:8px;margin-top:10px"><input class="f grow" id="calmadd" placeholder="${tx('Add a task…')}"><button class="btn" data-calmadd="1">${tx('Add')}</button></div></section>`}
+{const _hc=home;home=function(){const h=_hc();if(!calmOn())return h;try{const doc=new DOMParser().parseFromString('<div id="r">'+h+'</div>','text/html'),r=doc.getElementById('r');const keep=[],rest=[];
+  [...r.children].forEach(c=>{const cl=c.classList;if(cl.contains('hero2')||cl.contains('dock'))keep.push(c);else if(cl.contains('instcard'))return;else if(cl.contains('bknudge')||cl.contains('apcard'))keep.push(c);else rest.push(c)});
+  const dock=keep.find(c=>c.classList.contains('dock'));if(dock)[...dock.children].forEach(b=>{if(/water|spend/.test(b.dataset.dock||''))b.remove()});
+  const top=keep.map(c=>c.outerHTML).join('')+calmToday();const full=homeFull();
+  return top+`<button class="calm-more" data-calmfull="1">${full?'▴ '+tx('Show less'):'▾ '+tx('Show everything')+' <span class="meta">('+tx('money, health, habits, news and more')+')</span>'}</button>`+(full?`<div class="calm-rest">${rest.map(c=>c.outerHTML).join('')}</div>`:'')}catch(_){return h}}}
+document.addEventListener('click',e=>{let b;
+  if(e.target.closest('[data-calmfull]')){document.activeElement&&document.activeElement.blur();localStorage.setItem('mr-avenir.homefull',homeFull()?'0':'1');render();return}
+  if(b=e.target.closest('[data-calmgo]')){const g=b.dataset.calmgo;if(g==='gym')go('life','gym');else if(g==='money')go('life','money');else go(g);return}
+  if(e.target.closest('[data-calmadd]')){const i=$('calmadd'),v=(i.value||'').trim();if(!v)return;put({id:uid('t'),kind:'task',title:v,due:today(),priority:'med',done:false},1);i.value='';i.blur();render();toast('✓ '+tx('Added'));return}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='calmadd'){e.preventDefault();document.querySelector('[data-calmadd]').click()}});
+/* fewer tabs: Goals and Notes live in Life (and search) */
+function calmApply(){document.body.classList.toggle('calm',calmOn())}
+setTimeout(calmApply,0);setInterval(calmApply,3000);
+{const _lh=lifeHub;lifeHub=function(){const h=_lh();if(!calmOn())return h;return`<div class="calm-extra"><button class="calm-x" data-calmgo="goals"><span>🎯</span><b>${tx('Goals')}</b></button><button class="calm-x" data-calmgo="notes"><span>📝</span><b>${tx('Notes')}</b></button><button class="calm-x" data-calmgo="plan"><span>📋</span><b>${tx('Plan')}</b></button></div>`+h}}
+window.calmDebug=()=>({calm:calmOn(),full:homeFull()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-calmset]');if(!b)return;put({...settings(),calm:b.dataset.calmset==='1'},1);calmApply();render()});
 
 start();
 }
