@@ -566,7 +566,7 @@ body.lite .orb::before{animation:none}
 .apcard .kv{gap:10px}.apcard .kv>span:first-child{flex:1;min-width:0}.apcard .btn,.aprow .btn{white-space:nowrap;flex:none}
 .gdays{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:10px 0 4px;text-align:center}.gdays div{padding:6px 2px;border-radius:10px;background:rgba(120,180,255,.08);font-size:11px;display:flex;flex-direction:column;gap:2px}.gdays div.on{background:rgba(255,138,61,.18)}.gdays b{font-size:11px}
 .gstimes{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}.gstimes label{display:flex;align-items:center;gap:8px}.gstimes span{width:34px;font-weight:600}
-.gsres{display:flex;flex-direction:column;gap:2px;margin-top:4px;max-height:220px;overflow:auto}.gsopt{text-align:left;background:rgba(120,180,255,.08);border:0;color:inherit;padding:9px 10px;border-radius:10px;font:inherit;cursor:pointer}
+.gymres{display:flex;flex-direction:column;gap:2px;margin-top:4px;max-height:220px;overflow:auto}.gsopt{text-align:left;background:rgba(120,180,255,.08);border:0;color:inherit;padding:9px 10px;border-radius:10px;font:inherit;cursor:pointer}
 .bad{color:#ff9b7a}
 .gstimes{grid-template-columns:1fr}.gsrow{display:grid;grid-template-columns:34px 1fr auto;gap:8px;align-items:center}.gsrow span{font-weight:600}
 .exhead,.exrow{display:grid;grid-template-columns:1fr 54px 10px 62px 38px;gap:6px;align-items:center}.exhead{font-size:11px;opacity:.7;margin:6px 0 2px}.exrow{margin-bottom:6px}.exrow input{padding:8px;min-width:0}
@@ -590,6 +590,16 @@ body.calm #tabs [data-r="goals"],body.calm #tabs [data-r="notes"]{display:none!i
 body.calm .hero2{box-shadow:none}body.calm .card{box-shadow:none}
 @media(min-width:900px){body.calm #view{max-width:820px;margin-left:auto;margin-right:auto}}
 body.calm #view > *{grid-column:1/-1}body.calm #view .calm-today{width:100%}
+
+.ez-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.ez-t{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:96px;padding:12px 8px;border-radius:18px;background:rgba(120,180,255,.08);border:1px solid rgba(120,180,255,.18);color:inherit;font:inherit;cursor:pointer;text-align:center}.ez-t:active{transform:scale(.97)}
+.ez-t .ez-i{font-size:28px}.ez-t b{font-size:13.5px;line-height:1.25}.ez-all{display:block;width:100%;margin-top:10px;padding:13px;border-radius:14px;background:#ff8a3d;border:0;color:#fff;font:700 15px inherit;cursor:pointer}
+.ez-row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:11px 10px;border-radius:14px;background:transparent;border:0;border-bottom:1px solid rgba(120,180,255,.1);color:inherit;font:inherit;cursor:pointer}.ez-row:hover{background:rgba(120,180,255,.08)}.ez-row .ez-i{font-size:22px;width:30px;text-align:center}.ez-b{display:flex;flex-direction:column;gap:2px;flex:1}.ez-g{margin:14px 4px 4px;text-transform:uppercase;letter-spacing:.08em;font-weight:600}
+.ez-hint{background:rgba(255,138,61,.12);border-color:rgba(255,138,61,.35)}.ez-hint ol{margin:8px 0 0 18px;padding:0;display:flex;flex-direction:column;gap:4px;font-size:14px}
+.ldesc{font-size:11.5px;opacity:.75;line-height:1.3}
+@media(min-width:700px){.ez-grid{grid-template-columns:repeat(6,1fr)}}
+.ez-hint{padding:14px 16px}.ez-hint b{font-size:15px}.ez-hint ol{font-size:13px;opacity:.9}
+body.calm #view > *{grid-column:1/-1 !important;width:100%}
+.ez-grid{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}
 /* responsive + performance */
 .cc::after{top:0;transform:translateY(-80px);animation:sweep2 6s linear infinite;will-change:transform}
 @keyframes sweep2{to{transform:translateY(900px)}}
@@ -728,7 +738,7 @@ body.th-warm.th-sky .orb{background:radial-gradient(circle at 50% 42%,#ffffff 0,
 <div class="app">
   <header class="top">
     <div class="mark" aria-hidden="true" style="overflow:hidden;padding:0"><img src="icons/mra-192.png" alt="" width="38" height="38" style="width:100%;height:100%;display:block"></div>
-    <div class="brand">Mr Avenir<small id="sub">Your personal chief of staff · v59</small></div>
+    <div class="brand">Mr Avenir<small id="sub">Your personal chief of staff · v60</small></div>
     <div class="sync hide" id="sync"><i></i><span>On this device</span></div><a href="#settings" aria-label="Settings" style="margin-left:auto;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);color:var(--mut)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a>
   </header>
   <div id="alerts"></div>
@@ -1525,7 +1535,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-al]'
     const n=await alSchedule();if(n)render()}});
 setTimeout(()=>alSchedule().then(n=>{if(n&&S.route==='settings')render()}).catch(()=>{}),5000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')alSchedule().catch(()=>{})});
-const APP_VERSION='59';
+const APP_VERSION='60';
 document.addEventListener('change',e=>{const id=e.target.id;if(id==='s_vrate'||id==='s_vpitch'){const st=settings();put({...st,[id==='s_vrate'?'vrate':'vpitch']:e.target.value},1);render();if(tts){const n=st.name;tts.speak(`Very good${n?', '+n:''}. How does this sound?`,st.voiceName?{voice:st.voiceName}:undefined)}}});
 function applyLite(){const on=!!(typeof settings==='function'&&settings().lite);document.body.classList.toggle('lite',on);window.__lite=on;if(!on)window.__bgGo&&window.__bgGo()}
 /* ---------- standalone app: key, speech, Claude API, free local assistant ---------- */
@@ -3784,7 +3794,7 @@ function gymSchedSheet(){const sc=gsch();const tm=v=>`<input class="f" type="tim
   openSheet(`<h2>${tx('My gym and schedule')}</h2>
   <label class="l">${tx('Where do you work out?')}</label>
   <div class="row wrap" style="gap:8px;margin-bottom:8px"><button class="btn sm ${sc.home?'':'ghost'}" data-gshome="1">🏠 ${tx('Home workout')}</button><button class="btn sm ghost" data-gsnear="1">📍 ${tx('Gyms near me')}</button></div>
-  <input class="f" id="gsq" placeholder="${tx('Start typing your gym name')}" value="${sc.home?'':esc(sc.name)}" autocomplete="off"><div id="gsres" class="gsres"></div>
+  <input class="f" id="gymq" placeholder="${tx('Start typing your gym name')}" value="${sc.home?'':esc(sc.name)}" autocomplete="off"><div id="gymres" class="gymres"></div>
   <label class="l" style="margin-top:12px">${tx('Workout time each day (leave empty for rest days)')}</label>
   <div class="gstimes">${WDAYS.map((w,i)=>`<div class="gsrow"><span>${tx(w).slice(0,3)}</span><input class="f" type="time" data-gsday="${i}" value="${esc(sc.days[i])}"><button class="btn ghost sm gsdaybtn" data-gsex="${i}">${esc(gymWeek()[i])} · 💪 ${sc.ex[i].length||'+'}</button></div>`).join('')}</div>
   <div class="row wrap" style="gap:6px;margin:6px 0 10px"><button class="btn ghost sm" data-gsall="06:00">${tx('Mornings')}</button><button class="btn ghost sm" data-gsall="12:00">${tx('Noon')}</button><button class="btn ghost sm" data-gsall="18:00">${tx('Evenings')}</button><button class="btn ghost sm" data-gsall="20:00">${tx('Nights')}</button></div>
@@ -3794,30 +3804,30 @@ function gymSchedSheet(){const sc=gsch();const tm=v=>`<input class="f" type="tim
   <div class="row" style="gap:8px;margin-top:12px"><button class="btn" data-gssave="1">${tx('Save')}</button><button class="btn ghost" data-gsclose="1">${tx('Cancel')}</button></div>`);
   window.__gsHome=sc.home}
 let gsT=0,gsSeq=0;
-function gsSearch(q){const el=$('gsres');if(!el)return;q=(q||'').trim();const lq=q.toLowerCase();
+function gsSearch(q){const el=$('gymres');if(!el)return;q=(q||'').trim();const lq=q.toLowerCase();
   const ch=GALL.filter(n=>!lq||lq.split(/\s+/).every(w=>n.toLowerCase().includes(w))).slice(0,lq?40:400);
   el.innerHTML=(lq?'':`<div class="meta" style="margin:4px 0">${GALL.length} ${tx('US gyms and chains')} · ${tx('type to search every gym in the US')}</div>`)+ch.map(n=>`<button class="gsopt" data-gspick="${esc(n)}">🏋️ ${esc(n)}</button>`).join('')+(q?`<button class="gsopt" data-gspick="${esc(q)}">✎ ${tx('Use')} “${esc(q)}”</button>`:'');
-  clearTimeout(gsT);if(q.length<3||!navigator.onLine)return;const my=++gsSeq;gsT=setTimeout(()=>{const show=add=>{if(my!==gsSeq||!$('gsres')||!add.length)return;const seen=new Set();add=add.filter(x=>{const k=x.n+x.addr;if(seen.has(k))return false;seen.add(k);return true});$('gsres').insertAdjacentHTML('beforeend',`<div class="meta" style="margin:6px 0 2px">${tx('Gyms in the US')}</div>`+add.map(x=>`<button class="gsopt" data-gspick="${esc(x.n)}" data-gsaddr="${esc(x.addr)}">📍 ${esc(x.n)}<span class="meta"> · ${esc(x.addr)}</span></button>`).join(''))};
-    fetch('https://photon.komoot.io/api/?limit=15&osm_tag=leisure:fitness_centre&bbox=-171,18,-66,72&q='+encodeURIComponent(q)).then(r=>r.json()).then(j=>{const add=(j.features||[]).map(f=>f.properties||{}).filter(x=>x.name&&(!x.countrycode||x.countrycode==='US')).map(x=>({n:x.name,addr:[x.street&&((x.housenumber?x.housenumber+' ':'')+x.street),x.city,x.state].filter(Boolean).join(', ')}));if(add.length)show(add);else throw 0}).catch(()=>fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&countrycodes=us&limit=8&q='+encodeURIComponent(q+' gym')).then(r=>r.json()).then(a=>{if(my!==gsSeq||!$('gsres'))return;const add=(a||[]).filter(x=>x.name).map(x=>{const parts=(x.display_name||'').split(', ');return{n:x.name,addr:parts.slice(1,4).join(', ')}});
+  clearTimeout(gsT);if(q.length<3||!navigator.onLine)return;const my=++gsSeq;gsT=setTimeout(()=>{const show=add=>{if(my!==gsSeq||!$('gymres')||!add.length)return;const seen=new Set();add=add.filter(x=>{const k=x.n+x.addr;if(seen.has(k))return false;seen.add(k);return true});$('gymres').insertAdjacentHTML('beforeend',`<div class="meta" style="margin:6px 0 2px">${tx('Gyms in the US')}</div>`+add.map(x=>`<button class="gsopt" data-gspick="${esc(x.n)}" data-gsaddr="${esc(x.addr)}">📍 ${esc(x.n)}<span class="meta"> · ${esc(x.addr)}</span></button>`).join(''))};
+    fetch('https://photon.komoot.io/api/?limit=15&osm_tag=leisure:fitness_centre&bbox=-171,18,-66,72&q='+encodeURIComponent(q)).then(r=>r.json()).then(j=>{const add=(j.features||[]).map(f=>f.properties||{}).filter(x=>x.name&&(!x.countrycode||x.countrycode==='US')).map(x=>({n:x.name,addr:[x.street&&((x.housenumber?x.housenumber+' ':'')+x.street),x.city,x.state].filter(Boolean).join(', ')}));if(add.length)show(add);else throw 0}).catch(()=>fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&countrycodes=us&limit=8&q='+encodeURIComponent(q+' gym')).then(r=>r.json()).then(a=>{if(my!==gsSeq||!$('gymres'))return;const add=(a||[]).filter(x=>x.name).map(x=>{const parts=(x.display_name||'').split(', ');return{n:x.name,addr:parts.slice(1,4).join(', ')}});
     show(add)}).catch(()=>{}))},600)}
 function gsNear(){if(!navigator.geolocation){toast(tx('Location is not available on this device.'));return}toast(tx('Finding gyms near you…'));
   navigator.geolocation.getCurrentPosition(pos=>{const{latitude:la,longitude:lo}=pos.coords;const q=`[out:json][timeout:15];(node["leisure"="fitness_centre"](around:8000,${la},${lo});way["leisure"="fitness_centre"](around:8000,${la},${lo}););out center 40;`;
-    fetch('https://overpass-api.de/api/interpreter',{method:'POST',body:'data='+encodeURIComponent(q)}).then(r=>r.json()).then(j=>{const el=$('gsres');if(!el)return;const d=(a,b)=>Math.hypot(a-la,(b-lo)*Math.cos(la*Math.PI/180))*111;
+    fetch('https://overpass-api.de/api/interpreter',{method:'POST',body:'data='+encodeURIComponent(q)}).then(r=>r.json()).then(j=>{const el=$('gymres');if(!el)return;const d=(a,b)=>Math.hypot(a-la,(b-lo)*Math.cos(la*Math.PI/180))*111;
       const xs=(j.elements||[]).filter(e=>e.tags&&e.tags.name).map(e=>{const y=e.lat||e.center&&e.center.lat,x=e.lon||e.center&&e.center.lon;return{n:e.tags.name,addr:[e.tags['addr:street'],e.tags['addr:city']].filter(Boolean).join(', '),km:d(y,x)}}).sort((a,b)=>a.km-b.km).slice(0,15);
       el.innerHTML=xs.length?xs.map(x=>`<button class="gsopt" data-gspick="${esc(x.n)}" data-gsaddr="${esc(x.addr)}">📍 ${esc(x.n)}<span class="meta"> · ${(x.km*0.621).toFixed(1)} mi${x.addr?' · '+esc(x.addr):''}</span></button>`).join(''):`<p class="meta">${tx('No gyms found nearby. Type the name instead.')}</p>`}).catch(()=>toast(tx('Could not search right now. Type the name instead.')))},()=>toast(tx('Location was not allowed. Type the name instead.')),{timeout:12000,maximumAge:600000})}
-document.addEventListener('input',e=>{if(e.target.id==='gsq'){window.__gsHome=false;document.querySelector('[data-gshome]')?.classList.add('ghost');gsSearch(e.target.value)}});
-document.addEventListener('focusin',e=>{if(e.target.id==='gsq'&&!$('gsres').innerHTML&&!e.target.value)gsSearch('')});
+document.addEventListener('input',e=>{if(e.target.id==='gymq'){window.__gsHome=false;document.querySelector('[data-gshome]')?.classList.add('ghost');gsSearch(e.target.value)}});
+document.addEventListener('focusin',e=>{if(e.target.id==='gymq'&&!$('gymres').innerHTML&&!e.target.value)gsSearch('')});
 document.addEventListener('click',e=>{let b;
   if(e.target.closest('[data-gsedit]')){gymSchedSheet();return}
   if(e.target.closest('[data-gsclose]')){closeSheet();return}
-  if(b=e.target.closest('[data-gshome]')){window.__gsHome=!window.__gsHome;b.classList.toggle('ghost',!window.__gsHome);if(window.__gsHome){$('gsq').value='';$('gsres').innerHTML=''}return}
+  if(b=e.target.closest('[data-gshome]')){window.__gsHome=!window.__gsHome;b.classList.toggle('ghost',!window.__gsHome);if(window.__gsHome){$('gymq').value='';$('gymres').innerHTML=''}return}
   if(e.target.closest('[data-gsnear]')){gsNear();return}
-  if(b=e.target.closest('[data-gspick]')){$('gsq').value=b.dataset.gspick;$('gsq').dataset.addr=b.dataset.gsaddr||'';window.__gsHome=false;document.querySelector('[data-gshome]')?.classList.add('ghost');$('gsres').innerHTML='';return}
+  if(b=e.target.closest('[data-gspick]')){$('gymq').value=b.dataset.gspick;$('gymq').dataset.addr=b.dataset.gsaddr||'';window.__gsHome=false;document.querySelector('[data-gshome]')?.classList.add('ghost');$('gymres').innerHTML='';return}
   if(b=e.target.closest('[data-gsall]')){document.querySelectorAll('[data-gsday]').forEach((x,i)=>{if(x.value||!document.querySelector('[data-gsday][value]:not([value=""])'))x.value=b.dataset.gsall;else x.value=b.dataset.gsall});return}
   if(e.target.closest('[data-gscadd]')){const d=$('gscd').value,t=$('gsct').value;if(!d)return;const sc=gsch();gsave({custom:{...sc.custom,[d]:t||'x'}});gymSchedSheetKeep();return}
   if(b=e.target.closest('[data-gscdel]')){const sc=gsch(),c={...sc.custom};delete c[b.dataset.gscdel];gsave({custom:c});gymSchedSheetKeep();return}
-  if(e.target.closest('[data-gssave]')){const days=[...document.querySelectorAll('[data-gsday]')].map(x=>x.value||'');const name=window.__gsHome?'':($('gsq').value||'').trim();gsave({home:!!window.__gsHome,name,addr:$('gsq').dataset.addr||'',days,remind:+$('gsrem').value,rules:null});closeSheet();render();toast('✓ '+tx('Gym schedule saved'));try{alSchedule&&alSchedule()}catch(_){}return}});
-function gymSchedSheetKeep(){const days=[...document.querySelectorAll('[data-gsday]')].map(x=>x.value||'');const name=$('gsq')?$('gsq').value:'';gsave({days});gymSchedSheet();if($('gsq'))$('gsq').value=name}
+  if(e.target.closest('[data-gssave]')){const days=[...document.querySelectorAll('[data-gsday]')].map(x=>x.value||'');const name=window.__gsHome?'':($('gymq').value||'').trim();gsave({home:!!window.__gsHome,name,addr:$('gymq').dataset.addr||'',days,remind:+$('gsrem').value,rules:null});closeSheet();render();toast('✓ '+tx('Gym schedule saved'));try{alSchedule&&alSchedule()}catch(_){}return}});
+function gymSchedSheetKeep(){const days=[...document.querySelectorAll('[data-gsday]')].map(x=>x.value||'');const name=$('gymq')?$('gymq').value:'';gsave({days});gymSchedSheet();if($('gymq'))$('gymq').value=name}
 /* voice */
 function gymSchedAnswer(q){const l=q.toLowerCase();
   if(/\b(is|will) (the |my )?gym (be )?(open|closed)\b|\bgym (open|closed) (today|tomorrow)\b/.test(l)){const d=/tomorrow/.test(l)?addDays(today(),1):today();const p=gymPlanFor(d),sc=gsch();if(sc.home)return tx('You work out at home, so holidays don’t matter.');const hm=p.hm||sc.days[wdOf(d)]||'20:00';const o=gymOpenAt(d,hm,sc);return o.open?`${sc.name||tx('Your gym')} ${tx('should be open at')} ${fmtTime(hm)}${o.note?' ('+o.note+')':''}.`:`${sc.name||tx('Your gym')}: ${o.why}. ${tx('I won’t send a gym reminder that day.')}`}
@@ -3844,8 +3854,8 @@ let gsFrom='';function exSheet(i,from){const sc=gsch();gsDay=i;if(from!=null)gsF
   <div class="row" style="gap:6px;margin-top:8px"><button class="btn ghost sm" data-excopy="1">${tx('Copy these exercises to my other')} ${esc(f)} ${tx('days')}</button></div>
   <div class="row" style="gap:8px;margin-top:14px"><button class="btn" data-exsave="1">${tx('Save')}</button><button class="btn ghost" data-exback="1">${tx('Back')}</button></div>`)}
 function exRefresh(){const el=$('exrows');if(el)el.innerHTML=exRows()}
-function gsStash(){if(!$('gsq'))return;const days=[...document.querySelectorAll('[data-gsday]')].map(x=>x.value||'');gsave({days,remind:+($('gsrem')||{}).value||gsch().remind});window.__gsName=$('gsq').value;window.__gsAddr=$('gsq').dataset.addr||''}
-function gsReopen(){gymSchedSheet();if($('gsq')&&window.__gsName!=null){$('gsq').value=window.__gsName;$('gsq').dataset.addr=window.__gsAddr||''}}
+function gsStash(){if(!$('gymq'))return;const days=[...document.querySelectorAll('[data-gsday]')].map(x=>x.value||'');gsave({days,remind:+($('gsrem')||{}).value||gsch().remind});window.__gsName=$('gymq').value;window.__gsAddr=$('gymq').dataset.addr||''}
+function gsReopen(){gymSchedSheet();if($('gymq')&&window.__gsName!=null){$('gymq').value=window.__gsName;$('gymq').dataset.addr=window.__gsAddr||''}}
 document.addEventListener('click',e=>{let b;
   if(b=e.target.closest('[data-gsex],[data-gday]')){const i=+(b.dataset.gsex??b.dataset.gday);const fromS=!!b.closest('#sheet');if(fromS)gsStash();else{window.__gsName=null;window.__gsHome=null}gsTmp=[];exSheet(i,fromS?'sched':'card');return}
   if(e.target.closest('[data-exadd]')){exReadRows();gsTmp.push({n:'',s:3,r:'10'});exRefresh();const l=document.querySelectorAll('[data-exn]');l.length&&l[l.length-1].focus();return}
@@ -3911,6 +3921,29 @@ setTimeout(calmApply,0);setInterval(calmApply,3000);
 {const _lh=lifeHub;lifeHub=function(){const h=_lh();if(!calmOn())return h;return`<div class="calm-extra"><button class="calm-x" data-calmgo="goals"><span>🎯</span><b>${tx('Goals')}</b></button><button class="calm-x" data-calmgo="notes"><span>📝</span><b>${tx('Notes')}</b></button><button class="calm-x" data-calmgo="plan"><span>📋</span><b>${tx('Plan')}</b></button></div>`+h}}
 window.calmDebug=()=>({calm:calmOn(),full:homeFull()});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-calmset]');if(!b)return;put({...settings(),calm:b.dataset.calmset==='1'},1);calmApply();render()});
+/* ---------- Easy mode: start from what you want to do ---------- */
+const EZ=[
+ ['Every day',[['✅','Add something I need to do','A task, with a day if you want',()=>editTask(null)],['🎯','Plan my day','Choose 3 things to get done today',()=>go('plan')],['📅','Add an appointment or event','Doctor, meeting, party…',()=>editEvent(null)],['📝','Write a note','Ideas, lists, anything',()=>editNote(null)],['🎙','Talk to Mr Avenir','Ask or tell me anything by voice',()=>showHud()],['🔍','Search for something','Find anything you saved',()=>document.querySelector('[data-gsearch]')?.click()]]],
+ ['Money',[['💳','Add a bill to pay','Rent, phone, car… I remind you before',()=>editBill(null)],['💸','Write down money I spent','Keep track of spending',()=>editTxn(null)],['💰','See my money','Bills left to pay, spending, budget',()=>go('life','money')],['📈','Trading','Watchlist and trade journal',()=>go('life','trade')]]],
+ ['Body',[['🏋️','My gym and workouts','Your gym, times, exercises and sets',()=>go('life','gym')],['💧','Water, sleep and steps','Track your health day by day',()=>go('life','health')],['🥗','Meals and shopping list','What to eat and what to buy',()=>go('life','food')]]],
+ ['People and home',[['🎂','Save a birthday or a contact','I remind you before birthdays',()=>editPerson(null)],['💬','Text or call someone','Your contacts with one-tap buttons',()=>go('life','people')],['🧹','House chores','What to clean and when',()=>go('life','home')],['✈️','Plan a trip','Dates, places, packing',()=>editTrip(null)]]],
+ ['Grow and fun',[['🏆','Set a goal','Big or small, with steps',()=>editGoal(null)],['🔁','Start a habit','Something to do every day',()=>editHabit(null)],['🎓','Learn something new','Skills, practice and progress',()=>go('life','learn')],['⚽','Football news and scores','Real Madrid, Ronaldo and the leagues',()=>go('life','foot')],['📱','My social media','Your accounts and post ideas',()=>go('life','social')],['🎨','Design projects','Ideas, colors and fonts',()=>go('life','design')]]],
+ ['Settings',[['🌍','Change language or look','Languages, colors, voice',()=>go('settings')],['☁️','Back up or sync my data','Keep your data safe, use on 2 devices',()=>go('settings')]]]];
+const EZTOP=[0,1,6,10,4,3].map(n=>EZ.flatMap(g=>g[1])[n]);
+const ezAll=()=>EZ.flatMap(g=>g[1]);
+function ezRun(label){const a=ezAll().find(x=>x[1]===label);if(!a)return;closeSheet();setTimeout(()=>{try{a[3]()}catch(_){}},60);try{const n=+(localStorage.getItem('mr-avenir.ezn')||0)+1;localStorage.setItem('mr-avenir.ezn',n)}catch(_){}}
+function ezCard(){return`<section class="card ez"><h2 style="margin:0 0 10px">${tx('What do you want to do?')}</h2><div class="ez-grid">${EZTOP.map(a=>`<button class="ez-t" data-ez="${esc(a[1])}"><span class="ez-i">${a[0]}</span><b>${esc(tx(a[1]))}</b></button>`).join('')}</div><button class="ez-all" data-ezall="1">☰ ${tx('Everything I can do')} ›</button></section>`}
+function ezHint(){if(localStorage.getItem('mr-avenir.ezhint')==='off'||+(localStorage.getItem('mr-avenir.ezn')||0)>=4)return'';return`<section class="card ez-hint"><div class="row" style="justify-content:space-between;align-items:center"><b>👋 ${tx('New here? Here’s how it works')}</b><button class="btn ghost sm" data-ezhint="off">${tx('Got it')}</button></div><ol><li>${tx('Tap a big button below for what you want to do.')}</li><li>${tx('Your day shows in the “Today” card. Tap a circle when a task is done.')}</li><li>${tx('Lost? Tap ☰ Everything I can do, or just talk to me with 🎙.')}</li></ol></section>`}
+function ezSheet(){openSheet(`<h2>${tx('Everything I can do')}</h2><input class="f" id="ezq" placeholder="${tx('Type what you want, e.g. bill, gym, birthday')}" autocomplete="off"><div id="ezlist">${ezList('')}</div>`);setTimeout(()=>$('ezq')&&$('ezq').focus(),80)}
+function ezList(q){q=(q||'').toLowerCase().trim();const out=EZ.map(([g,l])=>{const m=l.filter(a=>!q||(a[1]+' '+a[2]+' '+tx(a[1])).toLowerCase().includes(q));return m.length?`<div class="meta ez-g">${tx(g)}</div>`+m.map(a=>`<button class="ez-row" data-ez="${esc(a[1])}"><span class="ez-i">${a[0]}</span><span class="ez-b"><b>${esc(tx(a[1]))}</b><span class="meta">${esc(tx(a[2]))}</span></span><span class="ct-a">›</span></button>`).join(''):''}).join('');return out||`<p class="meta">${tx('Nothing found. Try another word, or ask me with 🎙.')}</p>`}
+document.addEventListener('input',e=>{if(e.target.id==='ezq')$('ezlist').innerHTML=ezList(e.target.value)});
+document.addEventListener('click',e=>{let b;if(b=e.target.closest('[data-ez]')){ezRun(b.dataset.ez);return}if(e.target.closest('[data-ezall]')){ezSheet();return}if(e.target.closest('[data-ezhint]')){localStorage.setItem('mr-avenir.ezhint','off');render();return}});
+/* Home: in calm mode, the big "What do you want to do?" buttons replace the small icon row */
+{const _he=home;home=function(){let h=_he();if(!calmOn())return h;try{const i=h.indexOf('<div class="dock"');if(i>=0){let depth=0,j=i;const re=/<\/?div\b/g;re.lastIndex=i;let m;while((m=re.exec(h))){depth+=m[0]==='<div'?1:-1;if(depth===0){j=h.indexOf('>',m.index)+1;break}}h=h.slice(0,i)+ezHint()+h.slice(j)}const k=h.indexOf('<button class="calm-more"');const t=h.indexOf('<section class="card calm-today"');h=t>=0?h.slice(0,t)+ezCard()+h.slice(t):h+ezCard();return h}catch(_){return h}}}
+/* Life: each section says what it is for */
+const LDESC={money:'Bills, spending, budget',trade:'Watchlist and trade journal',health:'Water, sleep, steps, weight',gym:'Your gym, workouts and sets',food:'Meals and shopping list',people:'Contacts and birthdays',home:'Chores and house tasks',travel:'Trips and packing',learn:'Skills to learn and practice',design:'Projects, colors, fonts',social:'Your social accounts',foot:'Real Madrid, Ronaldo, scores'};
+{const _lh2=lifeHub;lifeHub=function(){let h=_lh2();try{h=h.replace(/data-lifego="([a-z]+)"><span class="lic">([\s\S]*?)<\/span><b>([\s\S]*?)<\/b>/g,(m,k,ic,nm)=>LDESC[k]?`data-lifego="${k}"><span class="lic">${ic}</span><b>${nm}</b><span class="ldesc">${esc(tx(LDESC[k]))}</span>`:m)}catch(_){}return h}}
+window.ezDebug=()=>({n:ezAll().length,acts:ezAll().map(a=>a[1])});
 
 start();
 }
