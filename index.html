@@ -571,6 +571,16 @@ body.lite .orb::before{animation:none}
 .gstimes{grid-template-columns:1fr}.gsrow{display:grid;grid-template-columns:34px 1fr auto;gap:8px;align-items:center}.gsrow span{font-weight:600}
 .exhead,.exrow{display:grid;grid-template-columns:1fr 54px 10px 62px 38px;gap:6px;align-items:center}.exhead{font-size:11px;opacity:.7;margin:6px 0 2px}.exrow{margin-bottom:6px}.exrow input{padding:8px;min-width:0}
 .extoday{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 2px}.extoday span{background:rgba(255,138,61,.15);padding:5px 9px;border-radius:999px;font-size:13px}
+.gwk-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.gwk-f{margin:2px 0 4px;font-size:24px}.gwk-r{text-align:right;display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+.gwk-where{background:rgba(120,180,255,.12);border:1px solid rgba(120,180,255,.25);color:inherit;border-radius:999px;padding:6px 12px;font:600 13px inherit;cursor:pointer;max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gwk-time{font-weight:700;font-size:15px}.gwk-ex{display:flex;flex-direction:column;gap:8px;margin:10px 0 8px}.gwk-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:rgba(120,180,255,.07)}.gwk-row.done{background:rgba(80,200,140,.14)}.gwk-row.done b{text-decoration:line-through;opacity:.8}
+.gwk-dots{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}.gdot{width:30px;height:30px;border-radius:50%;border:2px solid rgba(255,138,61,.6);background:transparent;color:inherit;font:600 12px inherit;cursor:pointer}.gdot.on{background:#ff8a3d;border-color:#ff8a3d;color:#fff}
+.gwk-bar{height:6px;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden}.gwk-bar i{display:block;height:100%;background:linear-gradient(90deg,#ff8a3d,#ffb36b);border-radius:6px;transition:width .3s}
+.gwk-week{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:14px}.gwk-day{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px;border-radius:12px;border:1px solid rgba(120,180,255,.18);background:rgba(10,20,45,.5);color:inherit;cursor:pointer;font:inherit;min-width:0}
+.gwk-day .d{font-size:10px;opacity:.7}.gwk-day b{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.gwk-day .t{font-size:10px;opacity:.8}.gwk-day .n{font-size:10px;min-height:13px}.gwk-day.now{border-color:#ff8a3d;background:rgba(255,138,61,.16)}.gwk-day.rest b{opacity:.55}
+.gwk-hol{margin-top:10px;display:flex;flex-wrap:wrap;gap:4px}.pill.ok{background:rgba(80,200,140,.16);padding:8px 12px;border-radius:999px;font-size:13px}.chip.on{background:#ff8a3d;color:#fff;border-color:#ff8a3d}
+.gsdaybtn{min-width:120px;justify-content:flex-start}
+@media(min-width:900px){.gwk-f{font-size:28px}.gdot{width:34px;height:34px}}
 /* responsive + performance */
 .cc::after{top:0;transform:translateY(-80px);animation:sweep2 6s linear infinite;will-change:transform}
 @keyframes sweep2{to{transform:translateY(900px)}}
@@ -709,7 +719,7 @@ body.th-warm.th-sky .orb{background:radial-gradient(circle at 50% 42%,#ffffff 0,
 <div class="app">
   <header class="top">
     <div class="mark" aria-hidden="true" style="overflow:hidden;padding:0"><img src="icons/mra-192.png" alt="" width="38" height="38" style="width:100%;height:100%;display:block"></div>
-    <div class="brand">Mr Avenir<small id="sub">Your personal chief of staff · v57</small></div>
+    <div class="brand">Mr Avenir<small id="sub">Your personal chief of staff · v58</small></div>
     <div class="sync hide" id="sync"><i></i><span>On this device</span></div><a href="#settings" aria-label="Settings" style="margin-left:auto;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);color:var(--mut)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a>
   </header>
   <div id="alerts"></div>
@@ -1506,7 +1516,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-al]'
     const n=await alSchedule();if(n)render()}});
 setTimeout(()=>alSchedule().then(n=>{if(n&&S.route==='settings')render()}).catch(()=>{}),5000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')alSchedule().catch(()=>{})});
-const APP_VERSION='57';
+const APP_VERSION='58';
 document.addEventListener('change',e=>{const id=e.target.id;if(id==='s_vrate'||id==='s_vpitch'){const st=settings();put({...st,[id==='s_vrate'?'vrate':'vpitch']:e.target.value},1);render();if(tts){const n=st.name;tts.speak(`Very good${n?', '+n:''}. How does this sound?`,st.voiceName?{voice:st.voiceName}:undefined)}}});
 function applyLite(){const on=!!(typeof settings==='function'&&settings().lite);document.body.classList.toggle('lite',on);window.__lite=on;if(!on)window.__bgGo&&window.__bgGo()}
 /* ---------- standalone app: key, speech, Claude API, free local assistant ---------- */
@@ -1671,7 +1681,7 @@ function lifeView0(){
   const seg=S.seg.life||'hub';if(seg==='hub'||!LIFEINFO[seg])return lifeHub();
   let h=lifeBack(seg);
   const t=today();
-  if(seg==='gym'){const gv=gymView();const k=gv.indexOf('<section',gv.indexOf('cc-in')>=0?gv.indexOf('</section>',gv.indexOf('cc-in'))+1:0);return h+(k>0?gv.slice(0,k)+gymSchedCard()+gv.slice(k):gymSchedCard()+gv)}
+  if(seg==='gym')return h+gymView();
   if(seg==='social')return h+socialView();
   if(['trade','design','learn','travel'].includes(seg))return h+extraView(seg);
   if(seg==='money'){
@@ -2613,7 +2623,7 @@ function checkinCard(){const t=today(),f=todayFocus(),v=list('visit').find(x=>x.
     ${v?`<p class="meta" style="margin-top:10px">Checked in at ${esc(fmtTime(v.time))}</p>`:`<button class="btn" data-checkin="1" style="width:100%;margin-top:12px">🏋️ I’m at the gym</button>`}
     <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:12px;text-align:center">${WDAYS.map((d,i)=>{const dd=addDays(wsd,i);return`<div style="padding:6px 2px;border-radius:8px;background:${i===wi?'#ff8a3d22':'#0a1120'};border:1px solid ${i===wi?'#ff8a3d88':'var(--line)'}"><div class="meta" style="justify-content:center;font-size:10px">${d.slice(0,3)}</div><div style="font:600 9px Inter;margin-top:2px;overflow-wrap:normal;word-break:keep-all;white-space:nowrap;overflow:hidden;text-overflow:clip">${esc({Shoulders:'Shoulder','Full body':'Full'}[wk[i]]||wk[i])}</div><div style="font-size:11px">${vis.has(dd)?'✅':dd<t&&wk[i]!=='Rest'?'·':''}</div></div>`}).join('')}</div></section>`}
 function gymTop(){const g=gymSt(),t=today(),p=progOf(g.prog);const todays=list('lift').filter(l=>l.date===t);
-  let h=checkinCard()+`<section class="card"><div class="row"><h2 class="grow" style="margin:0">Today’s workout</h2></div><select class="f" id="s_gprog" style="margin:10px 0 0"><option value="">Choose a program</option>${list('prog').length?`<optgroup label="My programs">${list('prog').map(o=>`<option value="c:${o.id}"${g.prog==='c:'+o.id?' selected':''}>${esc(o.title)}</option>`).join('')}</optgroup>`:''}<optgroup label="Ready-made">${Object.entries(PROGRAMS).map(([k,v])=>`<option value="${k}"${g.prog===k?' selected':''}>${esc(v.name)}</option>`).join('')}</optgroup></select>
+  let h=gymWeekCard()+`<section class="card"><div class="row"><h2 class="grow" style="margin:0">Today’s workout</h2></div><select class="f" id="s_gprog" style="margin:10px 0 0"><option value="">Choose a program</option>${list('prog').length?`<optgroup label="My programs">${list('prog').map(o=>`<option value="c:${o.id}"${g.prog==='c:'+o.id?' selected':''}>${esc(o.title)}</option>`).join('')}</optgroup>`:''}<optgroup label="Ready-made">${Object.entries(PROGRAMS).map(([k,v])=>`<option value="${k}"${g.prog===k?' selected':''}>${esc(v.name)}</option>`).join('')}</optgroup></select>
   <div class="row wrap" style="gap:8px;margin-top:8px"><button class="btn sm" data-prognew="1">＋ Create my own program</button>${p&&p.custom?`<button class="btn ghost sm" data-progedit="${p.custom}">✎ Edit my program</button>`:''}</div>`;
   if(!p)h+='<p class="mut small">Create your own program with your own days and exercises, or pick a ready-made one. Mr Avenir then tells you what to train, what weight to use, and times your rest.</p>';
   else{const day=p.days[g.next%p.days.length];h+=`<div class="row wrap" style="gap:6px;margin:10px 0">${p.days.map((d,i)=>`<button class="btn ${i===g.next%p.days.length?'':'ghost '}sm" data-gx="day:${i}">${esc(d[0])}</button>`).join('')}</div><p class="meta" style="margin:0 0 6px">${settings().gymDone===t?'Done today ✓ · ':''}Tap a day to switch.</p>`+
@@ -3767,7 +3777,7 @@ function gymSchedSheet(){const sc=gsch();const tm=v=>`<input class="f" type="tim
   <div class="row wrap" style="gap:8px;margin-bottom:8px"><button class="btn sm ${sc.home?'':'ghost'}" data-gshome="1">🏠 ${tx('Home workout')}</button><button class="btn sm ghost" data-gsnear="1">📍 ${tx('Gyms near me')}</button></div>
   <input class="f" id="gsq" placeholder="${tx('Start typing your gym name')}" value="${sc.home?'':esc(sc.name)}" autocomplete="off"><div id="gsres" class="gsres"></div>
   <label class="l" style="margin-top:12px">${tx('Workout time each day (leave empty for rest days)')}</label>
-  <div class="gstimes">${WDAYS.map((w,i)=>`<div class="gsrow"><span>${tx(w).slice(0,3)}</span><input class="f" type="time" data-gsday="${i}" value="${esc(sc.days[i])}"><button class="btn ghost sm" data-gsex="${i}">💪 ${sc.ex[i].length?sc.ex[i].length+' '+tx('exercises'):tx('Exercises')}</button></div>`).join('')}</div>
+  <div class="gstimes">${WDAYS.map((w,i)=>`<div class="gsrow"><span>${tx(w).slice(0,3)}</span><input class="f" type="time" data-gsday="${i}" value="${esc(sc.days[i])}"><button class="btn ghost sm gsdaybtn" data-gsex="${i}">${esc(gymWeek()[i])} · 💪 ${sc.ex[i].length||'+'}</button></div>`).join('')}</div>
   <div class="row wrap" style="gap:6px;margin:6px 0 10px"><button class="btn ghost sm" data-gsall="06:00">${tx('Mornings')}</button><button class="btn ghost sm" data-gsall="12:00">${tx('Noon')}</button><button class="btn ghost sm" data-gsall="18:00">${tx('Evenings')}</button><button class="btn ghost sm" data-gsall="20:00">${tx('Nights')}</button></div>
   <label class="l">${tx('Remind me before')}</label><select class="f" id="gsrem">${[0,15,30,45,60,90].map(m=>`<option value="${m}"${sc.remind===m?' selected':''}>${m?m+' min':tx('At the time')}</option>`).join('')}</select>
   <label class="l" style="margin-top:10px">${tx('Mark a day closed (or closing early) at your club')}</label><div class="row" style="gap:6px"><input class="f" type="date" id="gscd" style="flex:1"><input class="f" type="time" id="gsct" title="${tx('Closes at (empty = closed all day)')}" style="width:120px"><button class="btn ghost sm" data-gscadd="1">${tx('Add')}</button></div>
@@ -3787,7 +3797,7 @@ function gsNear(){if(!navigator.geolocation){toast(tx('Location is not available
       const xs=(j.elements||[]).filter(e=>e.tags&&e.tags.name).map(e=>{const y=e.lat||e.center&&e.center.lat,x=e.lon||e.center&&e.center.lon;return{n:e.tags.name,addr:[e.tags['addr:street'],e.tags['addr:city']].filter(Boolean).join(', '),km:d(y,x)}}).sort((a,b)=>a.km-b.km).slice(0,15);
       el.innerHTML=xs.length?xs.map(x=>`<button class="gsopt" data-gspick="${esc(x.n)}" data-gsaddr="${esc(x.addr)}">📍 ${esc(x.n)}<span class="meta"> · ${(x.km*0.621).toFixed(1)} mi${x.addr?' · '+esc(x.addr):''}</span></button>`).join(''):`<p class="meta">${tx('No gyms found nearby. Type the name instead.')}</p>`}).catch(()=>toast(tx('Could not search right now. Type the name instead.')))},()=>toast(tx('Location was not allowed. Type the name instead.')),{timeout:12000,maximumAge:600000})}
 document.addEventListener('input',e=>{if(e.target.id==='gsq'){window.__gsHome=false;document.querySelector('[data-gshome]')?.classList.add('ghost');gsSearch(e.target.value)}});
-document.addEventListener('focusin',e=>{if(e.target.id==='gsq'&&!$('gsres').innerHTML)gsSearch(e.target.value)});
+document.addEventListener('focusin',e=>{if(e.target.id==='gsq'&&!$('gsres').innerHTML&&!e.target.value)gsSearch('')});
 document.addEventListener('click',e=>{let b;
   if(e.target.closest('[data-gsedit]')){gymSchedSheet();return}
   if(e.target.closest('[data-gsclose]')){closeSheet();return}
@@ -3813,27 +3823,55 @@ function exNames(){return[...new Set([...EXLIB.map(e=>e[0]),...HOMEEX])].sort()}
 let gsDay=0,gsTmp=[];
 function exRows(){return gsTmp.map((x,j)=>`<div class="exrow"><input class="f" list="gsexl" data-exn="${j}" value="${esc(x.n)}" placeholder="${tx('Exercise')}"><input class="f" type="number" min="1" data-exs="${j}" value="${x.s}" title="${tx('Sets')}"><span>×</span><input class="f" type="number" min="1" data-exr="${j}" value="${esc(x.r)}" title="${tx('Reps')}"><button class="btn ghost sm" data-exdel="${j}">✕</button></div>`).join('')||`<p class="meta">${tx('No exercises yet. Add your own or tap a suggestion.')}</p>`}
 function exReadRows(){document.querySelectorAll('[data-exn]').forEach(el=>{const j=+el.dataset.exn;if(gsTmp[j]){gsTmp[j].n=el.value.trim();gsTmp[j].s=+document.querySelector(`[data-exs="${j}"]`).value||3;gsTmp[j].r=document.querySelector(`[data-exr="${j}"]`).value||'10'}})}
-function exSheet(i){const sc=gsch();gsDay=i;if(!gsTmp.__d||gsTmp.__d!==i+1){gsTmp=sc.ex[i].map(x=>({...x}));gsTmp.__d=i+1}const home=window.__gsHome!=null?window.__gsHome:sc.home,gname=window.__gsName||sc.name;const f=gymWeek()[i],sug=home?HOMEEX.slice(0,10):(FOCUSEX[f]||[]);
-  openSheet(`<h2>💪 ${tx(WDAYS[i])} · ${home?tx('Home workout'):esc(gname||tx('Gym'))}</h2><p class="meta">${tx('What you train')}: <b>${esc(f)}</b><br>${tx('Write each exercise and how many sets and reps.')}</p>
+let gsFrom='';function exSheet(i,from){const sc=gsch();gsDay=i;if(from!=null)gsFrom=from;if(!gsTmp.__d||gsTmp.__d!==i+1){gsTmp=sc.ex[i].map(x=>({...x}));gsTmp.__d=i+1}const home=window.__gsHome!=null?window.__gsHome:sc.home,gname=window.__gsName||sc.name;const f=gymWeek()[i],sug=home?HOMEEX.slice(0,10):(FOCUSEX[f]||[]);
+  openSheet(`<h2>💪 ${tx(WDAYS[i])} · ${home?tx('Home workout'):esc(gname||tx('Gym'))}</h2><label class="l">${tx('What you train')}</label><input class="f" id="exfocus" list="exfoc" value="${esc(f)}"><datalist id="exfoc">${['Chest','Back','Legs','Shoulders','Arms','Full body','Upper body','Lower body','Push','Pull','Cardio','Abs','Rest'].map(x=>`<option value="${x}">`).join('')}</datalist>
+  <div class="row wrap" style="gap:6px;margin:6px 0">${['Chest','Back','Legs','Shoulders','Arms','Full body','Cardio','Rest'].map(x=>`<button class="chip${x===f?' on':''}" data-exfoc="${x}">${tx(x)}</button>`).join('')}</div>
+  <label class="l">${tx('Time')}</label><div class="row wrap" style="gap:6px;align-items:center"><input class="f" type="time" id="extime" value="${esc((document.querySelector(`[data-gsday="${i}"]`)||{}).value||sc.days[i])}" style="width:150px">${[['06:00','Morning'],['12:00','Noon'],['18:00','Evening'],['20:00','Night']].map(([v,l])=>`<button class="chip" data-extime="${v}">${tx(l)}</button>`).join('')}</div>
+  <p class="meta" style="margin:12px 0 2px">${tx('Write each exercise and how many sets and reps.')}</p>
   <datalist id="gsexl">${exNames().map(n=>`<option value="${esc(n)}">`).join('')}</datalist>
   <div class="exhead"><span>${tx('Exercise')}</span><span>${tx('Sets')}</span><span></span><span>${tx('Reps')}</span><span></span></div><div id="exrows">${exRows()}</div>
   <button class="btn ghost sm" data-exadd="1" style="margin:8px 0">＋ ${tx('Add exercise')}</button>
   ${sug.length?`<div class="meta" style="margin:6px 0 4px">${tx('Suggestions')}${home?' ('+tx('home')+')':''}</div><div class="row wrap" style="gap:6px">${sug.map(n=>`<button class="chip" data-exsug="${esc(n)}">＋ ${esc(n)}</button>`).join('')}</div>`:''}
-  <div class="row" style="gap:6px;margin-top:8px"><button class="btn ghost sm" data-excopy="1">${tx('Copy to all')} ${esc(f)} ${tx('days')}</button></div>
+  <div class="row" style="gap:6px;margin-top:8px"><button class="btn ghost sm" data-excopy="1">${tx('Copy these exercises to my other')} ${esc(f)} ${tx('days')}</button></div>
   <div class="row" style="gap:8px;margin-top:14px"><button class="btn" data-exsave="1">${tx('Save')}</button><button class="btn ghost" data-exback="1">${tx('Back')}</button></div>`)}
 function exRefresh(){const el=$('exrows');if(el)el.innerHTML=exRows()}
 function gsStash(){if(!$('gsq'))return;const days=[...document.querySelectorAll('[data-gsday]')].map(x=>x.value||'');gsave({days,remind:+($('gsrem')||{}).value||gsch().remind});window.__gsName=$('gsq').value;window.__gsAddr=$('gsq').dataset.addr||''}
 function gsReopen(){gymSchedSheet();if($('gsq')&&window.__gsName!=null){$('gsq').value=window.__gsName;$('gsq').dataset.addr=window.__gsAddr||''}}
 document.addEventListener('click',e=>{let b;
-  if(b=e.target.closest('[data-gsex]')){if(b.dataset.direct){window.__gsName=null;window.__gsHome=null}else gsStash();gsTmp=[];exSheet(+b.dataset.gsex);return}
+  if(b=e.target.closest('[data-gsex],[data-gday]')){const i=+(b.dataset.gsex??b.dataset.gday);const fromS=!!b.closest('#sheet');if(fromS)gsStash();else{window.__gsName=null;window.__gsHome=null}gsTmp=[];exSheet(i,fromS?'sched':'card');return}
   if(e.target.closest('[data-exadd]')){exReadRows();gsTmp.push({n:'',s:3,r:'10'});exRefresh();const l=document.querySelectorAll('[data-exn]');l.length&&l[l.length-1].focus();return}
   if(b=e.target.closest('[data-exsug]')){exReadRows();gsTmp.push({n:b.dataset.exsug,s:3,r:/plank|wall sit/i.test(b.dataset.exsug)?'45s':'10'});exRefresh();return}
   if(b=e.target.closest('[data-exdel]')){exReadRows();gsTmp.splice(+b.dataset.exdel,1);exRefresh();return}
-  if(e.target.closest('[data-excopy]')){exReadRows();const sc=gsch(),f=gymWeek()[gsDay],ex=sc.ex.map((x,i)=>gymWeek()[i]===f?gsTmp.filter(y=>y.n).map(y=>({...y})):x);gsave({ex});toast('✓ '+tx('Copied to every')+' '+f+' '+tx('day'));return}
-  if(e.target.closest('[data-exsave]')){exReadRows();const sc=gsch(),ex=sc.ex.slice();ex[gsDay]=gsTmp.filter(y=>y.n).map(y=>({n:y.n,s:y.s,r:y.r}));gsave({ex});gsTmp=[];gsReopen();toast('✓ '+tx('Exercises saved'));return}
-  if(e.target.closest('[data-exback]')){gsTmp=[];gsReopen();return}});
+  if(e.target.closest('[data-excopy]')){exReadRows();const sc=gsch(),f=cap(($('exfocus').value||'').trim()||gymWeek()[gsDay]),ex=sc.ex.map((x,i)=>gymWeek()[i]===f?gsTmp.filter(y=>y.n).map(y=>({...y})):x);gsave({ex});toast('✓ '+tx('Copied to every')+' '+f+' '+tx('day'));return}
+  if(e.target.closest('[data-exsave]')){exReadRows();const sc=gsch(),ex=sc.ex.slice(),days=sc.days.slice(),f=cap(($('exfocus').value||'').trim()||'Rest');ex[gsDay]=gsTmp.filter(y=>y.n).map(y=>({n:y.n,s:y.s,r:y.r}));days[gsDay]=f==='Rest'?'':($('extime').value||days[gsDay]||'20:00');const wk=gymWeek().slice();wk[gsDay]=f;put({...settings(),gymWeek:wk,gymSched:{...gsch(),ex,days}},1);gsTmp=[];if(gsFrom==='sched')gsReopen();else{closeSheet();render()}toast('✓ '+tx(WDAYS[gsDay])+' '+tx('saved'));try{alSchedule&&alSchedule()}catch(_){}return}
+  if(b=e.target.closest('[data-exfoc]')){$('exfocus').value=b.dataset.exfoc;document.querySelectorAll('[data-exfoc]').forEach(x=>x.classList.toggle('on',x===b));return}
+  if(b=e.target.closest('[data-extime]')){$('extime').value=b.dataset.extime;return}
+  if(e.target.closest('[data-exback]')){gsTmp=[];if(gsFrom==='sched')gsReopen();else closeSheet();return}});
 const exTxt=(l,max)=>l.slice(0,max||9).map(x=>`${x.n} ${x.s}×${x.r}`).join(' · ')+(l.length>(max||9)?' …':'');
 window.gymDebug2=()=>({ex:gsch().ex,all:GALL.length});
+
+/* unified gym card: today + tick sets + week */
+function gsetsGet(d){try{return(JSON.parse(localStorage.getItem('mr-avenir.gymsets')||'{}'))[d]||{}}catch(_){return{}}}
+function gsetsPut(d,o){let a={};try{a=JSON.parse(localStorage.getItem('mr-avenir.gymsets')||'{}')}catch(_){}a={[d]:o,...Object.fromEntries(Object.entries(a).filter(([k])=>k!==d&&k>=addDays(d,-14)))};try{localStorage.setItem('mr-avenir.gymsets',JSON.stringify(a))}catch(_){}}
+function todayEx(){const sc=gsch(),i=wdOf(today()),f=gymWeek()[i];return sc.ex[i].length?{own:1,l:sc.ex[i]}:{own:0,l:(FOCUSEX[f]||[]).filter(n=>f!=='Rest'&&f!=='Cardio').map(n=>({n,s:3,r:'10'}))}}
+function gymWeekCard(){const sc=gsch(),t=today(),wi=wdOf(t),wk=gymWeek(),p=gymPlanFor(t),v=list('visit').find(x=>x.date===t),wsd=weekStart(),vis=new Set(list('visit').filter(x=>x.date>=wsd).map(x=>x.date));
+  const te=todayEx(),dn=gsetsGet(t),tot=te.l.reduce((a,x)=>a+(+x.s||0),0),got=te.l.reduce((a,x,j)=>a+Math.min(+x.s||0,dn[j]||0),0),f=wk[wi],rest=f==='Rest';
+  const where=sc.home?'🏠 '+tx('Home'):sc.name?'📍 '+esc(sc.name):'📍 '+tx('Choose your gym');
+  const hols=[];for(let i=0;i<45&&hols.length<3;i++){const d=addDays(t,i),hk=usHolidays(+d.slice(0,4))[d];if(hk){const o=gymOpenAt(d,sc.days[wdOf(d)]||'20:00',sc);hols.push(`<span class="${o.open||sc.home?'':'bad'}">${fmtDay(d).replace(/^\w+, /,'')} ${tx(GHOL[hk])} ${sc.home?'':o.open?'✓':'🚫'}</span>`)}}
+  return`<section class="card gwk" id="gymsched">
+  <div class="gwk-top"><div><div class="meta">${tx('Today')} · ${tx(WDAYS[wi])}</div><h2 class="gwk-f">${rest?'😌 '+tx('Rest day'):'🏋️ '+esc(f)+(/day$/i.test(f)?'':' '+tx('day'))}</h2></div><div class="gwk-r"><button class="gwk-where" data-gsedit="1">${where} ✎</button>${!rest&&p.hm?`<div class="gwk-time ${p.open?'':'bad'}">${p.open?'⏰ '+fmtTime(p.hm):'🚫 '+esc(p.why)}</div>`:''}</div></div>
+  ${!rest&&p.open&&p.note?`<p class="meta" style="margin:2px 0 6px">${esc(p.note)}</p>`:''}
+  ${!rest&&!p.open?`<p class="meta" style="margin:2px 0 6px">${tx('No gym reminder today.')} ${sc.home?'':tx('Train at home instead?')}</p>`:''}
+  ${rest?`<p class="meta">${tx('Recovery helps you grow. A walk or a stretch is a good idea.')}</p>`:te.l.length?`<div class="gwk-ex">${te.l.map((x,j)=>{const d=Math.min(+x.s||0,dn[j]||0);return`<div class="gwk-row ${d>=(+x.s||0)?'done':''}"><div><b>${esc(x.n)}</b><span class="meta"> ${x.s} × ${esc(x.r)}</span></div><div class="gwk-dots">${Array.from({length:+x.s||0},(_,k)=>`<button class="gdot ${k<d?'on':''}" data-gset="${j}:${k}" aria-label="${tx('Set')} ${k+1}">${k+1}</button>`).join('')}</div></div>`}).join('')}</div>
+   <div class="gwk-bar"><i style="width:${tot?Math.round(got/tot*100):0}%"></i></div><div class="meta" style="display:flex;justify-content:space-between;margin-top:4px"><span>${got}/${tot} ${tx('sets done')}</span>${te.own?'':`<span>${tx('Suggested')} · <a class="tap" data-gday="${wi}">${tx('set your own')}</a></span>`}</div>`:`<p class="meta"><a class="tap" data-gday="${wi}">＋ ${tx('Add today’s exercises and sets')}</a></p>`}
+  <div class="row" style="gap:8px;margin-top:12px">${v?`<span class="pill ok">✅ ${tx('Checked in')} ${esc(fmtTime(v.time))}</span>`:rest?'':`<button class="btn grow" data-checkin="1">${sc.home?'🏠 '+tx('Start home workout'):'🏋️ '+tx('I’m at the gym')}</button>`}<button class="btn ghost" data-gday="${wi}">✏️ ${tx('Edit today')}</button></div>
+  <div class="gwk-week">${WDAYS.map((d,i)=>{const dd=addDays(wsd,i),nd=i<wi?addDays(dd,7):dd,r=wk[i]==='Rest'||!sc.days[i],o=r?{open:true}:gymOpenAt(nd,sc.days[i],sc),n=sc.ex[i].length;return`<button class="gwk-day${i===wi?' now':''}${r?' rest':''}" data-gday="${i}" title="${o.why?esc(fmtDay(nd)+': '+o.why):''}"><span class="d">${tx(d).slice(0,3)}</span><b>${esc(r?tx('Rest'):({Shoulders:'Shoulder','Full body':'Full'}[wk[i]]||wk[i]))}</b><span class="t">${r?'—':o.open?fmtTime(sc.days[i]).replace(':00',''):'🚫'}</span><span class="n">${vis.has(dd)?'✅':n?'💪'+n:''}</span></button>`}).join('')}</div>
+  <div class="gwk-hol meta">${hols.length?'🎉 '+hols.join(' · '):''}</div></section>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-gset]');if(!b)return;const[j,k]=b.dataset.gset.split(':').map(Number),t=today(),dn=gsetsGet(t);dn[j]=(dn[j]||0)===k+1?k:k+1;gsetsPut(t,dn);
+  const te=todayEx(),tot=te.l.reduce((a,x)=>a+(+x.s||0),0),got=te.l.reduce((a,x,i)=>a+Math.min(+x.s||0,dn[i]||0),0);
+  if(!list('visit').some(x=>x.date===t)&&got===1)try{gymCheckin()}catch(_){}
+  render();if(got===tot&&tot){toast('💪 '+tx('Workout complete! Great job.'));try{if(tts&&settings().voice)tts.speak(tx('Workout complete. Great job.'),vopt()).catch(()=>{})}catch(_){}}});
+window.gymDebug3=()=>({sets:gsetsGet(today()),visit:list('visit').length});
 
 start();
 }
