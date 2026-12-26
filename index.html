@@ -564,6 +564,10 @@ body.lite .orb::before{animation:none}
 #hudapbtn{min-width:48px}
 @media(max-width:380px){.aprow{flex-direction:column;align-items:flex-start}}
 .apcard .kv{gap:10px}.apcard .kv>span:first-child{flex:1;min-width:0}.apcard .btn,.aprow .btn{white-space:nowrap;flex:none}
+.gdays{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:10px 0 4px;text-align:center}.gdays div{padding:6px 2px;border-radius:10px;background:rgba(120,180,255,.08);font-size:11px;display:flex;flex-direction:column;gap:2px}.gdays div.on{background:rgba(255,138,61,.18)}.gdays b{font-size:11px}
+.gstimes{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}.gstimes label{display:flex;align-items:center;gap:8px}.gstimes span{width:34px;font-weight:600}
+.gsres{display:flex;flex-direction:column;gap:2px;margin-top:4px;max-height:220px;overflow:auto}.gsopt{text-align:left;background:rgba(120,180,255,.08);border:0;color:inherit;padding:9px 10px;border-radius:10px;font:inherit;cursor:pointer}
+.bad{color:#ff9b7a}
 /* responsive + performance */
 .cc::after{top:0;transform:translateY(-80px);animation:sweep2 6s linear infinite;will-change:transform}
 @keyframes sweep2{to{transform:translateY(900px)}}
@@ -702,7 +706,7 @@ body.th-warm.th-sky .orb{background:radial-gradient(circle at 50% 42%,#ffffff 0,
 <div class="app">
   <header class="top">
     <div class="mark" aria-hidden="true" style="overflow:hidden;padding:0"><img src="icons/mra-192.png" alt="" width="38" height="38" style="width:100%;height:100%;display:block"></div>
-    <div class="brand">Mr Avenir<small id="sub">Your personal chief of staff · v55</small></div>
+    <div class="brand">Mr Avenir<small id="sub">Your personal chief of staff · v56</small></div>
     <div class="sync hide" id="sync"><i></i><span>On this device</span></div><a href="#settings" aria-label="Settings" style="margin-left:auto;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);color:var(--mut)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a>
   </header>
   <div id="alerts"></div>
@@ -1499,7 +1503,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-al]'
     const n=await alSchedule();if(n)render()}});
 setTimeout(()=>alSchedule().then(n=>{if(n&&S.route==='settings')render()}).catch(()=>{}),5000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')alSchedule().catch(()=>{})});
-const APP_VERSION='55';
+const APP_VERSION='56';
 document.addEventListener('change',e=>{const id=e.target.id;if(id==='s_vrate'||id==='s_vpitch'){const st=settings();put({...st,[id==='s_vrate'?'vrate':'vpitch']:e.target.value},1);render();if(tts){const n=st.name;tts.speak(`Very good${n?', '+n:''}. How does this sound?`,st.voiceName?{voice:st.voiceName}:undefined)}}});
 function applyLite(){const on=!!(typeof settings==='function'&&settings().lite);document.body.classList.toggle('lite',on);window.__lite=on;if(!on)window.__bgGo&&window.__bgGo()}
 /* ---------- standalone app: key, speech, Claude API, free local assistant ---------- */
@@ -1664,7 +1668,7 @@ function lifeView0(){
   const seg=S.seg.life||'hub';if(seg==='hub'||!LIFEINFO[seg])return lifeHub();
   let h=lifeBack(seg);
   const t=today();
-  if(seg==='gym')return h+gymView();
+  if(seg==='gym'){const gv=gymView();const k=gv.indexOf('<section',gv.indexOf('cc-in')>=0?gv.indexOf('</section>',gv.indexOf('cc-in'))+1:0);return h+(k>0?gv.slice(0,k)+gymSchedCard()+gv.slice(k):gymSchedCard()+gv)}
   if(seg==='social')return h+socialView();
   if(['trade','design','learn','travel'].includes(seg))return h+extraView(seg);
   if(seg==='money'){
@@ -3697,6 +3701,104 @@ document.addEventListener('click',e=>{let b;
 setTimeout(apRun,3000);setInterval(()=>{if(document.visibilityState==='visible')apRun()},15*60000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')setTimeout(apRun,1500)});
 
 {const _h4=home;home=function(){let h=_h4();try{const u=window.updInfo,st=settings();if(u&&!st.updAuto&&st.updSkip!==u.v){const card=`<section class="card bknudge"><div class="row" style="align-items:center;gap:12px"><span style="font-size:26px">✨</span><div class="grow"><b>${tx('Update ready')}: v${esc(u.v)}</b><div class="meta">${esc((u.notes||[])[0]||tx('New improvements are ready.'))}</div></div><button class="btn sm" data-upd="open">${tx('See it')}</button></div></section>`;const i=h.indexOf('<div class="stories"');h=i>=0?h.slice(0,i)+card+h.slice(i):h+card}}catch(_){}return h}}
+/* ---------- Gym schedule: your gym, workout time per day, US holiday hours, reminders that skip closed times ---------- */
+const GHOL={newyear:'New Year’s Day',mlk:'Martin Luther King Jr. Day',presidents:'Presidents’ Day',easter:'Easter Sunday',memorial:'Memorial Day',juneteenth:'Juneteenth',july4:'Independence Day',labor:'Labor Day',thanksgiving:'Thanksgiving',xmaseve:'Christmas Eve',xmas:'Christmas Day',nye:'New Year’s Eve'};
+function nthWd(y,m,wd,n){const d=new Date(y,m,1);let c=0;while(true){if(d.getDay()===wd&&++c===n)return d;d.setDate(d.getDate()+1)}}
+function lastWd(y,m,wd){const d=new Date(y,m+1,0);while(d.getDay()!==wd)d.setDate(d.getDate()-1);return d}
+function easterOf(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=(h+l-7*m+114)%31+1;return new Date(y,mo-1,da)}
+function usHolidays(y){const f=d=>ymd(d),D=(m,d)=>f(new Date(y,m,d));return{[D(0,1)]:'newyear',[f(nthWd(y,0,1,3))]:'mlk',[f(nthWd(y,1,1,3))]:'presidents',[f(easterOf(y))]:'easter',[f(lastWd(y,4,1))]:'memorial',[D(5,19)]:'juneteenth',[D(6,4)]:'july4',[f(nthWd(y,8,1,1))]:'labor',[f(nthWd(y,10,4,4))]:'thanksgiving',[D(11,24)]:'xmaseve',[D(11,25)]:'xmas',[D(11,31)]:'nye'}}
+/* typical holiday hours by chain (from public 2026 holiday-hour lists; each club can differ). 'x' = closed, 'HH:MM' = closes then, 'o' = normal hours */
+const GDEF={thanksgiving:'x',xmas:'x',xmaseve:'14:00',nye:'18:00',newyear:'18:00',easter:'17:00',july4:'18:00'};
+const GCH=[
+ ['Planet Fitness',{thanksgiving:'13:00',xmaseve:'18:00',xmas:'x',nye:'17:00',newyear:'18:00',easter:'17:00',july4:'18:00'}],
+ ['LA Fitness',{thanksgiving:'x',easter:'x',xmaseve:'12:00',xmas:'x',nye:'17:00',newyear:'18:00',memorial:'18:00',july4:'18:00',labor:'18:00'}],
+ ['24 Hour Fitness',{thanksgiving:'x',xmaseve:'14:00',xmas:'x',nye:'18:00'}],
+ ['Crunch Fitness',{thanksgiving:'14:00',xmaseve:'14:00',xmas:'x',nye:'19:00',newyear:'19:00'}],
+ ['Equinox',{thanksgiving:'14:00',xmaseve:'17:00',xmas:'14:00',nye:'21:00',newyear:'18:00'}],
+ ['Gold’s Gym',{thanksgiving:'x',xmaseve:'12:00',xmas:'x',nye:'12:00',newyear:'18:00'}],
+ ['EōS Fitness',{thanksgiving:'x',xmaseve:'14:00',xmas:'x',nye:'17:00'}],
+ ['VASA Fitness',{thanksgiving:'x',xmaseve:'17:00',xmas:'x',nye:'18:00'}],
+ ['Chuze Fitness',{thanksgiving:'x',xmaseve:'14:00',xmas:'x',nye:'17:00',newyear:'19:00'}],
+ ['PureGym (Blink Fitness)',{thanksgiving:'x',xmas:'x',xmaseve:'14:00',nye:'18:00',newyear:'18:00'}],
+ ['YMCA',{thanksgiving:'x',xmaseve:'14:00',xmas:'x',nye:'14:00',newyear:'x',easter:'x',july4:'x'}],
+ ['Life Time',{thanksgiving:'14:00',xmaseve:'15:00',xmas:'x',nye:'18:00'}],
+ ['Orangetheory Fitness',{thanksgiving:'12:00',xmaseve:'12:00',xmas:'x',nye:'12:00',newyear:'12:00'}],
+ ['Anytime Fitness (24/7 key access)',{}],['Snap Fitness (24/7 key access)',{}],['Workout Anytime (24/7)',{}],
+ ['Esporta Fitness',{thanksgiving:'x',easter:'x',xmaseve:'12:00',xmas:'x',nye:'17:00',newyear:'18:00'}],
+ ['UFC Gym',{thanksgiving:'x',xmaseve:'14:00',xmas:'x',nye:'17:00'}],['Youfit',{thanksgiving:'x',xmaseve:'14:00',xmas:'x',nye:'18:00'}],
+ ['Retro Fitness',{thanksgiving:'x',xmaseve:'14:00',xmas:'x',nye:'18:00'}],['Club Pilates',{thanksgiving:'x',xmaseve:'12:00',xmas:'x',nye:'12:00'}],
+ ['F45 Training',{thanksgiving:'x',xmaseve:'12:00',xmas:'x',nye:'12:00'}],['CorePower Yoga',{thanksgiving:'14:00',xmaseve:'14:00',xmas:'x',nye:'17:00'}],
+ ['Bay Club',{thanksgiving:'14:00',xmaseve:'16:00',xmas:'x',nye:'18:00'}],['Golds / independent gym (typical hours)',GDEF]];
+const g24=n=>/24\/7|key access/i.test(n||'');
+function gsch(){const s=settings().gymSched||{};return{name:s.name||'',home:!!s.home,addr:s.addr||'',rules:s.rules||null,custom:s.custom||{},remind:s.remind==null?30:+s.remind,on:s.on!==false,days:Array.isArray(s.days)&&s.days.length===7?s.days:['20:00','20:00','','20:00','20:00','20:00','']}}
+function gsave(o){put({...settings(),gymSched:{...gsch(),...o}},1)}
+function gRules(sc){sc=sc||gsch();if(sc.home)return{};if(sc.rules)return sc.rules;const ch=GCH.find(c=>sc.name&&(sc.name===c[0]||sc.name.toLowerCase().startsWith(c[0].toLowerCase().replace(/ \(.*$/,''))));if(ch)return ch[1];return g24(sc.name)?{}:GDEF}
+/* is the gym open at hh:mm on date d? returns {open, why} */
+function gymOpenAt(d,hm,sc){sc=sc||gsch();if(sc.home)return{open:true};const c=sc.custom[d];if(c==='x')return{open:false,why:tx('You marked it closed')};
+  if(c&&/^\d\d:\d\d$/.test(c)&&hm>=c)return{open:false,why:tx('Closes at')+' '+fmtTime(c)};
+  const hk=usHolidays(+d.slice(0,4))[d];if(!hk)return{open:true};const r=gRules(sc)[hk];const hn=tx(GHOL[hk]);
+  if(r==='x')return{open:false,why:hn+': '+tx('closed'),hol:hn};if(r&&/^\d\d:\d\d$/.test(r)&&hm>=addMin(r,-45))return{open:false,why:hn+': '+tx('closes at')+' '+fmtTime(r),hol:hn};return{open:true,hol:hn,note:r&&r!=='o'?tx('Holiday hours')+' · '+tx('closes')+' '+fmtTime(r):''}}
+function addMin(hm,m){const[h,mi]=hm.split(':').map(Number);const t=Math.max(0,Math.min(1439,h*60+mi+m));return pad(Math.floor(t/60))+':'+pad(t%60)}
+const wdOf=d=>{const x=pd(d).getDay();return(x+6)%7};
+function gymPlanFor(d){const sc=gsch(),hm=sc.days[wdOf(d)];if(!hm)return{rest:true};const f=gymWeek()[wdOf(d)];if(f==='Rest')return{rest:true};const o=gymOpenAt(d,hm,sc);return{hm,focus:f,...o}}
+/* in-app reminder + phone alerts (skip closed) */
+function gymTick(){const sc=gsch();if(!sc.on)return;const t=today(),p=gymPlanFor(t);if(p.rest||!p.open)return;const now=new Date(),hm=pad(now.getHours())+':'+pad(now.getMinutes()),at=addMin(p.hm,-sc.remind);if(hm<at||hm>p.hm)return;
+  if(list('visit').some(x=>x.date===t))return;let said={};try{said=JSON.parse(localStorage.getItem('mr-avenir.gymrem')||'{}')}catch(_){}if(said[t])return;said={[t]:1};try{localStorage.setItem('mr-avenir.gymrem',JSON.stringify(said))}catch(_){}
+  const msg=`🏋️ ${tx('Gym at')} ${fmtTime(p.hm)}${sc.home?' ('+tx('home')+')':sc.name?' · '+sc.name:''}: ${p.focus} ${tx('day')}.${p.note?' '+p.note+'.':''}`;toast(msg);try{notify('Mr Avenir',msg)}catch(_){}}
+setInterval(gymTick,60000);setTimeout(gymTick,4000);
+{const _alu=alUpcoming;alUpcoming=function(){const out=_alu();try{const sc=gsch();if(sc.on){const now=Date.now();for(let i=0;i<3;i++){const d=addDays(today(),i),p=gymPlanFor(d);if(p.rest||!p.open)continue;const x=pd(d);const[h,m]=addMin(p.hm,-sc.remind).split(':').map(Number);x.setHours(h,m,0,0);const f=x.getTime();if(f>now+60000)out.push({k:'gym@'+d+'@'+p.hm+'@'+(sc.name||'')+(sc.home?'h':''),f,ti:`🏋️ ${tx('Gym at')} ${fmtTime(p.hm)} · ${p.focus}`,m:(sc.home?tx('Home workout'):sc.name||tx('Your gym'))+(p.note?' · '+p.note:'')})}}}catch(_){}return out}}
+/* card */
+function gymSchedCard(){const sc=gsch(),t=today(),p=gymPlanFor(t);const up=[];for(let i=0;i<60&&up.length<3;i++){const d=addDays(t,i),hk=usHolidays(+d.slice(0,4))[d];if(hk){const hm=sc.days[wdOf(d)]||'20:00';const o=gymOpenAt(d,hm,sc);up.push([d,hk,o])}}
+  return`<section class="card" id="gymsched"><div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">📍 ${tx('My gym and schedule')}</h2><button class="btn ghost sm" data-gsedit="1">${tx('Edit')}</button></div>
+  <div class="kv"><span>${tx('Where')}</span><b>${sc.home?'🏠 '+tx('Home workout'):esc(sc.name||tx('Not set yet'))}</b></div>
+  <div class="kv"><span>${tx('Today')}</span><span>${p.rest?tx('Rest day'):!p.open?`<b class="bad">🚫 ${esc(p.why)}</b><span class="meta"> · ${tx('no reminder today')}</span>`:`<b>${fmtTime(p.hm)}</b> · ${esc(p.focus)}${p.note?`<span class="meta"> · ${esc(p.note)}</span>`:''}`}</span></div>
+  <div class="gdays">${WDAYS.map((w,i)=>{const r=!sc.days[i]||gymWeek()[i]==='Rest';return`<div class="${r?'':'on'}"><b>${tx(w).slice(0,3)}</b><span>${r?tx('Rest'):fmtTime(sc.days[i]).replace(':00','')}</span></div>`}).join('')}</div>
+  <h3 style="margin:14px 0 4px">${tx('Coming holidays')}</h3>${up.map(([d,hk,o])=>`<div class="kv"><span>${fmtDay(d)} · ${tx(GHOL[hk])}</span><span class="${o.open?'':'bad'}">${sc.home?tx('Home: not affected'):o.open?(o.note||tx('Open as usual')):'🚫 '+tx('Skipped')}</span></div>`).join('')}
+  <p class="meta" style="margin:8px 0 0">${tx('Holiday hours are typical for your chain from public 2026 lists. Clubs can differ: tap Edit to mark a day closed or set your club’s hours.')}</p></section>`}
+function gymSchedSheet(){const sc=gsch();const tm=v=>`<input class="f" type="time" value="${esc(v)}" style="min-width:110px">`;
+  openSheet(`<h2>${tx('My gym and schedule')}</h2>
+  <label class="l">${tx('Where do you work out?')}</label>
+  <div class="row wrap" style="gap:8px;margin-bottom:8px"><button class="btn sm ${sc.home?'':'ghost'}" data-gshome="1">🏠 ${tx('Home workout')}</button><button class="btn sm ghost" data-gsnear="1">📍 ${tx('Gyms near me')}</button></div>
+  <input class="f" id="gsq" placeholder="${tx('Start typing your gym name')}" value="${sc.home?'':esc(sc.name)}" autocomplete="off"><div id="gsres" class="gsres"></div>
+  <label class="l" style="margin-top:12px">${tx('Workout time each day (leave empty for rest days)')}</label>
+  <div class="gstimes">${WDAYS.map((w,i)=>`<label><span>${tx(w).slice(0,3)}</span><input class="f" type="time" data-gsday="${i}" value="${esc(sc.days[i])}"></label>`).join('')}</div>
+  <div class="row wrap" style="gap:6px;margin:6px 0 10px"><button class="btn ghost sm" data-gsall="06:00">${tx('Mornings')}</button><button class="btn ghost sm" data-gsall="12:00">${tx('Noon')}</button><button class="btn ghost sm" data-gsall="18:00">${tx('Evenings')}</button><button class="btn ghost sm" data-gsall="20:00">${tx('Nights')}</button></div>
+  <label class="l">${tx('Remind me before')}</label><select class="f" id="gsrem">${[0,15,30,45,60,90].map(m=>`<option value="${m}"${sc.remind===m?' selected':''}>${m?m+' min':tx('At the time')}</option>`).join('')}</select>
+  <label class="l" style="margin-top:10px">${tx('Mark a day closed (or closing early) at your club')}</label><div class="row" style="gap:6px"><input class="f" type="date" id="gscd" style="flex:1"><input class="f" type="time" id="gsct" title="${tx('Closes at (empty = closed all day)')}" style="width:120px"><button class="btn ghost sm" data-gscadd="1">${tx('Add')}</button></div>
+  <div class="meta" style="margin:6px 0">${Object.entries(sc.custom).sort().map(([d,v])=>`${fmtDay(d)}: ${v==='x'?tx('closed'):tx('closes')+' '+fmtTime(v)} <a class="tap" data-gscdel="${d}">✕</a>`).join(' · ')||''}</div>
+  <div class="row" style="gap:8px;margin-top:12px"><button class="btn" data-gssave="1">${tx('Save')}</button><button class="btn ghost" data-gsclose="1">${tx('Cancel')}</button></div>`);
+  window.__gsHome=sc.home}
+let gsT=0,gsSeq=0;
+function gsSearch(q){const el=$('gsres');if(!el)return;q=(q||'').trim();const lq=q.toLowerCase();
+  const ch=GCH.map(c=>c[0]).filter(n=>!lq||n.toLowerCase().includes(lq)).slice(0,8);
+  el.innerHTML=ch.map(n=>`<button class="gsopt" data-gspick="${esc(n)}">🏋️ ${esc(n)}</button>`).join('')+(q?`<button class="gsopt" data-gspick="${esc(q)}">✎ ${tx('Use')} “${esc(q)}”</button>`:'');
+  clearTimeout(gsT);if(q.length<3||!navigator.onLine)return;const my=++gsSeq;gsT=setTimeout(()=>{fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&countrycodes=us&limit=8&q='+encodeURIComponent(q+' gym')).then(r=>r.json()).then(a=>{if(my!==gsSeq||!$('gsres'))return;const add=(a||[]).filter(x=>x.name).map(x=>{const parts=(x.display_name||'').split(', ');return{n:x.name,addr:parts.slice(1,4).join(', ')}});
+    if(add.length)$('gsres').insertAdjacentHTML('beforeend',`<div class="meta" style="margin:6px 0 2px">${tx('Places in the US')}</div>`+add.map(x=>`<button class="gsopt" data-gspick="${esc(x.n)}" data-gsaddr="${esc(x.addr)}">📍 ${esc(x.n)}<span class="meta"> · ${esc(x.addr)}</span></button>`).join(''))}).catch(()=>{})},700)}
+function gsNear(){if(!navigator.geolocation){toast(tx('Location is not available on this device.'));return}toast(tx('Finding gyms near you…'));
+  navigator.geolocation.getCurrentPosition(pos=>{const{latitude:la,longitude:lo}=pos.coords;const q=`[out:json][timeout:15];(node["leisure"="fitness_centre"](around:8000,${la},${lo});way["leisure"="fitness_centre"](around:8000,${la},${lo}););out center 40;`;
+    fetch('https://overpass-api.de/api/interpreter',{method:'POST',body:'data='+encodeURIComponent(q)}).then(r=>r.json()).then(j=>{const el=$('gsres');if(!el)return;const d=(a,b)=>Math.hypot(a-la,(b-lo)*Math.cos(la*Math.PI/180))*111;
+      const xs=(j.elements||[]).filter(e=>e.tags&&e.tags.name).map(e=>{const y=e.lat||e.center&&e.center.lat,x=e.lon||e.center&&e.center.lon;return{n:e.tags.name,addr:[e.tags['addr:street'],e.tags['addr:city']].filter(Boolean).join(', '),km:d(y,x)}}).sort((a,b)=>a.km-b.km).slice(0,15);
+      el.innerHTML=xs.length?xs.map(x=>`<button class="gsopt" data-gspick="${esc(x.n)}" data-gsaddr="${esc(x.addr)}">📍 ${esc(x.n)}<span class="meta"> · ${(x.km*0.621).toFixed(1)} mi${x.addr?' · '+esc(x.addr):''}</span></button>`).join(''):`<p class="meta">${tx('No gyms found nearby. Type the name instead.')}</p>`}).catch(()=>toast(tx('Could not search right now. Type the name instead.')))},()=>toast(tx('Location was not allowed. Type the name instead.')),{timeout:12000,maximumAge:600000})}
+document.addEventListener('input',e=>{if(e.target.id==='gsq'){window.__gsHome=false;document.querySelector('[data-gshome]')?.classList.add('ghost');gsSearch(e.target.value)}});
+document.addEventListener('focusin',e=>{if(e.target.id==='gsq'&&!$('gsres').innerHTML)gsSearch(e.target.value)});
+document.addEventListener('click',e=>{let b;
+  if(e.target.closest('[data-gsedit]')){gymSchedSheet();return}
+  if(e.target.closest('[data-gsclose]')){closeSheet();return}
+  if(b=e.target.closest('[data-gshome]')){window.__gsHome=!window.__gsHome;b.classList.toggle('ghost',!window.__gsHome);if(window.__gsHome){$('gsq').value='';$('gsres').innerHTML=''}return}
+  if(e.target.closest('[data-gsnear]')){gsNear();return}
+  if(b=e.target.closest('[data-gspick]')){$('gsq').value=b.dataset.gspick;$('gsq').dataset.addr=b.dataset.gsaddr||'';window.__gsHome=false;document.querySelector('[data-gshome]')?.classList.add('ghost');$('gsres').innerHTML='';return}
+  if(b=e.target.closest('[data-gsall]')){document.querySelectorAll('[data-gsday]').forEach((x,i)=>{if(x.value||!document.querySelector('[data-gsday][value]:not([value=""])'))x.value=b.dataset.gsall;else x.value=b.dataset.gsall});return}
+  if(e.target.closest('[data-gscadd]')){const d=$('gscd').value,t=$('gsct').value;if(!d)return;const sc=gsch();gsave({custom:{...sc.custom,[d]:t||'x'}});gymSchedSheetKeep();return}
+  if(b=e.target.closest('[data-gscdel]')){const sc=gsch(),c={...sc.custom};delete c[b.dataset.gscdel];gsave({custom:c});gymSchedSheetKeep();return}
+  if(e.target.closest('[data-gssave]')){const days=[...document.querySelectorAll('[data-gsday]')].map(x=>x.value||'');const name=window.__gsHome?'':($('gsq').value||'').trim();gsave({home:!!window.__gsHome,name,addr:$('gsq').dataset.addr||'',days,remind:+$('gsrem').value,rules:null});closeSheet();render();toast('✓ '+tx('Gym schedule saved'));try{alSchedule&&alSchedule()}catch(_){}return}});
+function gymSchedSheetKeep(){const days=[...document.querySelectorAll('[data-gsday]')].map(x=>x.value||'');const name=$('gsq')?$('gsq').value:'';gsave({days});gymSchedSheet();if($('gsq'))$('gsq').value=name}
+/* voice */
+function gymSchedAnswer(q){const l=q.toLowerCase();
+  if(/\b(is|will) (the |my )?gym (be )?(open|closed)\b|\bgym (open|closed) (today|tomorrow)\b/.test(l)){const d=/tomorrow/.test(l)?addDays(today(),1):today();const p=gymPlanFor(d),sc=gsch();if(sc.home)return tx('You work out at home, so holidays don’t matter.');const hm=p.hm||sc.days[wdOf(d)]||'20:00';const o=gymOpenAt(d,hm,sc);return o.open?`${sc.name||tx('Your gym')} ${tx('should be open at')} ${fmtTime(hm)}${o.note?' ('+o.note+')':''}.`:`${sc.name||tx('Your gym')}: ${o.why}. ${tx('I won’t send a gym reminder that day.')}`}
+  if(/\b(my gym|gym schedule|when do i (work ?out|train|go to the gym))\b/.test(l)){const sc=gsch();return`${sc.home?tx('Home workout'):sc.name||tx('No gym set')}: ${WDAYS.map((w,i)=>sc.days[i]?tx(w).slice(0,3)+' '+fmtTime(sc.days[i]):null).filter(Boolean).join(', ')||tx('no times set')}.`}
+  return null}
+{const _ja2=jarvisAnswer;jarvisAnswer=function(q,ql){const r=gymSchedAnswer(q);return r!=null?r:_ja2.apply(this,arguments)}}
+window.gymDebug=q=>({al:alUpcoming().filter(x=>x.k.startsWith('gym')).map(x=>x.k+' '+new Date(x.f).toString().slice(0,21)),ja:q?jarvisAnswer(q,q.toLowerCase()):null});
 
 start();
 }
