@@ -732,6 +732,38 @@ body.th-bright.th-bright.th-bright .bx-dark .pr{background:conic-gradient(#ff7a1
 .bx-sum{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font-size:13px;color:#5f6b80;margin-bottom:6px}.bx-sum i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px}.bx-sum i.u{background:#2f7bff}.bx-sum i.d{background:#ff7a1a}
 @media(max-width:899px){.bx-tip{display:none!important}.bx-ch{height:180px}}@media(min-width:900px){.bx-sum{display:none}}
 @media(min-width:900px){body.th-bright.th-bright.th-bright nav.tabs a,body.th-bright.th-bright.th-bright nav.tabs .ind{display:none!important}}
+/* ===== Blend v68: blue page, white cards, orange actions ===== */
+body.th-bright.th-bright.th-bright{--bg:#1d4fd6;background:linear-gradient(160deg,#2f7bff 0%,#1d4fd6 45%,#0b1a3d 100%) fixed!important}
+body.th-bright.th-bright.th-bright header.top *{color:#fff!important}
+body.th-bright.th-bright.th-bright header.top .brand small,body.th-bright.th-bright.th-bright header.top .sub{color:#d6e2ff!important}
+body.th-bright.th-bright.th-bright .gsbtn,body.th-bright.th-bright.th-bright header.top a[href="#settings"],body.th-bright.th-bright.th-bright .hcmbtn{background:#ffffff26!important;border:1px solid #ffffff40!important}
+body.th-bright.th-bright.th-bright .gsbtn *,body.th-bright.th-bright.th-bright header.top a[href="#settings"] *,body.th-bright.th-bright.th-bright .hcmbtn *{color:#fff!important;stroke:#fff}
+/* text sitting on the blue page */
+body.th-bright.th-bright.th-bright #view :is(h1,h2,h3,b,strong,span,p,small,.meta,.small,.ps,em,i,label):not(.card *):not(.sheet *):not(.pc *):not(.bx-an *):not(.bx-dark *):not(.bx-soft *):not(.bx-spend *):not(.bx-list *):not(.bx-gym *):not(.seg *):not(button):not(button *):not(.bx-cards *){color:#fff!important}
+body.th-bright.th-bright.th-bright #view .bx-q,body.th-bright.th-bright.th-bright #view .bx-q *{color:#d6e2ff!important}
+body.th-bright.th-bright.th-bright #view .bx-head h1,body.th-bright.th-bright.th-bright #view .bx-head h1 *{color:#fff!important}
+/* main buttons orange, secondary white */
+body.th-bright.th-bright.th-bright #view .bx-pill,body.th-bright.th-bright.th-bright #hcmenu{background:#ff7a1a!important;color:#fff!important;box-shadow:0 6px 18px #ff7a1a55!important}
+body.th-bright.th-bright.th-bright #view .bx-head .bx-ghost{background:#fff!important;color:#0b1a3d!important;border:0!important}
+body.th-bright.th-bright.th-bright #view [data-dashhome],body.th-bright.th-bright.th-bright #view .dashback{background:#fff!important;color:#0b1a3d!important;border:0!important}
+body.th-bright.th-bright.th-bright #view .bx-soft .btn,body.th-bright.th-bright.th-bright #view .bx-soft button{background:#ff7a1a!important;color:#fff!important}
+/* active pills: orange on white cards */
+body.th-bright.th-bright.th-bright #view .seg button.on,body.th-bright.th-bright.th-bright #view .seg a.on{background:#2f7bff!important;color:#fff!important}
+/* no grey: empty bars and tracks become pale blue */
+body.th-bright.th-bright.th-bright .bx-mini i,body.th-bright.th-bright.th-bright .pq-h{background-color:#e3ecff!important}
+body.th-bright.th-bright.th-bright .bx-mini .on i{background:#ff7a1a!important}
+body.th-bright.th-bright.th-bright .bx-soft{background:#e3ecff!important}
+/* side menu: deep blue panel, white icons */
+@media(min-width:900px){
+body.th-bright.th-bright.th-bright nav.tabs{background:#0b1a3d!important;border:0!important}
+body.th-bright.th-bright.th-bright .bxn-brand b{color:#fff!important}
+body.th-bright.th-bright.th-bright .bxnav button{color:#c9d6f5!important}
+body.th-bright.th-bright.th-bright .bxnav button span{background:#ffffff14!important;color:#fff!important}
+body.th-bright.th-bright.th-bright .bxnav button.on{color:#fff!important;background:#ffffff12!important}
+body.th-bright.th-bright.th-bright .bxnav button.on span{background:#ff7a1a!important;color:#fff!important}
+}
+/* phone bottom bar deep blue */
+@media(max-width:899px){body.th-bright.th-bright.th-bright nav.tabs{background:#0b1a3df2!important;border-color:#ffffff1a!important}body.th-bright.th-bright.th-bright nav.tabs a{color:#c9d6f5!important}body.th-bright.th-bright.th-bright nav.tabs a.on{color:#ff7a1a!important}}
 /* responsive + performance */
 .cc::after{top:0;transform:translateY(-80px);animation:sweep2 6s linear infinite;will-change:transform}
 @keyframes sweep2{to{transform:translateY(900px)}}
@@ -870,7 +902,7 @@ body.th-warm.th-sky .orb{background:radial-gradient(circle at 50% 42%,#ffffff 0,
 <div class="app">
   <header class="top">
     <div class="mark" aria-hidden="true" style="overflow:hidden;padding:0"><img src="icons/mra-192.png" alt="" width="38" height="38" style="width:100%;height:100%;display:block"></div>
-    <div class="brand">Mr Avenir<small id="sub">Your personal chief of staff · v67</small></div>
+    <div class="brand">Mr Avenir<small id="sub">Your personal chief of staff · v68</small></div>
     <div class="sync hide" id="sync"><i></i><span>On this device</span></div><a href="#settings" aria-label="Settings" style="margin-left:auto;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);color:var(--mut)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a>
   </header>
   <div id="alerts"></div>
@@ -1667,7 +1699,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-al]'
     const n=await alSchedule();if(n)render()}});
 setTimeout(()=>alSchedule().then(n=>{if(n&&S.route==='settings')render()}).catch(()=>{}),5000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')alSchedule().catch(()=>{})});
-const APP_VERSION='67';
+const APP_VERSION='68';
 document.addEventListener('change',e=>{const id=e.target.id;if(id==='s_vrate'||id==='s_vpitch'){const st=settings();put({...st,[id==='s_vrate'?'vrate':'vpitch']:e.target.value},1);render();if(tts){const n=st.name;tts.speak(`Very good${n?', '+n:''}. How does this sound?`,st.voiceName?{voice:st.voiceName}:undefined)}}});
 function applyLite(){const on=!!(typeof settings==='function'&&settings().lite);document.body.classList.toggle('lite',on);window.__lite=on;if(!on)window.__bgGo&&window.__bgGo()}
 /* ---------- standalone app: key, speech, Claude API, free local assistant ---------- */
@@ -4310,7 +4342,7 @@ function hcHome(cards){const d=new Date(),h=d.getHours(),nm=settings().name||'';
 document.addEventListener('click',e=>{const b=e.target.closest('[data-bxtab]');if(b){window.__bxTab=b.dataset.bxtab;render();e.stopImmediatePropagation()}},true);
 /* computer: a white side menu with labels, like the example */
 function bxNav(){const nav=document.querySelector('nav.tabs');if(!nav||nav.querySelector('.bxnav'))return;const d=document.createElement('div');d.className='bxnav';
-  d.innerHTML=`<div class="bxn-brand"><img src="icons/mra-180.png" alt=""><b>Mr Avenir</b></div>`+[['home','🏠','Home'],['money','💰','Money'],['gym','🏋️','Gym'],['cal','📅','Calendar'],['people','👥','People'],['tasks','✅','Tasks'],['menu','☰','All dashboards'],['search','🔍','Search']].map(([k,i,l])=>`<button data-bxn="${k}"><span>${i}</span>${tx(l)}</button>`).join('');nav.prepend(d)}
+  d.innerHTML=`<div class="bxn-brand"><img src="icons/mra-180.png" alt=""><b>Mr Avenir</b></div>`+(()=>{const IC={home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',money:'<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/>',gym:'<path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',people:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M17.5 14c2 .3 3.4 1.9 4 4.5"/>',tasks:'<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 12.5l3 3 5-6"/>',menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',search:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>'};return[['home','Home'],['money','Money'],['gym','Gym'],['cal','Calendar'],['people','People'],['tasks','Tasks'],['menu','All dashboards'],['search','Search']].map(([k,l])=>`<button data-bxn="${k}"><span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC[k]}</svg></span>${tx(l)}</button>`)})().join('');nav.prepend(d)}
 setTimeout(bxNav,60);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-bxn]');if(!b)return;e.stopImmediatePropagation();const k=b.dataset.bxn;
   if(k==='home'){window.__dash=null;go('home');render()}else if(k==='menu'){window.__dash='menu';go('home');render()}else if(k==='search'){document.querySelector('[data-gsearch]')?.click()}else{window.__dash=null;(DGO[k]||(()=>{}))()}window.scrollTo(0,0)},true);
