@@ -645,6 +645,21 @@ body.calm #view>.card,body.calm #view section.card{border-radius:24px;background
 .phm{max-width:420px}
 .hcmbtn{margin-left:auto!important}.hcmbtn+[data-gsearch],.hcmbtn+.gsbtn{margin-left:8px!important}
 .phm{max-width:340px!important;width:100%}
+/* v66: the rest of every dashboard page matches the new cards */
+body.calm #view .card,body.calm #view section.card,body.calm .sheet .card{background:#0a1222!important;border:1px solid #1b2a46!important;border-radius:24px!important;box-shadow:none!important;backdrop-filter:none!important}
+body.calm #view .card h2{font-size:16px!important;font-weight:600!important;letter-spacing:0!important;color:#fff!important}
+body.calm #view .card .meta,body.calm #view .card .small{color:#9fb0cc}
+body.calm #view .chip,body.calm #view .btn.ghost{border-radius:999px!important}
+body.calm #view .kv{border-color:#1b2a46!important}
+body.calm #view .card .big,body.calm #view .card .num{font-weight:300!important}
+/* v66 Home, inspired by the "Good morning" example */
+.hx-top{grid-column:1/-1;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:22px 4px 0}.hx-hi{font-size:30px;font-weight:700;margin:6px 0 0;line-height:1.15}
+.hx-talk{flex:none;border:0;border-radius:999px;background:#fff;color:#0a1222;font:inherit;font-weight:700;font-size:14px;padding:10px 14px;cursor:pointer}
+.hx-q{grid-column:1/-1;font-style:italic;opacity:.72;margin:10px 4px 0;font-size:14px;line-height:1.45;cursor:pointer}
+.hx-hero{grid-column:1/-1;display:flex;align-items:center;gap:16px;margin:22px 0 0;padding:18px;border-radius:26px;border:1px solid #1b2a46;background:#000;color:#fff;font:inherit;text-align:left;cursor:pointer}.hx-hero .pr{margin:0;flex:none}
+.hx-hb{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.hx-hb small{font-size:11px;letter-spacing:.14em;opacity:.65;font-weight:700}.hx-hb b{font-size:21px;line-height:1.2}.hx-hb span{font-size:14px;color:#c9d4e6}.hx-hb em{font-style:normal;font-size:12px;color:#ff8a3d;font-weight:700;margin-top:2px}.hx-ar{font-size:28px;opacity:.6}
+.hx-row{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}.hx-m{display:flex;flex-direction:column;gap:4px;padding:14px 12px;border-radius:20px;border:1px solid #1b2a46;background:#0a1222;color:#fff;font:inherit;text-align:left;cursor:pointer;min-width:0}.hx-m span{font-size:12px;color:#9fb0cc}.hx-m b{font-size:22px;font-weight:300;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hx-m em{font-style:normal;font-size:11px;color:#9fb0cc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(min-width:700px){.hx-top,.hx-q,.hx-hero,.hx-row{max-width:620px;margin-left:auto;margin-right:auto;width:100%}}
 /* responsive + performance */
 .cc::after{top:0;transform:translateY(-80px);animation:sweep2 6s linear infinite;will-change:transform}
 @keyframes sweep2{to{transform:translateY(900px)}}
@@ -783,7 +798,7 @@ body.th-warm.th-sky .orb{background:radial-gradient(circle at 50% 42%,#ffffff 0,
 <div class="app">
   <header class="top">
     <div class="mark" aria-hidden="true" style="overflow:hidden;padding:0"><img src="icons/mra-192.png" alt="" width="38" height="38" style="width:100%;height:100%;display:block"></div>
-    <div class="brand">Mr Avenir<small id="sub">Your personal chief of staff · v65</small></div>
+    <div class="brand">Mr Avenir<small id="sub">Your personal chief of staff · v66</small></div>
     <div class="sync hide" id="sync"><i></i><span>On this device</span></div><a href="#settings" aria-label="Settings" style="margin-left:auto;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);color:var(--mut)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a>
   </header>
   <div id="alerts"></div>
@@ -1580,7 +1595,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-al]'
     const n=await alSchedule();if(n)render()}});
 setTimeout(()=>alSchedule().then(n=>{if(n&&S.route==='settings')render()}).catch(()=>{}),5000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')alSchedule().catch(()=>{})});
-const APP_VERSION='65';
+const APP_VERSION='66';
 document.addEventListener('change',e=>{const id=e.target.id;if(id==='s_vrate'||id==='s_vpitch'){const st=settings();put({...st,[id==='s_vrate'?'vrate':'vpitch']:e.target.value},1);render();if(tts){const n=st.name;tts.speak(`Very good${n?', '+n:''}. How does this sound?`,st.voiceName?{voice:st.voiceName}:undefined)}}});
 function applyLite(){const on=!!(typeof settings==='function'&&settings().lite);document.body.classList.toggle('lite',on);window.__lite=on;if(!on)window.__bgGo&&window.__bgGo()}
 /* ---------- standalone app: key, speech, Claude API, free local assistant ---------- */
@@ -4041,11 +4056,22 @@ function hcNext(){const t=today(),now=new Date(),hm=pad(now.getHours())+':'+pad(
   try{const tk=openTasks().filter(x=>!x.due||x.due<=t).sort((a,b)=>(a.due||'9').localeCompare(b.due||'9'))[0];if(tk)return{ic:'✅',a:esc(tk.title),b:tx('To do today'),go:'tasks'}}catch(_){}
   try{const e=list('event').filter(e=>e.date>t).sort((a,b)=>(a.date+(a.time||'')).localeCompare(b.date+(b.time||'')))[0];if(e)return{ic:'📅',a:esc(e.title),b:fmtDay(e.date)+(e.time?' · '+fmtTime(e.time):''),go:'cal'}}catch(_){}
   return{ic:'🌙',a:tx('Nothing planned'),b:tx('Enjoy your free time'),go:'day'}}
+function hcDay(){const t=today();let tot=0,dn=0;try{const pl=planOf(t);(pl&&pl.objs||[]).forEach(o=>{tot++;if(o.done===true)dn++})}catch(_){}
+  try{list('task').filter(x=>x.due===t||(x.done&&(x.doneAt||'').startsWith(t))).forEach(x=>{tot++;if(x.done)dn++})}catch(_){}return{tot,dn}}
 function hcHome(cards){const d=new Date(),h=d.getHours(),nm=settings().name||'';let q=['',''];try{q=quoteAt(+settings().qi||0)}catch(_){}
-  const g=h<12?tx('Good morning'):h<18?tx('Good afternoon'):tx('Good evening'),n=hcNext();
-  return`<section class="hc"><div class="hc-date">${d.toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric'}).toUpperCase()}</div><h1 class="hc-hi">${g}${nm?', '+esc(nm):''}</h1>${q[0]?`<p class="hc-q" data-hcq="1">“${esc(q[0])}”</p>`:''}</section>
+  const g=h<12?tx('Good morning'):h<18?tx('Good afternoon'):tx('Good evening'),n=hcNext(),dy=hcDay(),p=dy.tot?dy.dn/dy.tot:0;
+  let bl=0;try{const mo=today().slice(0,7);list('bill').forEach(b=>{if(!billPaid(b,mo))bl+=+b.amount||0})}catch(_){}
+  const ot=(()=>{try{return openTasks().filter(x=>!x.due||x.due<=today()).length}catch(_){return 0}})();
+  let gy='—',gs=tx('Rest day');try{const gp=gymPlanFor(today());if(!gp.rest&&gp.hm){gy=fmtTime(gp.hm);gs=gp.open?esc(gp.focus||'')+' '+tx('day'):tx('Gym closed')}}catch(_){}
+  return`<section class="hx-top"><div><div class="hc-date">${d.toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric'}).toUpperCase()}</div><h1 class="hx-hi">${g}${nm?', '+esc(nm):''}</h1></div><button class="hx-talk" data-dash="talk">🎙 ${tx('Talk')}</button></section>
+  ${q[0]?`<p class="hx-q" data-hcq="1">“${esc(q[0])}”</p>`:''}
+  <button class="hx-hero" data-dash="${n.go}"><div class="pr" style="--p:${(p*100).toFixed(0)};--c:#ff8a3d;width:84px;height:84px"><div class="pr-i" style="width:62px;height:62px;background:#000"><b style="font-size:17px">${dy.tot?Math.round(p*100)+'%':n.ic}</b></div></div><div class="hx-hb"><small>${tx('NEXT UP')}</small><b>${n.a}</b><span>${n.b}</span>${dy.tot?`<em>${dy.dn}/${dy.tot} ${tx('done today')}</em>`:''}</div><span class="hx-ar">›</span></button>
+  <div class="hx-row">
+   <button class="hx-m" data-dash="tasks"><span>${tx('Tasks')}</span><b>${ot}</b><em>${tx('for today')}</em></button>
+   <button class="hx-m" data-dash="money"><span>${tx('Bills left')}</span><b>${bl?pM(bl).replace(/\.00$/,''):'✓'}</b><em>${tx('this month')}</em></button>
+   <button class="hx-m" data-dash="gym"><span>${tx('Gym')}</span><b>${gy}</b><em>${gs}</em></button>
+  </div>
   ${cards}
-  <button class="hc-next" data-dash="${n.go}"><small>${tx('NEXT UP')}</small><span class="hc-ni">${n.ic}</span><b>${n.a}</b><span>${n.b}</span></button>
   <div class="hc-sp"></div>
   <button class="hc-menu" id="hcmenu" data-hcmenu="1">☰ ${tx('Menu')}</button>`}
 {const _hm=home;home=function(){
@@ -4153,14 +4179,19 @@ function proTrade(){const tr=list('trade').filter(x=>x.exit).sort((a,b)=>(a.date
 function proLearn(){const sk=list('skill');return pGrid([pCard('Skills',pBig(String(sk.length),'You are learning')),pCard('Practice',pBig(Math.round(sk.reduce((a,s)=>a+(+s.mins||0),0)/60*10)/10+'h','In total')),sk.length?pCard('Hours per skill',pBars(sk.slice(0,6).map(s=>Math.round((+s.mins||0)/6)/10),sk.slice(0,6).map(s=>esc(s.title.slice(0,6))),null,v=>v+'h'),'w2'):''])}
 function proCount(kind,lab,sub){const n=list(kind).length;return pGrid([pCard(lab,pBig(String(n),sub))])}
 function proFor(k){try{switch(k){case'money':return proMoney();case'gym':return proGym();case'health':return proHealth();case'tasks':return proTasks();case'cal':return proCal();case'plan':return proPlan();case'people':return proPeople();case'habits':return proHabits();case'goals':return proGoals();case'trade':return proTrade();case'learn':return proLearn();
-  case'food':return pGrid([pCard('Meals planned',pBig(String(list('meal').length),'This week')),pCard('Shopping list',pBig(String(list('shop').filter(x=>!x.done).length),'Items to buy'))]);
-  case'home':return(()=>{const c=list('chore');return pGrid([pCard('Chores',pBig(String(c.length),lifeStat('home')||'')),pCard('Done this week',pRing(c.length?c.filter(x=>x.last&&x.last>=addDays(today(),-7)).length/c.length:0,String(c.filter(x=>x.last&&x.last>=addDays(today(),-7)).length),'done',PB))])})();
-  case'travel':return proCount('trip','Trips',lifeStat('travel')||'');case'notes':return proCount('note','Notes','Ideas and lists');case'journal':return proCount('journal','Journal entries','Your days, written down');
-  case'social':return proCount('post','Posts planned',lifeStat('social')||'');case'design':return proCount('dproj','Design projects',lifeStat('design')||'');case'foot':return pGrid([pCard('Football',pBig('⚽',lifeStat('foot')||'Real Madrid, Ronaldo and the leagues'),'w2')]);
+  case'food':{const d=pDays(7),ml=d.map(x=>{const m=get('ml_'+x)||{};return['b','l','d'].filter(k=>m[k]).length});const sh=list('shop'),left=sh.filter(x=>!x.done).length;return pGrid([pCard('Meals this week',pBig(ml.reduce((a,b)=>a+b,0)+'/21','Planned')),pCard('Shopping list',pRing(sh.length?(sh.length-left)/sh.length:0,String(left),'to buy',PO)),pCard('Meals per day',pBars(ml,d.map(x=>PWD[pd(x).getDay()]),6),'w2','7 days')])}
+  case'home':{const c=list('chore'),t=today(),due=c.filter(x=>!x.last||addDays(x.last,+x.every||7)<=t).length,dw=c.filter(x=>x.last&&x.last>=addDays(t,-7)).length;const d=pDays(28);return pGrid([pCard('Chores due',pBig(String(due),c.length+' '+tx('chores in total'))),pCard('Done this week',pRing(c.length?dw/c.length:0,String(dw),'done',PB)),pCard('Last 4 weeks',pHeat(d.map(x=>({v:c.some(z=>z.last===x)?1:0,o:x===t})),7),'w2')])}
+  case'travel':{const t=today(),tr=list('trip'),nx=tr.filter(x=>(x.end||x.start||x.date||'')>=t).sort((a,b)=>(a.start||a.date||'').localeCompare(b.start||b.date||''))[0];const dl=nx?daysTo(nx.start||nx.date||t):0;return pGrid([pCard('Next trip',nx?pBig(esc(nx.title||tx('Trip')),dl>0?tx('in')+' '+dl+' '+tx('days'):tx('Now')):pBig('—','No trip planned'),'w2'),pCard('Trips',pBig(String(tr.length),'Saved')),pCard('Countdown',pRing(nx&&dl>0?Math.max(0,1-dl/60):nx?1:0,nx?(dl>0?dl+'d':'✈️'):'—','',PO))])}
+  case'notes':{const n=list('note'),pin=n.filter(x=>x.pinned).length,last=n[n.length-1];return pGrid([pCard('Notes',pBig(String(n.length),pin+' '+tx('pinned'))),pCard('Latest',pBig(last?esc((last.title||'').slice(0,18)||'📝'):'—',last?'':'Write your first note'))])}
+  case'journal':{const j=list('journal'),d=pDays(35),set=new Set(j.map(x=>x.date));const m=j.slice(-7).map(x=>+x.mood||0);return pGrid([pCard('Entries',pBig(String(j.length),set.has(today())?'Written today':'Not written today')),pCard('Mood',m.length?pRing(m.reduce((a,b)=>a+b,0)/m.length/5,(m.reduce((a,b)=>a+b,0)/m.length).toFixed(1),'out of 5',PO):pRing(0,'—','',PO)),pCard('Days written',pHeat(d.map(x=>({v:set.has(x)?1:0,o:x===today()})),7),'w2','5 weeks')])}
+  case'social':{const ps=list('post'),ac=list('acct');const st={};ps.forEach(x=>st[x.status||'idea']=(st[x.status||'idea']||0)+1);return pGrid([pCard('Accounts',pBig(String(ac.length),'Networks you use')),pCard('Posts',pBig(String(ps.length),(st.posted||0)+' '+tx('posted'))),ps.length?pCard('Post status',['idea','draft','scheduled','posted'].filter(k=>st[k]).map((k,i)=>pStripe(cap(k),st[k]/ps.length,i%2?PB:PO,String(st[k]))).join(''),'w2'):''])}
+  case'design':{const dp=list('dproj');const st={};dp.forEach(x=>st[x.status||'idea']=(st[x.status||'idea']||0)+1);return pGrid([pCard('Design projects',pBig(String(dp.length),(st.done||0)+' '+tx('done'))),pCard('In progress',pRing(dp.length?(st.doing||st.active||0)/dp.length:0,String(st.doing||st.active||0),'active',PO)),dp.length?pCard('By stage',Object.entries(st).map(([k,n],i)=>pStripe(cap(k),n/dp.length,i%2?PB:PO,String(n))).join(''),'w2'):''])}
+  case'foot':return pGrid([pCard('Football',pBig('⚽ Real Madrid',lifeStat('foot')||'Scores, news and Ronaldo'),'w2')]);
+  case'projects':{const pj=list('project'),a=pj.filter(x=>x.status!=='done').length;return pGrid([pCard('Projects',pBig(String(pj.length),a+' '+tx('active'))),pCard('Finished',pRing(pj.length?(pj.length-a)/pj.length:0,String(pj.length-a),'done',PB))])}
   default:return''}}catch(e){return''}}
 function proIns(h,k){const x=proFor(k);if(!x)return h;const i=h.indexOf('data-dashhome');if(i<0)return x+h;const j=h.indexOf('</div>',i);return j<0?x+h:h.slice(0,j+6)+x+h.slice(j+6)}
 {const _a=lifeView;lifeView=function(){const h=_a();if(!calmOn()||!S.seg.life||S.seg.life==='hub')return h;return proIns(h,S.seg.life)}}
-{const _a=tasksView;tasksView=function(){const h=_a();if(!calmOn())return h;const s=S.seg.tasks;return proIns(h,s==='calendar'?'cal':s==='projects'?'':'tasks')}}
+{const _a=tasksView;tasksView=function(){const h=_a();if(!calmOn())return h;const s=S.seg.tasks;return proIns(h,s==='calendar'?'cal':s==='projects'?'projects':'tasks')}}
 {const _a=planView;planView=function(){const h=_a();return calmOn()?proIns(h,'plan'):h}}
 {const _a=goalsView;goalsView=function(){const h=_a();return calmOn()?proIns(h,S.seg.goals==='habits'?'habits':'goals'):h}}
 {const _a=notesView;notesView=function(){const h=_a();return calmOn()?proIns(h,S.seg.notes==='journal'?'journal':'notes'):h}}
