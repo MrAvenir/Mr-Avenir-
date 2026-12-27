@@ -624,6 +624,27 @@ body.calm #tabs{display:flex!important}body.calm #tabs a{flex:1 1 0!important;wi
 @media(min-width:700px){.hc-menu{bottom:20px}}
 .ank-f{display:flex;gap:6px;overflow-x:auto;margin:10px -2px 6px;padding-bottom:4px;scrollbar-width:none}.ank-c{flex:none;border-radius:999px;border:1px solid color-mix(in srgb,var(--c,#8899aa) 45%,transparent);background:color-mix(in srgb,var(--c,#8899aa) 14%,transparent);color:inherit;font:inherit;font-size:13px;padding:6px 11px;cursor:pointer;white-space:nowrap}.ank-c.on{background:var(--c,#ff8a3d);border-color:var(--c,#ff8a3d);color:#fff;font-weight:700}
 .ank-r{display:flex;align-items:center;gap:12px;padding:11px 10px;margin:6px 0;border-radius:16px;background:color-mix(in srgb,var(--c) 10%,transparent);border-left:4px solid var(--c);cursor:pointer}.ank-i{font-size:24px}.ank-b{flex:1;min-width:0;display:flex;flex-direction:column}.ank-b b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ank-k{font-size:13px;color:var(--c);font-weight:600}.ank-d{text-align:right;display:flex;flex-direction:column;font-size:14px}
+/* Pro dashboards (inspired by the examples): only the app's blue, orange and white */
+.pgrid{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 16px}
+.pc{background:#0a1222;border:1px solid #1b2a46;border-radius:24px;padding:16px;min-width:0;display:flex;flex-direction:column;gap:10px}.pc.w2{grid-column:1/-1}
+.pc-h{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:600;color:#fff}.pc-tag{font-size:12px;font-weight:600;border-radius:999px;padding:4px 10px;background:#fff;color:#0a1222}
+.pb{font-size:32px;font-weight:300;letter-spacing:-.02em;color:#fff;line-height:1.1;display:flex;align-items:center;gap:8px;flex-wrap:wrap;word-break:break-word}.ps{font-size:13px;color:#9fb0cc}
+.pd{font-size:12px;font-weight:700;border-radius:999px;padding:3px 8px;letter-spacing:0}.pd.up{background:#3a8dff33;color:#8cc0ff}.pd.dn{background:#ff8a3d33;color:#ffb27f}
+.pr{--c:#ff8a3d;width:112px;height:112px;border-radius:50%;margin:2px auto;display:grid;place-items:center;background:conic-gradient(var(--c) calc(var(--p)*1%),#ffffff1a 0)}.pr-i{width:84px;height:84px;border-radius:50%;background:#0a1222;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}.pr-i b{font-size:20px;font-weight:500;color:#fff;max-width:76px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pr-i span{font-size:11px;color:#9fb0cc}
+.pdn{display:flex;align-items:center;gap:14px}.pdn .pr{flex:none;width:96px;height:96px}.pdn .pr-i{width:70px;height:70px}.pdl{flex:1;display:flex;flex-direction:column;gap:6px;font-size:12px;min-width:0}.pdl div{display:flex;align-items:center;gap:6px}.pdl i{width:9px;height:9px;border-radius:3px;flex:none}.pdl span{flex:1;color:#c9d4e6;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pqbar{display:flex;align-items:flex-end;gap:8px;height:130px;padding-top:22px}.pbc{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;min-width:0}.pbt{width:100%;max-width:34px;border-radius:10px 10px 4px 4px;background:repeating-linear-gradient(135deg,#3a8dff40 0 6px,#3a8dff22 6px 12px);position:relative}.pbc.hi .pbt{background:#3a8dff}.pbt em{position:absolute;top:-24px;left:50%;transform:translateX(-50%);background:#fff;color:#0a1222;font-style:normal;font-size:11px;font-weight:700;border-radius:8px;padding:2px 6px;white-space:nowrap}.pbc span{font-size:11px;color:#9fb0cc;white-space:nowrap;overflow:hidden;max-width:100%}
+.pst{display:flex;flex-direction:column;gap:6px}.pst-h{display:flex;justify-content:space-between;font-size:13px;color:#c9d4e6}.pst-h b{color:#fff;font-weight:500}.pst-b{height:26px;border-radius:9px;background:repeating-linear-gradient(135deg,#ffffff14 0 6px,#ffffff08 6px 12px);overflow:hidden}.pst-b i{display:flex;height:100%;border-radius:9px;align-items:center;justify-content:flex-end;min-width:34px}.pst-b u{text-decoration:none;font-size:11px;font-weight:700;color:#fff;padding:0 8px}
+.phm{display:grid;gap:5px}.phm i{aspect-ratio:1;border-radius:6px;background:#ffffff10;font-size:10px;font-style:normal;color:#9fb0cc;display:grid;place-items:center}.phm i.pq-h{background:#3a8dff;color:#fff}.phm i.pq-f{background:#ff8a3d;color:#fff}.phm i.pq-o{outline:2px solid #fff;outline-offset:1px}
+.pqln{width:100%;height:90px;display:block}
+.pwk{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.pwk div{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 0;border-radius:16px;background:#ffffff0d}.pwk div.on{background:#fff;color:#0a1222}.pwk span{font-size:11px;opacity:.7}.pwk b{font-size:18px;font-weight:500}.pwk em{font-style:normal;font-size:11px;min-height:14px;color:#ff8a3d;font-weight:700}
+body.calm .seg{border-radius:999px;background:#0a1222;border-color:#1b2a46}body.calm .seg button{border-radius:999px}body.calm .seg button.on{background:#fff;color:#0a1222;box-shadow:none;font-weight:700}
+body.calm #view>.card,body.calm #view section.card{border-radius:24px;background:#0a1222;border-color:#1b2a46}
+@media(min-width:700px){.pgrid{grid-template-columns:repeat(4,1fr)}.pc.w2{grid-column:span 2}}
+.pqln{width:100%!important;height:90px!important;display:block!important;border-radius:0!important;background:none!important}
+.pc:not(.w2) .pdn{flex-direction:column;align-items:stretch}.pc:not(.w2) .pdn .pr{margin:0 auto}
+.phm{max-width:420px}
+.hcmbtn{margin-left:auto!important}.hcmbtn+[data-gsearch],.hcmbtn+.gsbtn{margin-left:8px!important}
+.phm{max-width:340px!important;width:100%}
 /* responsive + performance */
 .cc::after{top:0;transform:translateY(-80px);animation:sweep2 6s linear infinite;will-change:transform}
 @keyframes sweep2{to{transform:translateY(900px)}}
@@ -762,7 +783,7 @@ body.th-warm.th-sky .orb{background:radial-gradient(circle at 50% 42%,#ffffff 0,
 <div class="app">
   <header class="top">
     <div class="mark" aria-hidden="true" style="overflow:hidden;padding:0"><img src="icons/mra-192.png" alt="" width="38" height="38" style="width:100%;height:100%;display:block"></div>
-    <div class="brand">Mr Avenir<small id="sub">Your personal chief of staff · v64</small></div>
+    <div class="brand">Mr Avenir<small id="sub">Your personal chief of staff · v65</small></div>
     <div class="sync hide" id="sync"><i></i><span>On this device</span></div><a href="#settings" aria-label="Settings" style="margin-left:auto;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);color:var(--mut)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a>
   </header>
   <div id="alerts"></div>
@@ -1559,7 +1580,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-al]'
     const n=await alSchedule();if(n)render()}});
 setTimeout(()=>alSchedule().then(n=>{if(n&&S.route==='settings')render()}).catch(()=>{}),5000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')alSchedule().catch(()=>{})});
-const APP_VERSION='64';
+const APP_VERSION='65';
 document.addEventListener('change',e=>{const id=e.target.id;if(id==='s_vrate'||id==='s_vpitch'){const st=settings();put({...st,[id==='s_vrate'?'vrate':'vpitch']:e.target.value},1);render();if(tts){const n=st.name;tts.speak(`Very good${n?', '+n:''}. How does this sound?`,st.voiceName?{voice:st.voiceName}:undefined)}}});
 function applyLite(){const on=!!(typeof settings==='function'&&settings().lite);document.body.classList.toggle('lite',on);window.__lite=on;if(!on)window.__bgGo&&window.__bgGo()}
 /* ---------- standalone app: key, speech, Claude API, free local assistant ---------- */
@@ -4067,6 +4088,83 @@ document.addEventListener('click',e=>{let b;if(b=e.target.closest('[data-annf]')
 /* the form guesses the kind from the name you type, and voice too */
 {const _p4=put;put=function(o,silent){if(o&&o.kind==='anniv'&&(!o.type||o.type==='anniv'||o.type==='other')&&!o._kindSet){const g=annGuess(o.title);if(g&&g!=='bday')o={...o,type:g}}if(o&&o._kindSet){o={...o};delete o._kindSet}return _p4(o,silent)}}
 window.annDebug=()=>list('anniv').map(a=>a.title+'='+(a.type||'anniv'));
+/* ---------- Pro dashboards: a new look per subject, in the app's own blue, orange and white ---------- */
+const PB='#3a8dff',PO='#ff8a3d';
+function pCard(t,body,cls,tag){return`<div class="pc ${cls||''}"><div class="pc-h"><span>${tx(t)}</span>${tag?`<span class="pc-tag">${tx(tag)}</span>`:''}</div>${body}</div>`}
+function pBig(v,sub,d){return`<div class="pb">${v}${d!=null&&isFinite(d)?`<span class="pd ${d>=0?'up':'dn'}">${d>=0?'↑':'↓'} ${Math.abs(Math.round(d))}%</span>`:''}</div>${sub?`<div class="ps">${tx(sub)}</div>`:''}`}
+function pRing(p,center,lab,col){p=Math.max(0,Math.min(1,p||0));return`<div class="pr" style="--p:${(p*100).toFixed(1)};--c:${col||PO}"><div class="pr-i"><b>${center}</b>${lab?`<span>${tx(lab)}</span>`:''}</div></div>`}
+function pDonut(seg,center,lab){const tot=seg.reduce((a,s)=>a+s.v,0)||1;let a=0;const st=seg.map(s=>{const f=a/tot*360,e=(a+=s.v)/tot*360;return`${s.c} ${f}deg ${Math.max(f,e-2)}deg,transparent ${Math.max(f,e-2)}deg ${e}deg`}).join(',');
+  return`<div class="pdn"><div class="pr pdo" style="background:conic-gradient(${st})"><div class="pr-i"><b>${center}</b>${lab?`<span>${tx(lab)}</span>`:''}</div></div><div class="pdl">${seg.map(s=>`<div><i style="background:${s.c}"></i><span>${esc(tx(s.l))}</span><b>${Math.round(s.v/tot*100)}%</b></div>`).join('')}</div></div>`}
+function pBars(v,l,hi,fmt){const m=Math.max(1,...v);hi=hi==null?v.length-1:hi;return`<div class="pqbar">${v.map((x,i)=>`<div class="pbc${i===hi?' hi':''}"><div class="pbt" style="height:${Math.max(4,x/m*100)}%">${i===hi&&x?`<em>${fmt?fmt(x):x}</em>`:''}</div><span>${l[i]||''}</span></div>`).join('')}</div>`}
+function pStripe(lab,p,col,right){p=Math.max(0,Math.min(1,p||0));return`<div class="pst"><div class="pst-h"><span>${tx(lab)}</span><b>${right||''}</b></div><div class="pst-b"><i style="width:${(p*100).toFixed(1)}%;background:${col||PO}"><u>${Math.round(p*100)}%</u></i></div></div>`}
+function pHeat(cells,cols){return`<div class="phm" style="grid-template-columns:repeat(${cols||7},1fr)">${cells.map(c=>`<i class="${c.v>0?(c.v>=1?'pq-f':'pq-h'):''}${c.o?' pq-o':''}" title="${esc(c.t||'')}">${c.l||''}</i>`).join('')}</div>`}
+function pLine(v,lab){if(v.length<2)return'';const W=300,H=90,mn=Math.min(...v),mx=Math.max(...v),r=mx-mn||1;const pts=v.map((x,i)=>[i/(v.length-1)*W,H-8-(x-mn)/r*(H-16)]);const d=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ');const L=pts[pts.length-1];
+  return`<svg class="pqln" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><defs><linearGradient id="plg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${PB}" stop-opacity=".35"/><stop offset="1" stop-color="${PB}" stop-opacity="0"/></linearGradient></defs><path d="${d} L${W} ${H} L0 ${H}Z" fill="url(#plg)"/><path d="${d}" fill="none" stroke="${PB}" stroke-width="2.5" vector-effect="non-scaling-stroke"/><circle cx="${L[0]}" cy="${L[1]}" r="5" fill="#fff" stroke="${PO}" stroke-width="3"/></svg>${lab?`<div class="ps">${lab}</div>`:''}`}
+const pM=n=>{try{return money(n)}catch(_){return'$'+Math.round(n)}};
+function pDays(n){const out=[];for(let i=n-1;i>=0;i--)out.push(addDays(today(),-i));return out}
+function pMonths(n){const t=today(),y=+t.slice(0,4),m=+t.slice(5,7),o=[];for(let i=n-1;i>=0;i--){const d=new Date(y,m-1-i,1);o.push(d.getFullYear()+'-'+pad(d.getMonth()+1))}return o}
+const PMS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],PWD=['S','M','T','W','T','F','S'];
+function pGrid(cards){return`<div class="pgrid">${cards.filter(Boolean).join('')}</div>`}
+function proMoney(){const tx_=list('txn'),mo=today().slice(0,7),ms=pMonths(6);
+  const out=m=>tx_.filter(x=>x.type!=='in'&&(x.date||'').startsWith(m)).reduce((a,x)=>a+(+x.amount||0),0),inc=m=>tx_.filter(x=>x.type==='in'&&(x.date||'').startsWith(m)).reduce((a,x)=>a+(+x.amount||0),0);
+  const sp=out(mo),pr=out(ms[4]),ic=inc(mo);const bills=list('bill');let bt=0,bp=0;bills.forEach(b=>{bt+=+b.amount||0;try{if(billPaid(b,mo))bp+=+b.amount||0}catch(_){}});
+  const cats={};tx_.filter(x=>x.type!=='in'&&(x.date||'').startsWith(mo)).forEach(x=>cats[x.cat||'other']=(cats[x.cat||'other']||0)+(+x.amount||0));const cs=Object.entries(cats).sort((a,b)=>b[1]-a[1]);const top=cs.slice(0,2),rest=cs.slice(2).reduce((a,x)=>a+x[1],0);
+  const seg=[...top.map((c,i)=>({v:c[1],c:i?PB:PO,l:cap(c[0])})),...(rest?[{v:rest,c:'#ffffff',l:'Other'}]:[])];
+  const t=today(),y=+t.slice(0,4),m=+t.slice(5,7),dim=new Date(y,m,0).getDate(),bd={};bills.forEach(b=>{const d=Math.min(dim,+b.day||1);bd[d]=bd[d]||[];bd[d].push(b)});
+  const cells=[];for(let d=1;d<=dim;d++){const bs=bd[d]||[];cells.push({l:d,v:bs.length?(bs.every(b=>{try{return billPaid(b,mo)}catch(_){return false}})?1:.5):0,o:d===+t.slice(8),t:bs.map(b=>b.title).join(', ')})}
+  return pGrid([
+   pCard('Bills this month',pStripe('Paid',bt?bp/bt:0,PO,pM(bp)+' / '+pM(bt))+pStripe('Left to pay',bt?(bt-bp)/bt:0,PB,pM(bt-bp)),'w2'),
+   pCard('Spent this month',pBig(pM(sp),ic?tx('Income')+' '+pM(ic):'',pr?(sp-pr)/pr*100:null)),
+   pCard('Where it goes',cs.length?pDonut(seg,cs.length,'Types'):`<p class="ps">${tx('Add spending to see this')}</p>`),
+   pCard('Monthly spending',pBars(ms.map(out),ms.map(k=>PMS[+k.slice(5)-1]),5,pM),'w2','6 months'),
+   pCard('Bill days',pHeat(cells,7)+`<div class="ps">${tx('Orange: paid · Blue: still to pay')}</div>`,'w2','This month')])}
+function proGym(){const vs=list('visit'),t=today(),mo=t.slice(0,7),ms=pMonths(2);const n=vs.filter(v=>(v.date||'').startsWith(mo)).length,lp=vs.filter(v=>(v.date||'').startsWith(ms[0])).length;
+  const wk=[];for(let i=7;i>=0;i--){const s=addDays(t,-i*7-6),e=addDays(t,-i*7);wk.push(vs.filter(v=>v.date>=s&&v.date<=e).length)}
+  const days=pDays(35),set=new Set(vs.map(v=>v.date));let p=null;try{p=gymPlanFor(t)}catch(_){}
+  let done=0,tot=0;try{const sv=JSON.parse(localStorage.getItem('mr-avenir.gymsets')||'{}')[t]||{};const ex=(gsch().ex||[])[new Date().getDay()]||[];ex.forEach((x,j)=>{tot+=+x.s||0;for(let k=0;k<(+x.s||0);k++)if(sv[j+':'+k])done++})}catch(_){}
+  const lifts=list('lift').length;
+  return pGrid([
+   pCard('Workouts this month',pBig(String(n),tx('Last month')+' '+lp,lp?(n-lp)/lp*100:null)),
+   pCard('Today',tot?pRing(done/tot,done+'/'+tot,'sets',PO):pRing(0,p&&!p.rest?esc(p.focus||'—'):tx('Rest'),p&&!p.rest&&p.hm?fmtTime(p.hm):'',PO)),
+   pCard('Workouts per week',pBars(wk,wk.map((_,i)=>i===7?tx('Now'):'-'+(7-i)+'w'),7),'w2','8 weeks'),
+   pCard('Gym days',pHeat(days.map(d=>({v:set.has(d)?1:0,o:d===t,t:d})),7)+`<div class="ps">${tx('Last 5 weeks')}</div>`,'w2'),
+   pCard('Lifts logged',pBig(String(lifts),'Personal records and sets'))])}
+function proHealth(){const d=pDays(7),hd=d.map(x=>healthDoc(x)),td=hd[6];const w=+td.water||0,sl=hd.map(h=>+h.sleep||0),st=+td.steps||0;const wt=pDays(30).map(x=>+healthDoc(x).weight||0).filter(Boolean);
+  return pGrid([pCard('Water today',pRing(w/8,w+'/8','glasses',PB)),pCard('Steps today',pBig(st?st.toLocaleString():'—','Goal 8,000')+pStripe('',st/8000,PO,'')),
+   pCard('Sleep',pBars(sl,d.map(x=>PWD[pd(x).getDay()]),6,v=>v+'h'),'w2','7 days'),wt.length>1?pCard('Weight',pBig(wt[wt.length-1]+'',wt.length+' '+tx('entries'))+pLine(wt),'w2','30 days'):''])}
+function proTasks(){const all=list('task'),t=today(),open=all.filter(x=>!x.done),od=open.filter(x=>x.due&&x.due<t).length,d7=pDays(7);const dn=all.filter(x=>x.done&&(x.doneAt||x.due||'')>=d7[0]).length;
+  const nx=[];for(let i=0;i<7;i++)nx.push(addDays(t,i));
+  return pGrid([pCard('To do',pBig(String(open.length),od?od+' '+tx('late'):tx('Nothing late'))),pCard('Done this week',pRing(dn+open.length?dn/(dn+open.length):0,String(dn),'done',PO)),
+   pCard('Next 7 days',`<div class="pwk">${nx.map(d=>{const c=open.filter(x=>x.due===d).length,e=list('event').filter(x=>x.date===d).length;return`<div class="${d===t?'on':''}"><span>${PWD[pd(d).getDay()]}</span><b>${+d.slice(8)}</b><em>${c+e?c+e:''}</em></div>`}).join('')}</div>`,'w2')])}
+function proCal(){const t=today(),ev=list('event').filter(e=>e.date>=t).sort((a,b)=>(a.date+(a.time||'')).localeCompare(b.date+(b.time||'')));const nx=[];for(let i=0;i<7;i++)nx.push(addDays(t,i));const e=ev[0];
+  return pGrid([pCard('Next event',e?pBig(esc(e.title),(e.date===t?tx('Today'):fmtDay(e.date))+(e.time?' · '+fmtTime(e.time):'')):pBig('—','Nothing planned'),'w2'),
+   pCard('This week',`<div class="pwk">${nx.map(d=>{const c=list('event').filter(x=>x.date===d).length;return`<div class="${d===t?'on':''}"><span>${PWD[pd(d).getDay()]}</span><b>${+d.slice(8)}</b><em>${c||''}</em></div>`}).join('')}</div>`,'w2')])}
+function proPlan(){const d=pDays(7);let tot=0,dn=0;const cells=d.map(x=>{const p=planOf(x);const o=(p&&p.objs)||[];tot+=o.length;const k=o.filter(z=>z.done===true).length;dn+=k;return{v:o.length?k/o.length:0,l:PWD[pd(x).getDay()],o:x===today()}});
+  return pGrid([pCard('This week',pRing(tot?dn/tot:0,tot?Math.round(dn/tot*100)+'%':'—','kept',PO)),pCard('Objectives done',pBig(dn+'/'+tot,'Last 7 days')),pCard('Day by day',pHeat(cells,7),'w2')])}
+function proPeople(){const ps=list('person'),an=list('anniv'),t=today(),mo=t.slice(5,7);const bm=ps.filter(p=>(p.birthday||'').slice(5,7)===mo).length;const k={};an.forEach(a=>k[a.type||'anniv']=(k[a.type||'anniv']||0)+1);const ks=Object.entries(k).sort((a,b)=>b[1]-a[1]).slice(0,4);
+  return pGrid([pCard('People',pBig(String(ps.length),bm?bm+' '+tx('birthdays this month'):tx('No birthdays this month'))),pCard('Special dates',pBig(String(an.length+ps.filter(p=>p.birthday).length),'Birthdays and anniversaries')),
+   ks.length?pCard('Kinds of dates',ks.map(([kk,n],i)=>pStripe(annIcon(kk)+' '+annName(kk),n/an.length,i%2?PB:PO,String(n))).join(''),'w2'):''])}
+function proHabits(){const hs=list('habit'),d=pDays(35);const cells=d.map(x=>{const n=hs.filter(h=>h.log&&h.log[x]).length;return{v:hs.length?n/hs.length:0,o:x===today(),t:x}});let s=0;for(let i=d.length-1;i>=0;i--){if(hs.some(h=>h.log&&h.log[d[i]]))s++;else if(d[i]!==today())break}
+  const td=hs.filter(h=>h.log&&h.log[today()]).length;return pGrid([pCard('Today',pRing(hs.length?td/hs.length:0,td+'/'+hs.length,'done',PO)),pCard('Streak',pBig(s+' '+tx(s===1?'day':'days'),'In a row')),pCard('Last 5 weeks',pHeat(cells,7),'w2')])}
+function proGoals(){const gs=list('goal').filter(g=>!g.done);return pGrid([pCard('Active goals',pBig(String(gs.length),list('goal').filter(g=>g.done).length+' '+tx('reached'))),
+   ...gs.slice(0,3).map((g,i)=>{const st=g.steps||[];const p=st.length?st.filter(x=>x.done).length/st.length:(+g.progress||0)/100;return pCard(esc(g.title),pRing(p,Math.round(p*100)+'%','',i%2?PB:PO))})])}
+function proTrade(){const tr=list('trade').filter(x=>x.exit).sort((a,b)=>(a.date||'').localeCompare(b.date||''));let c=0;const cum=tr.map(x=>c+=((+x.exit-+x.entry)*(x.side==='short'?-1:1)*(+x.size||1)));const w=tr.filter(x=>(+x.exit-+x.entry)*(x.side==='short'?-1:1)>0).length;
+  return pGrid([pCard('Profit and loss',pBig(pM(c),tr.length+' '+tx('closed trades'))),pCard('Win rate',pRing(tr.length?w/tr.length:0,tr.length?Math.round(w/tr.length*100)+'%':'—','wins',PB)),cum.length>1?pCard('Over time',pLine(cum),'w2'):''])}
+function proLearn(){const sk=list('skill');return pGrid([pCard('Skills',pBig(String(sk.length),'You are learning')),pCard('Practice',pBig(Math.round(sk.reduce((a,s)=>a+(+s.mins||0),0)/60*10)/10+'h','In total')),sk.length?pCard('Hours per skill',pBars(sk.slice(0,6).map(s=>Math.round((+s.mins||0)/6)/10),sk.slice(0,6).map(s=>esc(s.title.slice(0,6))),null,v=>v+'h'),'w2'):''])}
+function proCount(kind,lab,sub){const n=list(kind).length;return pGrid([pCard(lab,pBig(String(n),sub))])}
+function proFor(k){try{switch(k){case'money':return proMoney();case'gym':return proGym();case'health':return proHealth();case'tasks':return proTasks();case'cal':return proCal();case'plan':return proPlan();case'people':return proPeople();case'habits':return proHabits();case'goals':return proGoals();case'trade':return proTrade();case'learn':return proLearn();
+  case'food':return pGrid([pCard('Meals planned',pBig(String(list('meal').length),'This week')),pCard('Shopping list',pBig(String(list('shop').filter(x=>!x.done).length),'Items to buy'))]);
+  case'home':return(()=>{const c=list('chore');return pGrid([pCard('Chores',pBig(String(c.length),lifeStat('home')||'')),pCard('Done this week',pRing(c.length?c.filter(x=>x.last&&x.last>=addDays(today(),-7)).length/c.length:0,String(c.filter(x=>x.last&&x.last>=addDays(today(),-7)).length),'done',PB))])})();
+  case'travel':return proCount('trip','Trips',lifeStat('travel')||'');case'notes':return proCount('note','Notes','Ideas and lists');case'journal':return proCount('journal','Journal entries','Your days, written down');
+  case'social':return proCount('post','Posts planned',lifeStat('social')||'');case'design':return proCount('dproj','Design projects',lifeStat('design')||'');case'foot':return pGrid([pCard('Football',pBig('⚽',lifeStat('foot')||'Real Madrid, Ronaldo and the leagues'),'w2')]);
+  default:return''}}catch(e){return''}}
+function proIns(h,k){const x=proFor(k);if(!x)return h;const i=h.indexOf('data-dashhome');if(i<0)return x+h;const j=h.indexOf('</div>',i);return j<0?x+h:h.slice(0,j+6)+x+h.slice(j+6)}
+{const _a=lifeView;lifeView=function(){const h=_a();if(!calmOn()||!S.seg.life||S.seg.life==='hub')return h;return proIns(h,S.seg.life)}}
+{const _a=tasksView;tasksView=function(){const h=_a();if(!calmOn())return h;const s=S.seg.tasks;return proIns(h,s==='calendar'?'cal':s==='projects'?'':'tasks')}}
+{const _a=planView;planView=function(){const h=_a();return calmOn()?proIns(h,'plan'):h}}
+{const _a=goalsView;goalsView=function(){const h=_a();return calmOn()?proIns(h,S.seg.goals==='habits'?'habits':'goals'):h}}
+{const _a=notesView;notesView=function(){const h=_a();return calmOn()?proIns(h,S.seg.notes==='journal'?'journal':'notes'):h}}
+window.proDebug=k=>proFor(k).length;
 
 start();
 }
