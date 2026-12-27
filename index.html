@@ -739,7 +739,7 @@ body.th-bright.th-bright.th-bright header.top .brand small,body.th-bright.th-bri
 body.th-bright.th-bright.th-bright .gsbtn,body.th-bright.th-bright.th-bright header.top a[href="#settings"],body.th-bright.th-bright.th-bright .hcmbtn{background:#ffffff26!important;border:1px solid #ffffff40!important}
 body.th-bright.th-bright.th-bright .gsbtn *,body.th-bright.th-bright.th-bright header.top a[href="#settings"] *,body.th-bright.th-bright.th-bright .hcmbtn *{color:#fff!important;stroke:#fff}
 /* text sitting on the blue page */
-body.th-bright.th-bright.th-bright #view :is(h1,h2,h3,b,strong,span,p,small,.meta,.small,.ps,em,i,label):not(.card *):not(.sheet *):not(.pc *):not(.bx-an *):not(.bx-dark *):not(.bx-soft *):not(.bx-spend *):not(.bx-list *):not(.bx-gym *):not(.seg *):not(button):not(button *):not(.bx-cards *):not(.bx-card *):not(.bx-pt *){color:#fff!important}
+body.th-bright.th-bright.th-bright #view :is(h1,h2,h3,b,strong,span,p,small,.meta,.small,.ps,em,i,label):not(.card *):not(.sheet *):not(.pc *):not(.bx-an *):not(.bx-dark *):not(.bx-soft *):not(.bx-spend *):not(.bx-list *):not(.bx-gym *):not(.seg *):not(button):not(button *):not(.bx-cards *):not(.bx-card *):not(.bx-pt *):not(.msg *){color:#fff!important}
 body.th-bright.th-bright.th-bright #view .bx-q,body.th-bright.th-bright.th-bright #view .bx-q *{color:#d6e2ff!important}
 body.th-bright.th-bright.th-bright #view .bx-head h1,body.th-bright.th-bright.th-bright #view .bx-head h1 *{color:#fff!important}
 /* main buttons orange, secondary white */
@@ -810,6 +810,15 @@ body.th-bright.th-bright.th-bright #view .wk-i b{font-size:22px;color:#0d1526!im
 @media(max-width:899px){.wk-g{grid-template-columns:1fr 1fr}.bx-grid>.wk-rev{order:0}}
 .wk-b .bx-out{width:auto!important;margin:0!important;padding:0 22px}.bx-dark .wk-air{margin-top:6px}
 body.th-bright.th-bright.th-bright #view .dash-back .wk-air,body.th-bright.th-bright.th-bright #view [data-dashhome] + h1 + .wk-air.wk-air.wk-air.wk-air.wk-air.wk-air.wk-air.wk-air.wk-air.wk-air.wk-air.wk-air.wk-air.wk-air.wk-air.wk-air{color:#1d4fd6!important;background:#fff!important}
+/* v71 own dashboards + open chat */
+.bd-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.bd-row input{flex:1;min-width:0;height:44px;border-radius:14px;padding:0 12px;border:1px solid #dfe6f3;font:inherit;font-size:16px}
+.bd-row #bdIn{flex:2 1 180px}.bd-row #bdDate{flex:1 1 130px}.bd-row #bdAmt{flex:0 1 90px}
+.bd-i{display:flex;align-items:center;gap:10px}.bd-i .t{flex:1;min-width:0;cursor:pointer}.bd-i.done .t b{text-decoration:line-through;opacity:.55}
+.bd-ck{width:30px;height:30px;border-radius:50%;border:2px solid #2f7bff;background:#fff;color:#fff;font-weight:700;flex:none;cursor:pointer}.bd-i.done .bd-ck{background:#ff7a1a;border-color:#ff7a1a}
+.brain-steps{padding-left:18px;line-height:1.7}.brain-steps a{color:#2f7bff;font-weight:600}
+#gemIn{flex:1;min-width:0;height:44px;border-radius:14px;padding:0 12px;border:1px solid #dfe6f3;font:inherit;font-size:16px}
+body.th-bright.th-bright.th-bright .bd-row input,body.th-bright.th-bright.th-bright #gemIn{background:#fff!important;color:#0d1526!important;border:1px solid #dfe6f3!important}
+body.th-bright.th-bright.th-bright .msg.u{background:#ff7a1a!important;border:0!important;color:#fff!important}body.th-bright.th-bright.th-bright .msg.u *{color:#fff!important}
 /* responsive + performance */
 .cc::after{top:0;transform:translateY(-80px);animation:sweep2 6s linear infinite;will-change:transform}
 @keyframes sweep2{to{transform:translateY(900px)}}
@@ -948,7 +957,7 @@ body.th-warm.th-sky .orb{background:radial-gradient(circle at 50% 42%,#ffffff 0,
 <div class="app">
   <header class="top">
     <div class="mark" aria-hidden="true" style="overflow:hidden;padding:0"><img src="icons/mra-192.png" alt="" width="38" height="38" style="width:100%;height:100%;display:block"></div>
-    <div class="brand">Mr Avenir<small id="sub">Your personal chief of staff · v70</small></div>
+    <div class="brand">Mr Avenir<small id="sub">Your personal chief of staff · v71</small></div>
     <div class="sync hide" id="sync"><i></i><span>On this device</span></div><a href="#settings" aria-label="Settings" style="margin-left:auto;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);color:var(--mut)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a>
   </header>
   <div id="alerts"></div>
@@ -1745,7 +1754,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-al]'
     const n=await alSchedule();if(n)render()}});
 setTimeout(()=>alSchedule().then(n=>{if(n&&S.route==='settings')render()}).catch(()=>{}),5000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')alSchedule().catch(()=>{})});
-const APP_VERSION='70';
+const APP_VERSION='71';
 document.addEventListener('change',e=>{const id=e.target.id;if(id==='s_vrate'||id==='s_vpitch'){const st=settings();put({...st,[id==='s_vrate'?'vrate':'vpitch']:e.target.value},1);render();if(tts){const n=st.name;tts.speak(`Very good${n?', '+n:''}. How does this sound?`,st.voiceName?{voice:st.voiceName}:undefined)}}});
 function applyLite(){const on=!!(typeof settings==='function'&&settings().lite);document.body.classList.toggle('lite',on);window.__lite=on;if(!on)window.__bgGo&&window.__bgGo()}
 /* ---------- standalone app: key, speech, Claude API, free local assistant ---------- */
@@ -4448,6 +4457,93 @@ setTimeout(()=>{const v=document.getElementById('view');if(v)new MutationObserve
   wkAir().then(a=>{if(a)render()}).catch(()=>{})},700);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)wkBadge()});
 window.wkDebug={fetch:()=>weather(true).catch(e=>console.log('wx '+e.message)).then(()=>wkAir(true)).then(()=>render()).catch(e=>console.log('air '+e.message)),due:wkDue,badge:()=>window.__wkBadge,review:wkReview,text:()=>wkReviewText(wkReview()),air:wkAirLine,force:v=>{window.__wkForce=v;render()}};
+/* ---------- v71 Vortex brain: your own dashboards, add-anything commands, free open chat (Google Gemini free tier) ---------- */
+const GKK='mr-avenir.gemkey';
+const gemKey=()=>{try{return localStorage.getItem(GKK)||''}catch(_){return''}};
+/* your own dashboards */
+function boards(){return list('board').sort((a,b)=>(a.created||0)-(b.created||0))}
+function boardFind(n){n=(n||'').toLowerCase().replace(/\b(my|the|dashboard|board)\b/g,'').trim();if(!n)return null;return boards().find(b=>b.title.toLowerCase()===n)||boards().find(b=>b.title.toLowerCase().includes(n)||n.includes(b.title.toLowerCase()))}
+function boardNew(t,ic){t=cap((t||'').trim().replace(/[.!?]+$/,''));if(!t)return null;const ex=boardFind(t);if(ex)return ex;const b={id:uid('bd'),kind:'board',title:t,icon:ic||'⭐',created:Date.now()};put(b,1);return b}
+function bitemAdd(b,t,extra){const i={id:uid('bi'),kind:'bitem',board:b.id,title:cap(t.trim()),done:false,created:Date.now(),...(extra||{})};put(i,1);return i}
+function openBoard(id){window.__dash='board:'+id;go('home');render();window.scrollTo(0,0)}
+function boardView(id){const b=get(id);if(!b)return dashBack('Menu','');const it=list('bitem').filter(x=>x.board===id).sort((a,c)=>(a.done-c.done)||((c.created||0)-(a.created||0)));const open=it.filter(x=>!x.done).length;
+  return dashBack(b.title,b.icon)+`<div class="pgrid"><div class="pc"><div class="pc-h"><span>${tx('Items')}</span></div><div class="pb">${it.length}</div><div class="ps">${open} ${tx('open')}</div></div><div class="pc"><div class="pc-h"><span>${tx('Done')}</span></div><div class="pb">${it.length-open}</div><div class="ps">${it.length?Math.round((it.length-open)/it.length*100):0}%</div></div></div>
+  <section class="card bd-add"><h2>${tx('Add to')} ${esc(b.title)}</h2><div class="bd-row"><input id="bdIn" placeholder="${esc(tx('Type anything…'))}" autocomplete="off"><input id="bdDate" type="date" title="${esc(tx('Date (optional)'))}"><input id="bdAmt" type="number" inputmode="decimal" placeholder="$" title="${esc(tx('Amount (optional)'))}"><button class="btn" data-bdadd="${id}">${tx('Add')}</button></div>
+   <p class="meta">${tx('Tip: you can also tell Mr Avenir')} “${tx('add')} … ${tx('to')} ${esc(b.title)}”.</p></section>
+  <section class="card"><div class="list">${it.length?it.map(x=>`<div class="item bd-i${x.done?' done':''}"><button class="bd-ck" data-bdck="${x.id}" aria-label="${tx('Done')}">${x.done?'✓':''}</button><div class="t" data-bded="${x.id}"><b>${esc(x.title)}</b>${x.date||x.amount?`<div class="meta">${x.date?fmtDay(x.date):''}${x.date&&x.amount?' · ':''}${x.amount?pM(+x.amount):''}</div>`:''}</div><button class="btn ghost sm" data-bded="${x.id}">✎</button><button class="btn ghost sm" data-bddel="${x.id}">🗑</button></div>`).join(''):`<p class="meta">${tx('Nothing here yet. Add your first item above.')}</p>`}</div></section>
+  <section class="card"><div class="bd-row"><button class="btn ghost sm" data-bdren="${id}">✎ ${tx('Rename')}</button><button class="btn ghost sm" data-bdrm="${id}">🗑 ${tx('Delete this dashboard')}</button></div></section>`}
+{const _hm3=home;home=function(){const d=window.__dash;if(typeof d==='string'&&d.startsWith('board:'))return boardView(d.slice(6));return _hm3()}}
+{const _dh=dashHome;dashHome=function(){const h=_dh(),bs=boards();const g=`<div class="dash-g"><div class="dash-gh" style="--c:#ff7a1a">${tx('My dashboards')}</div><div class="dash-grid">${bs.map(b=>{const n=list('bitem').filter(x=>x.board===b.id&&!x.done).length;return`<button class="dash-t" style="--c:#ff7a1a" data-dash="board:${b.id}"><span class="dash-i">${esc(b.icon||'⭐')}</span><span class="dash-b"><b>${esc(b.title)}</b><span class="dash-s">${n} ${tx('open')}</span></span></button>`}).join('')}<button class="dash-t" style="--c:#ff7a1a" data-bdnew="1"><span class="dash-i">＋</span><span class="dash-b"><b>${tx('New dashboard')}</b><span class="dash-s">${tx('Car, kids, business… anything')}</span></span></button></div></div>`;
+  return h.replace('<div class="dash">','<div class="dash">'+g)}}
+let bdEdit=null;
+document.addEventListener('click',e=>{let b;
+  if(b=e.target.closest('[data-dash^="board:"]')){e.stopImmediatePropagation();openBoard(b.dataset.dash.slice(6));return}
+  if(e.target.closest('[data-bdnew]')){e.stopImmediatePropagation();const t=prompt(tx('Name your new dashboard (for example: My car)'));if(t&&t.trim()){const nb=boardNew(t);toast(tx('Dashboard created'));openBoard(nb.id)}return}
+  if(b=e.target.closest('[data-bdadd]')){e.stopImmediatePropagation();const v=($('bdIn').value||'').trim();if(!v){$('bdIn').focus();return}const ex={};const d=$('bdDate').value,a=$('bdAmt').value;if(d)ex.date=d;if(a)ex.amount=+a;
+    if(bdEdit){put({...get(bdEdit),title:cap(v),date:d||'',amount:a?+a:''},1);bdEdit=null}else bitemAdd(get(b.dataset.bdadd),v,ex);render();setTimeout(()=>$('bdIn')&&$('bdIn').focus(),30);return}
+  if(b=e.target.closest('[data-bdck]')){e.stopImmediatePropagation();const x=get(b.dataset.bdck);put({...x,done:!x.done},1);render();return}
+  if(b=e.target.closest('[data-bded]')){e.stopImmediatePropagation();const x=get(b.dataset.bded);bdEdit=x.id;$('bdIn').value=x.title;$('bdDate').value=x.date||'';$('bdAmt').value=x.amount||'';$('bdIn').focus();window.scrollTo(0,0);return}
+  if(b=e.target.closest('[data-bddel]')){e.stopImmediatePropagation();if(confirm(tx('Delete this item?'))){del(b.dataset.bddel);render()}return}
+  if(b=e.target.closest('[data-bdren]')){e.stopImmediatePropagation();const x=get(b.dataset.bdren),t=prompt(tx('New name'),x.title);if(t&&t.trim()){put({...x,title:cap(t.trim())},1);render()}return}
+  if(b=e.target.closest('[data-bdrm]')){e.stopImmediatePropagation();if(confirm(tx('Delete this dashboard and everything in it?'))){list('bitem').filter(x=>x.board===b.dataset.bdrm).forEach(x=>del(x.id));del(b.dataset.bdrm);window.__dash='menu';go('home');render()}return}},true);
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.id==='bdIn'){const b=document.querySelector('[data-bdadd]');b&&b.click()}});
+/* commands the built-in assistant now understands */
+function brainCmd(text){const t=text.trim().replace(/[.!]+$/,'');let m;
+  if(m=t.match(/^(?:please\s+)?(?:make|create|build|add|start|set up|open)\s+(?:me\s+)?(?:a\s+|an\s+|my\s+)?(?:new\s+)?(?:dashboard|board|section|page|tracker|space)\s*(?:for|about|called|named|on)?\s+(.+)$/i)){const b=boardNew(m[1].replace(/^(?:my|the)\s+/i,''));setTimeout(()=>openBoard(b.id),400);return`Done. I created your **${b.title}** dashboard. You'll find it in Menu under My dashboards. Tell me “add … to ${b.title}” to fill it.`}
+  if(m=t.match(/^(?:add|put|save)\s+(.+?)\s+(?:to|in|on|into)\s+(?:my\s+|the\s+)?(.+?)(?:\s+dashboard|\s+board|\s+list)?$/i)){const b=boardFind(m[2]);if(b){bitemAdd(b,m[1]);return`Added **${cap(m[1])}** to your ${b.title} dashboard.`}}
+  if(m=t.match(/^(?:show|open|go to)\s+(?:me\s+)?(?:my\s+|the\s+)?(.+?)(?:\s+dashboard|\s+board)$/i)){const b=boardFind(m[1]);if(b){setTimeout(()=>openBoard(b.id),300);return`Opening your ${b.title} dashboard.`}}
+  return null}
+/* free open chat with Google Gemini (free tier, your own free key) */
+const GEMM=['gemini-2.5-flash','gemini-2.5-flash-lite','gemini-2.0-flash'];
+async function gemChat(){const k=gemKey();const st=settings(),now=new Date();
+  const sys=`You are Mr Avenir, a warm, witty, Jarvis-style personal assistant${st.name?' for '+st.name:''}. You can talk about anything in the world, not only the app: answer questions, explain, brainstorm, give ideas, chat. Keep replies short and natural, as if spoken (2-6 sentences unless asked for more). Now: ${now.toString().slice(0,21)}.${curLang()!=='en'?' Always reply in '+UILANGS[curLang()]+'.':''}
+You live inside the user's Mr Avenir app. When the user asks you to add, save, remind or create something in the app, do it by adding one line per item at the very end of your reply, exactly like:
+ADD {"type":"task","title":"Call mom","due":"YYYY-MM-DD"}
+ADD {"type":"event","title":"Dentist","date":"YYYY-MM-DD","time":"HH:MM"}
+ADD {"type":"bill","title":"Netflix","amount":15.99,"day":12}
+ADD {"type":"note","title":"Gift ideas","body":"..."}
+ADD {"type":"dashboard","title":"My car"}
+ADD {"type":"item","dashboard":"My car","title":"Oil change","date":"YYYY-MM-DD","amount":60}
+Only use ADD when the user asked for it. Never send messages, emails, payments or trades. Never give personalised financial or medical advice. The user's own dashboards: ${boards().map(b=>b.title).join(', ')||'none yet'}.`;
+  const hist=chatDoc().msgs.slice(-14).map(m=>({role:m.r==='user'?'user':'model',parts:[{text:(m.c||'…').slice(0,4000)}]}));while(hist.length&&hist[0].role!=='user')hist.shift();
+  let last;for(const md of GEMM){const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${md}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':k},body:JSON.stringify({systemInstruction:{parts:[{text:sys}]},contents:hist,generationConfig:{maxOutputTokens:900,temperature:.8}})});
+    if(r.ok){const j=await r.json();const c=j.candidates&&j.candidates[0];const out=((c&&c.content&&c.content.parts)||[]).map(p=>p.text||'').join('').trim();if(out)return out;last=new Error('empty');continue}
+    last=new Error(r.status===400||r.status===403?'key':r.status===429?'limit':'http '+r.status);if(r.status===400||r.status===403)break}
+  throw last}
+function gemApply(out){const done=[];const txt=out.replace(/^\s*ADD\s+(\{.*\})\s*$/gm,(_,js)=>{try{const a=JSON.parse(js),s=v=>String(v==null?'':v).slice(0,200),dt=v=>/^\d{4}-\d\d-\d\d$/.test(v||'')?v:'';
+    if(a.type==='task'){put({id:uid('t'),kind:'task',title:cap(s(a.title)),due:dt(a.due),done:false,doneOn:'',next:''},1);done.push('Task: '+s(a.title))}
+    else if(a.type==='event'){put({id:uid('e'),kind:'event',title:cap(s(a.title)),date:dt(a.date)||today(),time:/^\d\d:\d\d$/.test(a.time||'')?a.time:'09:00',remind:'15'},1);done.push('Event: '+s(a.title))}
+    else if(a.type==='bill'){const d=String(Math.min(31,Math.max(1,parseInt(a.day)||1)));put({id:uid('b'),kind:'bill',from:billStart({day:d}),title:cap(s(a.title)),type:guessBillType(s(a.title)),remind:'3',amount:+a.amount||0,day:d,paid:{}},1);done.push('Bill: '+s(a.title))}
+    else if(a.type==='note'){put({id:uid('n'),kind:'note',pinned:'',title:cap(s(a.title)),body:String(a.body||'').slice(0,4000)},1);done.push('Note: '+s(a.title))}
+    else if(a.type==='dashboard'){const b=boardNew(s(a.title));if(b)done.push('Dashboard: '+b.title)}
+    else if(a.type==='item'){const b=boardFind(s(a.dashboard))||boardNew(s(a.dashboard));if(b){const ex={};if(dt(a.date))ex.date=dt(a.date);if(+a.amount)ex.amount=+a.amount;bitemAdd(b,s(a.title),ex);done.push(b.title+': '+s(a.title))}}}catch(_){}return''}).trim();
+  if(done.length){try{did.push(...done.map(d=>'Added '+d))}catch(_){}}
+  return txt+(done.length?`\n\n✅ ${tx('Added')}: ${done.join(' · ')}`:'')}
+const NOGET=/didn’t quite catch|couldn’t reach my knowledge|When should I remind you|I don’t know/;
+const APPW=/\b(task|tasks|bill|bills|calendar|event|events|gym|workout|workouts|budget|spent|spending|money|habit|habits|goal|goals|note|notes|journal|brief|plan|objective|objectives|birthday|birthdays|reminder|remind|dashboard|weather|schedule|agenda)\b/i;
+const QW=/^(what|who|whom|why|how|when|where|which|can|could|should|would|will|tell me|explain|do you|does|did|is|are|was|were|give me|write|help me|let'?s|i feel|i'?m|i am|teach|translate|compare|recommend|suggest)\b/i;
+async function gemTry(fallback){try{return gemApply(await gemChat())}catch(e){const w=e&&e.message;return w==='key'?tx('Your Gemini key was refused. Check it in Settings › Open chat.'):w==='limit'?tx('The free Gemini limit is used up for now. It resets tomorrow; I can still do app commands.'):(fallback||tx('I couldn’t reach my brain just now. Please try again in a moment.'))}}
+{const _lwc=localWithControl;localWithControl=async function(text){const c=brainCmd(text);if(c)return c;
+  const on=gemKey()&&navigator.onLine!==false;
+  if(on&&QW.test(text.trim())&&!APPW.test(text))return gemTry();
+  if(on&&/\band\s+(?:also\s+)?(?:add|put|remind|create|make|save|schedule)\b/i.test(text))return gemTry();
+  const r=await _lwc(text);const miss=NOGET.test(r||'');
+  if(miss&&on)return gemTry(r);
+  if(miss&&!gemKey())return r+`\n\n${tx('To talk with me about anything, connect my free brain in **Settings › Open chat** (2 minutes, no card).')}`;
+  return r}}
+/* Settings: Open chat */
+function brainSettings(){const k=gemKey();return`<section class="card" id="brainCard"><h2>🧠 ${tx('Open chat (free)')}</h2>
+  <p class="meta">${tx('Connect a free Google Gemini key and Mr Avenir can talk with you about anything, inside and outside the app, and add things when you ask.')}</p>
+  ${k?`<p><b>${tx('Connected')}</b> · ${tx('key ending')} …${esc(k.slice(-4))}</p><div class="bd-row"><button class="btn sm" data-gem="test">${tx('Test it')}</button><button class="btn ghost sm" data-gem="clear">${tx('Disconnect')}</button></div>`:
+  `<ol class="meta brain-steps"><li>${tx('Open')} <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> ${tx('and sign in with a Google account.')}</li><li>${tx('Tap “Create API key”, then copy it (it starts with AIza).')}</li><li>${tx('Paste it here and tap Save.')}</li></ol>
+   <div class="bd-row"><input id="gemIn" placeholder="AIza…" autocomplete="off"><button class="btn" data-gem="save">${tx('Save')}</button></div>`}
+  <p class="meta">${tx('Free, no card. Your key stays only on this device and is never in backups. What you say in open chat is sent to Google, and on the free tier Google may use it to improve its products, so avoid sharing very private details. App commands like “add a task” still work without it.')}</p></section>`}
+{const _sv=settingsView;settingsView=function(){const h=_sv();const i=h.indexOf('<section');return i<0?h+brainSettings():h.slice(0,i)+brainSettings()+h.slice(i)}}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-gem]');if(!b)return;e.stopImmediatePropagation();const a=b.dataset.gem;
+  if(a==='save'){const v=($('gemIn').value||'').trim();if(!/^AIza[\w-]{20,}$/.test(v)){toast(tx('That doesn’t look like a Gemini key (it starts with AIza)'));return}localStorage.setItem(GKK,v);toast(tx('Open chat connected'));render()}
+  else if(a==='clear'){localStorage.removeItem(GKK);toast(tx('Disconnected'));render()}
+  else if(a==='test'){toast(tx('Testing…'));try{const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=1',{headers:{'x-goog-api-key':gemKey()}});toast(r.ok?tx('It works. Ask me anything.'):tx('Google refused this key.'))}catch(_){toast(tx('No connection right now.'))}}},true);
+window.brainDebug={state:()=>({t:list('task').map(x=>x.title),items:list('bitem').map(x=>x.title+(x.amount?'$'+x.amount:'')+(x.done?'✓':'')),boards:boards().map(b=>b.id)}),boards:()=>boards().map(b=>b.title),apply:gemApply,key:gemKey};
 
 start();
 }
