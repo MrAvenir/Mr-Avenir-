@@ -739,7 +739,7 @@ body.th-bright.th-bright.th-bright header.top .brand small,body.th-bright.th-bri
 body.th-bright.th-bright.th-bright .gsbtn,body.th-bright.th-bright.th-bright header.top a[href="#settings"],body.th-bright.th-bright.th-bright .hcmbtn{background:#ffffff26!important;border:1px solid #ffffff40!important}
 body.th-bright.th-bright.th-bright .gsbtn *,body.th-bright.th-bright.th-bright header.top a[href="#settings"] *,body.th-bright.th-bright.th-bright .hcmbtn *{color:#fff!important;stroke:#fff}
 /* text sitting on the blue page */
-body.th-bright.th-bright.th-bright #view :is(h1,h2,h3,b,strong,span,p,small,.meta,.small,.ps,em,i,label):not(.card *):not(.sheet *):not(.pc *):not(.bx-an *):not(.bx-dark *):not(.bx-soft *):not(.bx-spend *):not(.bx-list *):not(.bx-gym *):not(.seg *):not(button):not(button *):not(.bx-cards *){color:#fff!important}
+body.th-bright.th-bright.th-bright #view :is(h1,h2,h3,b,strong,span,p,small,.meta,.small,.ps,em,i,label):not(.card *):not(.sheet *):not(.pc *):not(.bx-an *):not(.bx-dark *):not(.bx-soft *):not(.bx-spend *):not(.bx-list *):not(.bx-gym *):not(.seg *):not(button):not(button *):not(.bx-cards *):not(.bx-card *):not(.bx-pt *){color:#fff!important}
 body.th-bright.th-bright.th-bright #view .bx-q,body.th-bright.th-bright.th-bright #view .bx-q *{color:#d6e2ff!important}
 body.th-bright.th-bright.th-bright #view .bx-head h1,body.th-bright.th-bright.th-bright #view .bx-head h1 *{color:#fff!important}
 /* main buttons orange, secondary white */
@@ -795,6 +795,21 @@ body.th-bright.th-bright.th-bright #view .bx-pt small{font-size:12.5px;color:#5f
 .bx-card{border-radius:22px!important;padding:16px!important}
 body.th-bright.th-bright.th-bright #view [data-dashhome] + h1{font-size:22px!important}
 }
+/* v70 weekly upgrades */
+.wk-air{display:inline-block;margin-top:6px;padding:3px 10px;border-radius:999px;background:#ffffff1f;color:#fff;font-size:12px;font-weight:600}
+.bx-dark .wk-air{display:block;width:max-content}
+.bx-gym .wk-air,.wk-rev .wk-air{background:#e3ecff;color:#1d4fd6}
+.wk-air.bad{background:#ff7a1a!important;color:#fff!important}
+[data-dashhome] + h1 + .wk-air{margin:0 0 0 4px;background:#fff;color:#1d4fd6}
+.wk-rev{grid-column:1/-1}
+.wk-g{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:12px 0}
+.wk-i{display:flex;flex-direction:column;gap:3px;padding:12px;border-radius:16px;background:#f2f6ff}
+.wk-i .bx-ti{width:28px;height:28px;margin:0 0 4px;background:#2f7bff}.wk-i.or .bx-ti{background:#ff7a1a}
+body.th-bright.th-bright.th-bright #view .wk-i b{font-size:22px;color:#0d1526!important}body.th-bright.th-bright.th-bright #view .wk-i small{color:#5f6b80!important;font-size:12px}
+.wk-b{display:flex;gap:10px;flex-wrap:wrap}
+@media(max-width:899px){.wk-g{grid-template-columns:1fr 1fr}.bx-grid>.wk-rev{order:0}}
+.wk-b .bx-out{width:auto!important;margin:0!important;padding:0 22px}.bx-dark .wk-air{margin-top:6px}
+body.th-bright.th-bright.th-bright #view .dash-back .wk-air,body.th-bright.th-bright.th-bright #view [data-dashhome] + h1 + .wk-air.wk-air.wk-air.wk-air.wk-air.wk-air.wk-air.wk-air.wk-air.wk-air.wk-air.wk-air.wk-air.wk-air.wk-air.wk-air{color:#1d4fd6!important;background:#fff!important}
 /* responsive + performance */
 .cc::after{top:0;transform:translateY(-80px);animation:sweep2 6s linear infinite;will-change:transform}
 @keyframes sweep2{to{transform:translateY(900px)}}
@@ -933,7 +948,7 @@ body.th-warm.th-sky .orb{background:radial-gradient(circle at 50% 42%,#ffffff 0,
 <div class="app">
   <header class="top">
     <div class="mark" aria-hidden="true" style="overflow:hidden;padding:0"><img src="icons/mra-192.png" alt="" width="38" height="38" style="width:100%;height:100%;display:block"></div>
-    <div class="brand">Mr Avenir<small id="sub">Your personal chief of staff · v69</small></div>
+    <div class="brand">Mr Avenir<small id="sub">Your personal chief of staff · v70</small></div>
     <div class="sync hide" id="sync"><i></i><span>On this device</span></div><a href="#settings" aria-label="Settings" style="margin-left:auto;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);color:var(--mut)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a>
   </header>
   <div id="alerts"></div>
@@ -1730,7 +1745,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-al]'
     const n=await alSchedule();if(n)render()}});
 setTimeout(()=>alSchedule().then(n=>{if(n&&S.route==='settings')render()}).catch(()=>{}),5000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')alSchedule().catch(()=>{})});
-const APP_VERSION='69';
+const APP_VERSION='70';
 document.addEventListener('change',e=>{const id=e.target.id;if(id==='s_vrate'||id==='s_vpitch'){const st=settings();put({...st,[id==='s_vrate'?'vrate':'vpitch']:e.target.value},1);render();if(tts){const n=st.name;tts.speak(`Very good${n?', '+n:''}. How does this sound?`,st.voiceName?{voice:st.voiceName}:undefined)}}});
 function applyLite(){const on=!!(typeof settings==='function'&&settings().lite);document.body.classList.toggle('lite',on);window.__lite=on;if(!on)window.__bgGo&&window.__bgGo()}
 /* ---------- standalone app: key, speech, Claude API, free local assistant ---------- */
@@ -4392,6 +4407,47 @@ function bxTitles(){if(!document.body.classList.contains('th-bright'))return;con
     const tn=[...h.childNodes].find(n=>n.nodeType===3&&n.textContent.trim());if(!tn)return;const t=bxStrip(tn.textContent);tn.textContent=t;h.insertAdjacentHTML('afterbegin',bxSvg(BXT[t.toLowerCase()]))})}
 setTimeout(()=>{const v=document.getElementById('view');if(v){new MutationObserver(()=>{try{bxTitles()}catch(_){}}).observe(v,{childList:true,subtree:true});bxTitles()}},50);
 window.bxDebug=Object.assign(window.bxDebug||{},{titles:()=>[...document.querySelectorAll('#view [data-dashhome] + h1, #view .ptitle')].map(h=>h.textContent.trim()+'|'+!!h.querySelector('.bx-ti'))});
+/* ---------- v70 weekly upgrades: icon badge, air quality + UV, Sunday review ---------- */
+function wkDue(){const t=today(),mo=t.slice(0,7),dn=+t.slice(8,10);let n=0;
+  try{n+=list('task').filter(x=>!x.done&&x.due&&x.due<=t).length}catch(_){}
+  try{list('bill').forEach(b=>{if(!billPaid(b,mo)&&(+b.day||0)<=dn)n++})}catch(_){}return n}
+function wkBadge(){try{const n=wkDue();if(navigator.setAppBadge){n?navigator.setAppBadge(n).catch(()=>{}):(navigator.clearAppBadge&&navigator.clearAppBadge().catch(()=>{}))}window.__wkBadge=n}catch(_){}}
+/* air quality: only when weather already works (city set or location already allowed), cached for an hour */
+const WKA='mr-avenir.air';
+function wkAirCached(){try{const c=JSON.parse(localStorage.getItem(WKA)||'null');return c&&Date.now()-c.t<3*3600000?c:null}catch(_){return null}}
+async function wkAir(force){const c=wkAirCached();if(c&&!force&&Date.now()-c.t<3600000)return c;if(!(settings().city||wxCached()))return null;
+  const p=await place();const j=await jget(`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${p.lat}&longitude=${p.lon}&current=us_aqi,uv_index&timezone=auto`);
+  const a={t:Date.now(),aqi:Math.round(j.current.us_aqi),uv:Math.round(j.current.uv_index)};try{localStorage.setItem(WKA,JSON.stringify(a))}catch(_){}return a}
+function wkAqiLabel(q){return q<=50?tx('Air good'):q<=100?tx('Air fair'):q<=150?tx('Air poor for some'):tx('Air unhealthy')}
+function wkAirLine(){const a=wkAirCached(),w=wxCached();if(!a&&!w)return'';const p=[];if(a){p.push(wkAqiLabel(a.aqi));p.push('UV '+a.uv)}if(w)p.push(w.now+w.unit);return p.join(' · ')}
+function wkAirChip(){const l=wkAirLine();return l?`<small class="wk-air${(wkAirCached()||{}).aqi>100?' bad':''}">${esc(l)}</small>`:''}
+/* Sunday weekly review */
+function wkReview(){const t=today(),d0=addDays(t,-6),inW=x=>x&&x>=d0&&x<=t;
+  const sp=list('txn').filter(x=>x.type!=='in'&&inW(x.date)).reduce((a,x)=>a+(+x.amount||0),0);
+  const mo=t.slice(0,7),bills=list('bill'),bp=bills.filter(b=>billPaid(b,mo)).length;
+  const gym=list('visit').filter(x=>inW(x.date)).length;
+  let od=0,ot=0;for(let i=0;i<7;i++){let p=null;try{p=planOf(addDays(t,-i))}catch(_){}const o=(p&&p.objs)||[];ot+=o.length;od+=o.filter(x=>x.done===true).length}
+  const hs=list('habit');let hd=0;hs.forEach(h=>{for(let i=0;i<7;i++)if((h.log||{})[addDays(t,-i)])hd++});
+  return{sp,bp,bt:bills.length,gym,od,ot,hd,ht:hs.length*7}}
+function wkReviewText(r){return`${tx('Here is your week.')} ${tx('You spent')} ${pM(r.sp)}. ${r.bt?`${r.bp} ${tx('of')} ${r.bt} ${tx('bills are paid this month')}. `:''}${tx('You worked out')} ${r.gym} ${r.gym===1?tx('time'):tx('times')}. ${r.ot?`${tx('You kept')} ${r.od} ${tx('of')} ${r.ot} ${tx('objectives')}. `:''}${r.ht?`${tx('Habits done')}: ${r.hd} ${tx('of')} ${r.ht}.`:''}`}
+function wkShow(){const d=new Date(),st=settings();return window.__wkForce||(d.getDay()===0&&st.wkSeen!==today())}
+function wkCard(){if(!wkShow())return'';const r=wkReview(),pct=(a,b)=>b?Math.round(a/b*100):0;
+  const it=[['money',pM(r.sp).replace(/\.\d\d$/,''),tx('Spent this week')],['money',`${r.bp}/${r.bt}`,tx('Bills paid this month')],['gym',r.gym,tx('Workouts')],['goal',r.ot?`${r.od}/${r.ot}`:'–',tx('Objectives kept')],['habit',r.ht?pct(r.hd,r.ht)+'%':'–',tx('Habits done')]];
+  return`<div class="bx-card wk-rev"><div class="bx-sh"><h2>${tx('Your week')}</h2><small>${tx('Sunday review')}</small></div><div class="wk-g">${it.map(([ic,v,l],i)=>`<div class="wk-i${i%2?' or':''}">${bxSvg(ic)}<b>${v}</b><small>${l}</small></div>`).join('')}</div>
+  <div class="wk-b"><button class="bx-btn" data-wkread="1">🔊 ${tx('Read it to me')}</button><button class="bx-out" data-wkok="1">${tx('Got it')}</button></div></div>`}
+{const _hh=hcHome;hcHome=function(cards){let h=_hh(cards);try{
+  h=h.replace('</div><em>›</em></button>',`${wkAirChip()}</div><em>›</em></button>`);
+  const wc=wkCard();if(wc)h=h.replace('<div class="bx-grid">','<div class="bx-grid">'+wc);
+  h=h.replace(/(<div class="bx-card bx-gym"><div class="bx-sh"><h2>[^<]*<\/h2>)/,`$1${wkAirChip()}`)}catch(_){}return h}}
+document.addEventListener('click',e=>{const r=e.target.closest('[data-wkread]'),k=e.target.closest('[data-wkok]');if(!r&&!k)return;e.stopImmediatePropagation();
+  if(r){const t=wkReviewText(wkReview());if(typeof tts!=='undefined'&&tts)tts.speak(t);else toast(t)}
+  if(k){put({...settings(),wkSeen:today()},1);window.__wkForce=0;render()}},true);
+/* Gym dashboard: air and UV under the title */
+function wkGymAir(){const v=document.getElementById('view');if(!v)return;const h=[...v.querySelectorAll('[data-dashhome] + h1')].find(x=>/gym/i.test(x.textContent));if(!h||h.parentElement.querySelector('.wk-air'))return;const c=wkAirChip();if(c)h.insertAdjacentHTML('afterend',c)}
+setTimeout(()=>{const v=document.getElementById('view');if(v)new MutationObserver(()=>{try{wkGymAir();wkBadge()}catch(_){}}).observe(v,{childList:true});wkBadge();
+  wkAir().then(a=>{if(a)render()}).catch(()=>{})},700);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)wkBadge()});
+window.wkDebug={fetch:()=>weather(true).catch(e=>console.log('wx '+e.message)).then(()=>wkAir(true)).then(()=>render()).catch(e=>console.log('air '+e.message)),due:wkDue,badge:()=>window.__wkBadge,review:wkReview,text:()=>wkReviewText(wkReview()),air:wkAirLine,force:v=>{window.__wkForce=v;render()}};
 
 start();
 }
