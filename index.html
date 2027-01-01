@@ -819,6 +819,25 @@ body.th-bright.th-bright.th-bright #view .dash-back .wk-air,body.th-bright.th-br
 #gemIn{flex:1;min-width:0;height:44px;border-radius:14px;padding:0 12px;border:1px solid #dfe6f3;font:inherit;font-size:16px}
 body.th-bright.th-bright.th-bright .bd-row input,body.th-bright.th-bright.th-bright #gemIn{background:#fff!important;color:#0d1526!important;border:1px solid #dfe6f3!important}
 body.th-bright.th-bright.th-bright .msg.u{background:#ff7a1a!important;border:0!important;color:#fff!important}body.th-bright.th-bright.th-bright .msg.u *{color:#fff!important}
+/* v72 ideas from similar apps */
+.tl-l{position:relative;display:flex;flex-direction:column;gap:2px;margin-top:8px}
+.tl-r{display:flex;align-items:center;gap:12px;border:0;background:none;font:inherit;text-align:left;padding:8px 4px;border-radius:14px;cursor:pointer;color:inherit;width:100%}
+.tl-r:hover{background:#f2f6ff}.tl-r.past{opacity:.5}
+.tl-t{width:66px;flex:none;font-size:13px;font-weight:600;color:#5f6b80}
+.tl-d .bx-ti{margin:0;background:#2f7bff}.tl-d.or .bx-ti{background:#ff7a1a}.tl-r.soft .tl-d .bx-ti{background:#e3ecff;color:#1d4fd6}
+.tl-x{display:flex;flex-direction:column;min-width:0}.tl-x b{font-size:15px;color:#0d1526}.tl-x small{font-size:12px;color:#5f6b80}
+.tl-now{display:flex;align-items:center;gap:8px;margin:4px 0;color:#ff7a1a;font-size:12px;font-weight:700}.tl-now::after{content:'';flex:1;height:2px;background:#ff7a1a;border-radius:2px}
+.tl-h{margin:14px 0 4px;font-size:14px;color:#5f6b80!important}.tl-r.any .tl-d{margin-left:4px}
+.ins-g{margin-top:12px}.ins-eq{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:12.5px;color:#5f6b80}
+.pb.neg{color:#ff7a1a!important}.ins-pm{font-size:14px;font-weight:500;color:#5f6b80;margin-left:2px}
+.ins-subs{display:flex;flex-direction:column;gap:6px;margin-top:10px}.ins-subs div{display:flex;justify-content:space-between;font-size:13.5px}.ins-subs span{color:#5f6b80}
+.ins-st{grid-column:1/-1}.ins-sg{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}
+.ins-s{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:12px;border:0;border-radius:16px;background:#f2f6ff;font:inherit;text-align:left;cursor:pointer}
+.ins-s .bx-ti{width:28px;height:28px;margin:0 0 4px;background:#c9d6f5}.ins-s.on .bx-ti{background:#ff7a1a}
+body.th-bright.th-bright.th-bright #view .ins-s b{font-size:22px;color:#0d1526!important}body.th-bright.th-bright.th-bright #view .ins-s small{font-size:12px;color:#5f6b80!important}
+.ins-otd{padding:8px 0;border-bottom:1px solid #eef1f6}.ins-otd:last-child{border:0}.ins-otd small{color:#ff7a1a;font-weight:600}.ins-otd p{margin:4px 0 0}
+@media(max-width:899px){.bx-grid>.ins-st{order:3}.ins-sg{grid-template-columns:1fr 1fr}}
+@media(min-width:900px){.bx-grid>.ins-st{grid-column:1/-1}}
 /* responsive + performance */
 .cc::after{top:0;transform:translateY(-80px);animation:sweep2 6s linear infinite;will-change:transform}
 @keyframes sweep2{to{transform:translateY(900px)}}
@@ -957,7 +976,7 @@ body.th-warm.th-sky .orb{background:radial-gradient(circle at 50% 42%,#ffffff 0,
 <div class="app">
   <header class="top">
     <div class="mark" aria-hidden="true" style="overflow:hidden;padding:0"><img src="icons/mra-192.png" alt="" width="38" height="38" style="width:100%;height:100%;display:block"></div>
-    <div class="brand">Mr Avenir<small id="sub">Your personal chief of staff · v71</small></div>
+    <div class="brand">Mr Avenir<small id="sub">Your personal chief of staff · v72</small></div>
     <div class="sync hide" id="sync"><i></i><span>On this device</span></div><a href="#settings" aria-label="Settings" style="margin-left:auto;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);color:var(--mut)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a>
   </header>
   <div id="alerts"></div>
@@ -1754,7 +1773,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-al]'
     const n=await alSchedule();if(n)render()}});
 setTimeout(()=>alSchedule().then(n=>{if(n&&S.route==='settings')render()}).catch(()=>{}),5000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')alSchedule().catch(()=>{})});
-const APP_VERSION='71';
+const APP_VERSION='72';
 document.addEventListener('change',e=>{const id=e.target.id;if(id==='s_vrate'||id==='s_vpitch'){const st=settings();put({...st,[id==='s_vrate'?'vrate':'vpitch']:e.target.value},1);render();if(tts){const n=st.name;tts.speak(`Very good${n?', '+n:''}. How does this sound?`,st.voiceName?{voice:st.voiceName}:undefined)}}});
 function applyLite(){const on=!!(typeof settings==='function'&&settings().lite);document.body.classList.toggle('lite',on);window.__lite=on;if(!on)window.__bgGo&&window.__bgGo()}
 /* ---------- standalone app: key, speech, Claude API, free local assistant ---------- */
@@ -4544,6 +4563,47 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-gem]
   else if(a==='clear'){localStorage.removeItem(GKK);toast(tx('Disconnected'));render()}
   else if(a==='test'){toast(tx('Testing…'));try{const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=1',{headers:{'x-goog-api-key':gemKey()}});toast(r.ok?tx('It works. Ask me anything.'):tx('Google refused this key.'))}catch(_){toast(tx('No connection right now.'))}}},true);
 window.brainDebug={state:()=>({t:list('task').map(x=>x.title),items:list('bitem').map(x=>x.title+(x.amount?'$'+x.amount:'')+(x.done?'✓':'')),boards:boards().map(b=>b.id)}),boards:()=>boards().map(b=>b.title),apply:gemApply,key:gemKey};
+/* ---------- v72 ideas from similar apps: day timeline (Structured/Tiimo), safe to spend + subscriptions (Copilot/Rocket Money), streaks (Streaks), on this day (Day One) ---------- */
+const hm2m=s=>{const m=/(\d\d):(\d\d)/.exec(s||'');return m?+m[1]*60+ +m[2]:null};
+const m2t=m=>{try{return fmtTime(pad(Math.floor(m/60))+':'+pad(m%60))}catch(_){return pad(Math.floor(m/60))+':'+pad(m%60)}};
+function insTimeline(){const t=today(),now=new Date(),nm=now.getHours()*60+now.getMinutes(),rows=[],any=[];
+  const w=wxCached();if(w&&w.days&&w.days[0]){const r=hm2m((w.days[0].rise||'').slice(11)),s=hm2m((w.days[0].set||'').slice(11));if(r!=null)rows.push({m:r,ic:'sun',a:tx('Sunrise'),k:'soft'});if(s!=null)rows.push({m:s,ic:'sun',a:tx('Sunset'),k:'soft'})}
+  list('event').filter(e=>e.date===t).forEach(e=>{const m=hm2m(e.time);m==null?any.push({ic:'cal',a:e.title,go:'cal'}):rows.push({m,ic:'cal',a:e.title,b:tx('Event'),go:'cal'})});
+  try{const g=gymPlanFor(t);if(g&&!g.rest&&g.hm){const m=hm2m(g.hm);if(m!=null)rows.push({m,ic:'gym',a:(g.focus?tx(g.focus)+' · ':'')+tx('Gym'),b:g.open===false?tx('Gym closed'):'',go:'gym',o:1})}}catch(_){}
+  const dn=+t.slice(8,10),mo=t.slice(0,7);list('bill').filter(b=>+b.day===dn&&!billPaid(b,mo)).forEach(b=>any.push({ic:'money',a:b.title+' · '+pM(+b.amount||0),b:tx('Bill due today'),go:'money',o:1}));
+  list('task').filter(x=>!x.done&&x.due===t).forEach(x=>{const m=hm2m(x.time);m==null?any.push({ic:'tasks',a:x.title,go:'tasks'}):rows.push({m,ic:'tasks',a:x.title,b:tx('Task'),go:'tasks'})});
+  let p=null;try{p=planOf(t)}catch(_){}((p&&p.objs)||[]).forEach(o=>any.push({ic:'goal',a:o.text||o.title||'',b:tx('Objective'),go:'plan',done:o.done===true}));
+  rows.sort((a,b)=>a.m-b.m);let out='',put_=false;
+  rows.forEach(r=>{if(!put_&&r.m>nm){out+=`<div class="tl-now"><span>${tx('Now')} · ${m2t(nm)}</span></div>`;put_=true}
+    out+=`<button class="tl-r${r.k?' '+r.k:''}${r.m<nm?' past':''}" ${r.go?`data-dash="${r.go}"`:''}><span class="tl-t">${m2t(r.m)}</span><span class="tl-d${r.o?' or':''}">${bxSvg(r.ic)}</span><span class="tl-x"><b>${esc(r.a)}</b>${r.b?`<small>${esc(r.b)}</small>`:''}</span></button>`});
+  if(!put_)out+=`<div class="tl-now"><span>${tx('Now')} · ${m2t(nm)}</span></div>`;
+  return`<section class="card tl"><div class="bx-sh"><h2>${tx('Your day, hour by hour')}</h2></div><div class="tl-l">${out}</div>${any.length?`<h3 class="tl-h">${tx('Anytime today')}</h3>${any.map(r=>`<button class="tl-r any${r.done?' past':''}" data-dash="${r.go}"><span class="tl-d${r.o?' or':''}">${bxSvg(r.ic)}</span><span class="tl-x"><b>${esc(r.a)}</b>${r.b?`<small>${esc(r.b)}</small>`:''}</span></button>`).join('')}`:''}</section>`}
+{const _h4=home;home=function(){const h=_h4();if(window.__dash!=='day')return h;try{const i=h.indexOf('dash-back');const j=h.indexOf('</div>',i);return i<0?insTimeline()+h:h.slice(0,j+6)+insTimeline()+h.slice(j+6)}catch(_){return h}}}
+/* money: safe to spend + subscriptions */
+function insSafe(){const t=today(),mo=t.slice(0,7),tx_=list('txn').filter(x=>(x.date||'').startsWith(mo));const inc=tx_.filter(x=>x.type==='in').reduce((a,x)=>a+(+x.amount||0),0),sp=tx_.filter(x=>x.type!=='in').reduce((a,x)=>a+(+x.amount||0),0);
+  const left=list('bill').filter(b=>!billPaid(b,mo)).reduce((a,b)=>a+(+b.amount||0),0);const d=new Date(),dl=new Date(d.getFullYear(),d.getMonth()+1,0).getDate()-d.getDate()+1;const safe=inc-sp-left;return{inc,sp,left,safe,dl,per:safe/dl}}
+function insSubs(){return list('bill').filter(b=>b.type==='sub'||(typeof guessBillType==='function'&&guessBillType(b.title||'')==='sub')).sort((a,b)=>(+b.amount||0)-(+a.amount||0))}
+function insMoney(){const s=insSafe(),subs=insSubs(),mt=subs.reduce((a,b)=>a+(+b.amount||0),0);
+  const safe=pCard('Safe to spend',s.inc?`<div class="pb ${s.safe<0?'neg':''}">${pM(s.safe)}</div><div class="ps">${s.safe>0?`${pM(s.per)} ${tx('a day for the')} ${s.dl} ${tx('days left')}`:tx('Over for this month')}</div><div class="ins-eq"><span>${tx('Income')} ${pM(s.inc)}</span><span>− ${tx('Spent')} ${pM(s.sp)}</span><span>− ${tx('Bills left')} ${pM(s.left)}</span></div>`:`<p class="ps">${tx('Add this month’s income to see how much you can safely spend.')}</p>`,'w2');
+  const sub=pCard('Subscriptions',subs.length?`<div class="pb">${pM(mt)}<small class="ins-pm">/${tx('month')}</small></div><div class="ps">${pM(mt*12)} ${tx('a year')} · ${subs.length} ${tx(subs.length===1?'subscription':'subscriptions')}</div><div class="ins-subs">${subs.slice(0,5).map(b=>`<div><span>${esc(b.title)}</span><b>${pM(+b.amount||0)}</b></div>`).join('')}</div>`:`<p class="ps">${tx('Add bills like Netflix or Spotify and I’ll total what your subscriptions cost a year.')}</p>`);
+  return`<div class="pgrid ins-g">${safe}${sub}</div>`}
+/* streaks */
+function insStreaks(){const t=today();const run=(ok,start)=>{let n=0,d=start;while(n<400&&ok(d)){n++;d=addDays(d,-1)}return n};
+  const from=ok=>ok(t)?run(ok,t):run(ok,addDays(t,-1));
+  const hs=list('habit');let hb=0;hs.forEach(h=>{hb=Math.max(hb,from(d=>!!(h.log||{})[d]))});
+  const objOk=d=>{let p=null;try{p=planOf(d)}catch(_){}const o=(p&&p.objs)||[];return o.length>0&&o.every(x=>x.done===true)};const ob=from(objOk);
+  const js=new Set(list('journal').map(j=>j.date)),jr=from(d=>js.has(d));
+  const vs=list('visit').map(v=>v.date);let gw=0;for(let k=0;k<104;k++){const e=addDays(t,-7*k),s=addDays(e,-6);if(vs.some(v=>v>=s&&v<=e))gw++;else break}
+  return[['habit',hb,tx(hb===1?'day':'days'),tx('Habits'),'habits'],['gym',gw,tx(gw===1?'week':'weeks'),tx('Gym'),'gym'],['goal',ob,tx(ob===1?'day':'days'),tx('Objectives'),'plan'],['book',jr,tx(jr===1?'day':'days'),tx('Journal'),'journal']]}
+function insStreakCard(){const s=insStreaks();return`<div class="bx-card ins-st"><div class="bx-sh"><h2>🔥 ${tx('Streaks')}</h2><small>${tx('Keep them going')}</small></div><div class="ins-sg">${s.map(([ic,n,u,l,go])=>`<button class="ins-s${n?' on':''}" data-dash="${go}">${bxSvg(ic)}<b>${n}</b><small>${u} · ${l}</small></button>`).join('')}</div></div>`}
+{const _hh2=hcHome;hcHome=function(c){const h=_hh2(c);try{const i=h.indexOf('<div class="bx-card bx-gym">');return i<0?h:h.slice(0,i)+insStreakCard()+h.slice(i)}catch(_){return h}}}
+/* on this day */
+function insOnThisDay(){const t=today(),md=t.slice(5),dd=t.slice(8);const hits=[];
+  list('journal').forEach(j=>{const d=j.date||'';if(!d||d===t)return;if(d.slice(5)===md)hits.push({d,lab:(+t.slice(0,4)-+d.slice(0,4))+' '+tx('year ago'),x:j});else if(d.slice(8)===dd&&d<t){const m=(+t.slice(0,4)-+d.slice(0,4))*12+(+t.slice(5,7)-+d.slice(5,7));if(m>0&&m<12)hits.push({d,lab:m+' '+tx(m===1?'month ago':'months ago'),x:j})}});
+  hits.sort((a,b)=>a.d.localeCompare(b.d));if(!hits.length)return'';
+  return pCard('On this day',hits.slice(0,3).map(h=>`<div class="ins-otd"><small>${h.lab} · ${fmtDay(h.d)}</small><p>${esc(((h.x.body||h.x.text||'')+'').slice(0,160))||tx('Mood')+' '+(h.x.mood||'')}</p></div>`).join(''),'w2')}
+{const _pf=proFor;proFor=function(k){let h=_pf(k)||'';try{if(k==='money')h+=insMoney();if(k==='journal'){const o=insOnThisDay();if(o)h+=`<div class="pgrid">${o}</div>`}}catch(_){}return h}}
+window.insDebug={safe:insSafe,subs:()=>insSubs().map(b=>b.title),streaks:insStreaks,otd:()=>!!insOnThisDay(),tl:()=>insTimeline().length};
 
 start();
 }
