@@ -912,6 +912,15 @@ body.th-bright.th-bright.th-bright #view .ins-s b{font-size:22px;color:#0d1526!i
  body.th-bright.th-bright.th-bright.th-bright.th-bright #view [data-dashhome],body.th-bright.th-bright.th-bright.th-bright.th-bright #view .dashback{font-size:0!important;width:38px!important;height:38px!important;min-width:0!important;padding:0!important;border-radius:50%!important;display:inline-grid!important;place-items:center}
  body.th-bright.th-bright.th-bright.th-bright.th-bright #view [data-dashhome]::before,body.th-bright.th-bright.th-bright.th-bright.th-bright #view .dashback::before{content:"‹";font-size:26px;line-height:1;font-weight:700;color:#1d4fd6;margin-top:-3px}
 }
+/* ===== v76 speed and tap response ===== */
+body.th-bright #bg{display:none!important}
+body.th-bright.th-warm::after,body.th-bright::after{display:none!important}
+body.th-bright.th-bright.th-bright .card,body.th-bright.th-bright.th-bright .bx-card,body.th-bright.th-bright.th-bright .pc,body.th-bright.th-bright.th-bright .hz-w{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+@media (max-width:899px){body.th-bright.th-bright.th-bright nav.tabs{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:#fff!important}}
+body.th-bright :is(button,a,[data-dash],[data-bxn],.tap,input,select,label){touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+body.th-bright :is(button,[data-dash],.bx-pt,.bx-li):active{transform:scale(.97)}
+body.th-bright .app::before{transition:none!important}
+html,body{max-width:100%;overflow-x:hidden}
 /* responsive + performance */
 .cc::after{top:0;transform:translateY(-80px);animation:sweep2 6s linear infinite;will-change:transform}
 @keyframes sweep2{to{transform:translateY(900px)}}
@@ -1050,7 +1059,7 @@ body.th-warm.th-sky .orb{background:radial-gradient(circle at 50% 42%,#ffffff 0,
 <div class="app">
   <header class="top">
     <div class="mark" aria-hidden="true" style="overflow:hidden;padding:0"><img src="icons/mra-192.png" alt="" width="38" height="38" style="width:100%;height:100%;display:block"></div>
-    <div class="brand">Mr Avenir<small id="sub">v75 · Your personal chief of staff</small></div>
+    <div class="brand">Mr Avenir<small id="sub">v76 · Your personal chief of staff</small></div>
     <div class="sync hide" id="sync"><i></i><span>On this device</span></div><a href="#settings" aria-label="Settings" style="margin-left:auto;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);color:var(--mut)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a>
   </header>
   <div id="alerts"></div>
@@ -1847,7 +1856,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-al]'
     const n=await alSchedule();if(n)render()}});
 setTimeout(()=>alSchedule().then(n=>{if(n&&S.route==='settings')render()}).catch(()=>{}),5000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')alSchedule().catch(()=>{})});
-const APP_VERSION='75';
+const APP_VERSION='76';
 document.addEventListener('change',e=>{const id=e.target.id;if(id==='s_vrate'||id==='s_vpitch'){const st=settings();put({...st,[id==='s_vrate'?'vrate':'vpitch']:e.target.value},1);render();if(tts){const n=st.name;tts.speak(`Very good${n?', '+n:''}. How does this sound?`,st.voiceName?{voice:st.voiceName}:undefined)}}});
 function applyLite(){const on=!!(typeof settings==='function'&&settings().lite);document.body.classList.toggle('lite',on);window.__lite=on;if(!on)window.__bgGo&&window.__bgGo()}
 /* ---------- standalone app: key, speech, Claude API, free local assistant ---------- */
@@ -4528,6 +4537,9 @@ function bxBot(){const nav=document.querySelector('nav.tabs');if(!nav||nav.query
   nav.appendChild(d);try{moveInd()}catch(_){}}
 {const _r2=render;render=function(){const x=_r2.apply(this,arguments);try{bxBot()}catch(_){}return x}}
 setTimeout(()=>{try{bxBot();moveInd()}catch(_){}},300);
+
+/* v76 speed: no hidden background animation in the Bright look */
+try{let _l=!!window.__lite;Object.defineProperty(window,'__lite',{configurable:true,get(){return _l||document.body.classList.contains('th-bright')},set(v){_l=v}})}catch(_){}
 /* ---------- v70 weekly upgrades: icon badge, air quality + UV, Sunday review ---------- */
 function wkDue(){const t=today(),mo=t.slice(0,7),dn=+t.slice(8,10);let n=0;
   try{n+=list('task').filter(x=>!x.done&&x.due&&x.due<=t).length}catch(_){}
