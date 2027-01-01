@@ -838,6 +838,56 @@ body.th-bright.th-bright.th-bright #view .ins-s b{font-size:22px;color:#0d1526!i
 .ins-otd{padding:8px 0;border-bottom:1px solid #eef1f6}.ins-otd:last-child{border:0}.ins-otd small{color:#ff7a1a;font-weight:600}.ins-otd p{margin:4px 0 0}
 @media(max-width:899px){.bx-grid>.ins-st{order:3}.ins-sg{grid-template-columns:1fr 1fr}}
 @media(min-width:900px){.bx-grid>.ins-st{grid-column:1/-1}}
+/* ===== v73 phone header and bottom bar fixes ===== */
+@media (max-width:899px){
+ body.th-bright::before{content:"";position:fixed;left:0;right:0;top:0;height:var(--top,0px);background:#1d4fd6;z-index:50;pointer-events:none}
+ body.th-bright.th-bright.th-bright header.top{gap:10px;margin-bottom:12px}
+ body.th-bright.th-bright.th-bright header.top .brand{font-size:19px!important;line-height:1.1;white-space:nowrap;text-shadow:none!important;filter:none!important;opacity:1!important}
+ body.th-bright.th-bright.th-bright header.top .brand small{font-size:11px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px;opacity:1!important}
+ body.th-bright.th-bright.th-bright .gsbtn,body.th-bright.th-bright.th-bright header.top a[href="#settings"],body.th-bright.th-bright.th-bright .hcmbtn{background:#fff!important;border:0!important;box-shadow:0 2px 8px #0b1a3d33!important;opacity:1!important;width:40px!important;height:40px!important}
+ body.th-bright.th-bright.th-bright .gsbtn *,body.th-bright.th-bright.th-bright header.top a[href="#settings"] *,body.th-bright.th-bright.th-bright .hcmbtn *{color:#1d4fd6!important;stroke:#1d4fd6!important}
+ body.th-bright.th-bright.th-bright nav.tabs{padding-bottom:max(calc(var(--bot,0px) - 18px),4px)!important}
+ body.th-bright.th-bright.th-bright nav.tabs .in{height:56px!important}
+}
+/* ===== v73 phone look B: white page, blue band on top ===== */
+.bx-todayh{display:none}
+@media (max-width:899px){
+ body.th-bright::before{background:#2f7bff!important}
+ body.th-bright.th-bright.th-bright.th-bright{background:#f2f5fb!important}
+ body.th-bright .app{position:relative;isolation:isolate}
+ body.th-bright .app::before{content:"";position:absolute;left:0;right:0;top:0;height:var(--bandh,200px);background:linear-gradient(155deg,#2f7bff 0%,#1d4fd6 60%,#143aa8 100%);border-radius:0 0 34px 34px;z-index:-1;transition:height .2s}
+ /* text below the band is dark again */
+ body.th-bright.th-bright.th-bright.th-bright #view :is(h1,h2,h3,b,strong,span,p,small,.meta,.small,.ps,em,i,label):not(.card *):not(.sheet *):not(.pc *):not(.bx-an *):not(.bx-dark *):not(.bx-soft *):not(.bx-spend *):not(.bx-list *):not(.bx-gym *):not(.seg *):not(button):not(button *):not(.bx-cards *):not(.bx-card *):not(.bx-pt *):not(.msg *){color:#0d1526!important}
+ body.th-bright.th-bright.th-bright.th-bright #view .bx-head h1,body.th-bright.th-bright.th-bright.th-bright #view .bx-head h1 *,body.th-bright.th-bright.th-bright.th-bright #view > h1,body.th-bright.th-bright.th-bright.th-bright #view > h1 *{color:#fff!important}
+ body.th-bright.th-bright.th-bright.th-bright #view .ptitle,body.th-bright.th-bright.th-bright.th-bright #view .ptitle *:not(.bx-ti *){color:#0d1526!important}
+ body.th-bright.th-bright.th-bright.th-bright #view .ptitle small{color:#5f6b80!important}
+ body.th-bright.th-bright.th-bright.th-bright #view .bx-q,body.th-bright.th-bright.th-bright.th-bright #view .bx-q *{color:#dbe6ff!important}
+ /* next up: white floating card */
+ body.th-bright.th-bright.th-bright.th-bright #view .bx-dark{background:#fff!important;color:#0d1526!important;box-shadow:0 12px 30px #0b1a3d26!important;border:0!important}
+ body.th-bright.th-bright.th-bright.th-bright #view .bx-dark *{color:#0d1526!important}
+ body.th-bright.th-bright.th-bright.th-bright #view .bx-dark span{color:#5f6b80!important}
+ body.th-bright.th-bright.th-bright.th-bright #view .bx-dark em{color:#2f7bff!important;opacity:1}
+ body.th-bright.th-bright.th-bright.th-bright #view .bx-dark .pr{background:conic-gradient(#ff7a1a calc(var(--p)*1%),#e3ecff 0)!important}
+ body.th-bright.th-bright.th-bright.th-bright #view .bx-dark .pr-i{background:#fff!important}
+ body.th-bright.th-bright.th-bright.th-bright #view .bx-dark .pr-i b{color:#0d1526!important}
+ body.th-bright.th-bright.th-bright.th-bright #view .wk-air{background:#fff0e5!important;color:#c2570a!important;border:0!important}
+ /* Today heading and tiles */
+ body.th-bright .bx-todayh{display:block;grid-column:1/-1;order:2;margin:10px 4px -2px;font-size:19px;font-weight:800}
+ body.th-bright.th-bright.th-bright.th-bright #view .bx-todayh{color:#0d1526!important}
+ body.th-bright.th-bright.th-bright.th-bright #view .bx-pt{background:#fff!important;border:0!important;box-shadow:0 2px 12px #0b1a3d12!important;border-radius:22px!important}
+ body.th-bright.th-bright.th-bright.th-bright #view .bx-pt svg{background:#e3ecff!important;color:#2f7bff!important;stroke:#2f7bff!important}
+ body.th-bright.th-bright.th-bright.th-bright #view .bx-pt.or svg{background:#fff0e5!important;color:#ff7a1a!important;stroke:#ff7a1a!important}
+ body.th-bright.th-bright.th-bright.th-bright #view .bx-pt small{color:#5f6b80!important}
+ /* cards: soft white on the light page */
+ body.th-bright.th-bright.th-bright.th-bright #view :is(.card,.bx-card,.pc){box-shadow:0 2px 14px #0b1a3d10!important;border-color:#e6ebf5!important}
+ /* buttons on the band */
+ body.th-bright.th-bright.th-bright.th-bright #view [data-dashhome],body.th-bright.th-bright.th-bright.th-bright #view .dashback{box-shadow:0 2px 8px #0b1a3d26!important}
+ /* bottom bar: white, blue when active */
+ body.th-bright.th-bright.th-bright.th-bright nav.tabs{background:#ffffffee!important;border-top:1px solid #e4e8ef!important}
+ body.th-bright.th-bright.th-bright.th-bright nav.tabs a{color:#8a94a6!important}
+ body.th-bright.th-bright.th-bright.th-bright nav.tabs a.on,body.th-bright.th-bright.th-bright.th-bright nav.tabs a.on *{color:#2f7bff!important}
+ body.th-bright.th-bright.th-bright.th-bright nav.tabs a *{color:inherit!important}
+}
 /* responsive + performance */
 .cc::after{top:0;transform:translateY(-80px);animation:sweep2 6s linear infinite;will-change:transform}
 @keyframes sweep2{to{transform:translateY(900px)}}
@@ -976,7 +1026,7 @@ body.th-warm.th-sky .orb{background:radial-gradient(circle at 50% 42%,#ffffff 0,
 <div class="app">
   <header class="top">
     <div class="mark" aria-hidden="true" style="overflow:hidden;padding:0"><img src="icons/mra-192.png" alt="" width="38" height="38" style="width:100%;height:100%;display:block"></div>
-    <div class="brand">Mr Avenir<small id="sub">Your personal chief of staff · v72</small></div>
+    <div class="brand">Mr Avenir<small id="sub">v73 · Your personal chief of staff</small></div>
     <div class="sync hide" id="sync"><i></i><span>On this device</span></div><a href="#settings" aria-label="Settings" style="margin-left:auto;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);color:var(--mut)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a>
   </header>
   <div id="alerts"></div>
@@ -1773,7 +1823,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-al]'
     const n=await alSchedule();if(n)render()}});
 setTimeout(()=>alSchedule().then(n=>{if(n&&S.route==='settings')render()}).catch(()=>{}),5000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')alSchedule().catch(()=>{})});
-const APP_VERSION='72';
+const APP_VERSION='73';
 document.addEventListener('change',e=>{const id=e.target.id;if(id==='s_vrate'||id==='s_vpitch'){const st=settings();put({...st,[id==='s_vrate'?'vrate':'vpitch']:e.target.value},1);render();if(tts){const n=st.name;tts.speak(`Very good${n?', '+n:''}. How does this sound?`,st.voiceName?{voice:st.voiceName}:undefined)}}});
 function applyLite(){const on=!!(typeof settings==='function'&&settings().lite);document.body.classList.toggle('lite',on);window.__lite=on;if(!on)window.__bgGo&&window.__bgGo()}
 /* ---------- standalone app: key, speech, Claude API, free local assistant ---------- */
@@ -4404,7 +4454,7 @@ function hcHome(cards){const d=new Date(),h=d.getHours(),nm=settings().name||'';
   return`<section class="bx-head"><h1>${g}${nm?', '+esc(nm):''}</h1><button class="bx-pill" id="hcmenu" data-hcmenu="1">☰ ${tx('Menu')}</button><span class="bx-sp"></span><button class="bx-ghost" data-dash="talk">🎙 ${tx('Talk')}</button></section>
   ${q[0]?`<p class="bx-q" data-hcq="1">“${esc(q[0])}”</p>`:''}
   <div class="bx-grid">
-   <div class="bx-ph">${(()=>{const td=today(),tk=list('task').filter(t=>!t.done&&t.due&&t.due<=td).length;let bl=0;try{list('bill').forEach(b=>{if(!billPaid(b,mo))bl+=+b.amount||0})}catch(_){}
+   <h2 class="bx-todayh">${tx('Today')}</h2><div class="bx-ph">${(()=>{const td=today(),tk=list('task').filter(t=>!t.done&&t.due&&t.due<=td).length;let bl=0;try{list('bill').forEach(b=>{if(!billPaid(b,mo))bl+=+b.amount||0})}catch(_){}
      return[['tasks',tk,tx('Tasks today'),'tasks'],['money',pM(bl).replace(/\.\d\d$/,''),tx('Bills left'),'money'],['money',pM(sp).replace(/\.\d\d$/,''),tx('Spent this month'),'money'],['gym',gw.n,tx('Workouts this week'),'gym']].map(([ic,v,l,go],i)=>`<button class="bx-pt${i===1?' or':''}" data-dash="${go}">${bxSvg(ic)}<b>${v}</b><small>${l}</small></button>`).join('')})()}</div>
    <div class="bx-card bx-an"><h2>${tx('Your overview')}</h2><div class="bx-tabs">${tabs.map(([k,l])=>`<button class="${tab===k?'on':''}" data-bxtab="${k}">${tx(l)}</button>`).join('')}</div>${bxChart(tab)}</div>
    <button class="bx-dark" data-dash="${n.go}"><div class="pr" style="--p:${(p*100).toFixed(0)};--c:#ff7a1a;width:64px;height:64px"><div class="pr-i" style="width:48px;height:48px;background:#0b1a3d"><b style="font-size:13px;color:#fff">${dy.tot?Math.round(p*100)+'%':n.ic}</b></div></div><div><b>${n.a}</b><span>${n.b}</span></div><em>›</em></button>
@@ -4435,6 +4485,16 @@ function bxTitles(){if(!document.body.classList.contains('th-bright'))return;con
     const tn=[...h.childNodes].find(n=>n.nodeType===3&&n.textContent.trim());if(!tn)return;const t=bxStrip(tn.textContent);tn.textContent=t;h.insertAdjacentHTML('afterbegin',bxSvg(BXT[t.toLowerCase()]))})}
 setTimeout(()=>{const v=document.getElementById('view');if(v){new MutationObserver(()=>{try{bxTitles()}catch(_){}}).observe(v,{childList:true,subtree:true});bxTitles()}},50);
 window.bxDebug=Object.assign(window.bxDebug||{},{titles:()=>[...document.querySelectorAll('#view [data-dashhome] + h1, #view .ptitle')].map(h=>h.textContent.trim()+'|'+!!h.querySelector('.bx-ti'))});
+
+/* v73 phone look B: blue band behind the top of each page */
+function bxBand(){const app=document.querySelector('.app');if(!app)return;if(innerWidth>=900||!document.body.classList.contains('th-bright')){app.style.removeProperty('--bandh');return}
+  const ar=app.getBoundingClientRect(),v=document.getElementById('view');if(!v)return;let h=0;
+  const nx=v.querySelector('.bx-dark');
+  if(nx){const r=nx.getBoundingClientRect();h=r.top-ar.top+Math.min(56,r.height/2)}
+  else{const t=v.querySelector('[data-dashhome] + h1,#view > h1')||v.querySelector('.ptitle,h1');if(t){const r=t.getBoundingClientRect();h=r.bottom-ar.top+34}else h=160}
+  app.style.setProperty('--bandh',Math.round(h)+'px')}
+{const _r=render;render=function(){const x=_r.apply(this,arguments);requestAnimationFrame(bxBand);setTimeout(bxBand,250);return x}}
+addEventListener('resize',()=>requestAnimationFrame(bxBand));
 /* ---------- v70 weekly upgrades: icon badge, air quality + UV, Sunday review ---------- */
 function wkDue(){const t=today(),mo=t.slice(0,7),dn=+t.slice(8,10);let n=0;
   try{n+=list('task').filter(x=>!x.done&&x.due&&x.due<=t).length}catch(_){}
