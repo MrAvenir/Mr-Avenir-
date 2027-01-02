@@ -938,6 +938,26 @@ html,body{max-width:100%;overflow-x:hidden}
  body.th-bright .app{padding-bottom:calc(var(--bot,0px) + 110px)!important}
 }
 @media(min-width:900px){body.th-bright.th-bright.th-bright nav.tabs{top:0!important;bottom:0!important;height:auto!important;overflow-y:auto}}
+/* ===== v78 Menu page ===== */
+body.th-bright.th-bright.th-bright.th-bright.th-bright #view h1.mn-t{color:#fff!important;font-size:30px;font-weight:800;margin:6px 4px 14px;background:none;-webkit-text-fill-color:#fff}
+.mn{display:grid;gap:16px;grid-column:1/-1}
+@media(min-width:900px){.mn{grid-template-columns:repeat(auto-fill,minmax(300px,1fr));align-items:start}}
+.mn-g h3{margin:0 6px 8px;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+body.th-bright.th-bright.th-bright.th-bright.th-bright #view .mn-g h3{color:#5f6b80!important}
+@media(min-width:900px){body.th-bright.th-bright.th-bright.th-bright.th-bright #view .mn-g h3{color:#dbe6ff!important}}
+body.th-bright.th-bright.th-bright.th-bright.th-bright.th-bright #view .mn-g:first-child h3{color:#dbe6ff!important}
+.mn-c{background:#fff;border-radius:22px;box-shadow:0 2px 14px #0b1a3d12;overflow:hidden}
+.mn-r{display:flex;align-items:center;gap:12px;width:100%;border:0;background:#fff;font:inherit;text-align:left;padding:12px 14px;cursor:pointer;color:#0d1526}
+.mn-r+.mn-r{border-top:1px solid #eef2f8}
+.mn-r:active{background:#f2f5fb}
+.mn-i{flex:none;width:40px;height:40px;border-radius:12px;background:#e3ecff;color:#2f7bff;display:grid;place-items:center}
+.mn-i .bx-ti{background:none!important;width:auto!important;height:auto!important;color:#2f7bff!important;box-shadow:none!important}
+.mn-i svg{width:20px;height:20px;stroke:#2f7bff}
+.mn-r.new .mn-i{background:#ff7a1a;color:#fff}.mn-r.new .mn-i svg{stroke:#fff}
+.mn-b{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+body.th-bright.th-bright.th-bright.th-bright.th-bright #view .mn-b b{font-size:16px;font-weight:700;color:#0d1526!important}
+body.th-bright.th-bright.th-bright.th-bright.th-bright #view .mn-b small{font-size:13px;color:#5f6b80!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.th-bright.th-bright.th-bright.th-bright.th-bright #view .mn-a{font-size:22px;color:#a9b4c8!important}
 /* responsive + performance */
 .cc::after{top:0;transform:translateY(-80px);animation:sweep2 6s linear infinite;will-change:transform}
 @keyframes sweep2{to{transform:translateY(900px)}}
@@ -1076,7 +1096,7 @@ body.th-warm.th-sky .orb{background:radial-gradient(circle at 50% 42%,#ffffff 0,
 <div class="app">
   <header class="top">
     <div class="mark" aria-hidden="true" style="overflow:hidden;padding:0"><img src="icons/mra-192.png" alt="" width="38" height="38" style="width:100%;height:100%;display:block"></div>
-    <div class="brand">Mr Avenir<small id="sub">v77 · Your personal chief of staff</small></div>
+    <div class="brand">Mr Avenir<small id="sub">v78 · Your personal chief of staff</small></div>
     <div class="sync hide" id="sync"><i></i><span>On this device</span></div><a href="#settings" aria-label="Settings" style="margin-left:auto;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);color:var(--mut)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a>
   </header>
   <div id="alerts"></div>
@@ -1873,7 +1893,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-al]'
     const n=await alSchedule();if(n)render()}});
 setTimeout(()=>alSchedule().then(n=>{if(n&&S.route==='settings')render()}).catch(()=>{}),5000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')alSchedule().catch(()=>{})});
-const APP_VERSION='77';
+const APP_VERSION='78';
 document.addEventListener('change',e=>{const id=e.target.id;if(id==='s_vrate'||id==='s_vpitch'){const st=settings();put({...st,[id==='s_vrate'?'vrate':'vpitch']:e.target.value},1);render();if(tts){const n=st.name;tts.speak(`Very good${n?', '+n:''}. How does this sound?`,st.voiceName?{voice:st.voiceName}:undefined)}}});
 function applyLite(){const on=!!(typeof settings==='function'&&settings().lite);document.body.classList.toggle('lite',on);window.__lite=on;if(!on)window.__bgGo&&window.__bgGo()}
 /* ---------- standalone app: key, speech, Claude API, free local assistant ---------- */
@@ -4539,7 +4559,7 @@ window.bxDebug=Object.assign(window.bxDebug||{},{titles:()=>[...document.querySe
 /* v73 phone look B: blue band behind the top of each page */
 function bxBand(){const app=document.querySelector('.app');if(!app)return;if(innerWidth>=900||!document.body.classList.contains('th-bright')){app.style.removeProperty('--bandh');return}
   const ar=app.getBoundingClientRect(),v=document.getElementById('view');if(!v)return;let h=0;
-  const nx=v.querySelector('.bx-dark');
+  const nx=v.querySelector('.bx-dark')||v.querySelector('.mn-c');
   if(nx){const r=nx.getBoundingClientRect();h=r.top-ar.top+Math.min(56,r.height/2)}
   else{const t=v.querySelector('[data-dashhome] + h1,#view > h1')||v.querySelector('.ptitle,h1');if(t){const r=t.getBoundingClientRect();h=r.bottom-ar.top+34}else h=160}
   app.style.setProperty('--bandh',Math.round(h)+'px')}
@@ -4557,6 +4577,18 @@ setTimeout(()=>{try{bxBot();moveInd()}catch(_){}},300);
 
 /* v76 speed: no hidden background animation in the Bright look */
 try{let _l=!!window.__lite;Object.defineProperty(window,'__lite',{configurable:true,get(){return _l||document.body.classList.contains('th-bright')},set(v){_l=v}})}catch(_){}
+
+/* v78 Menu page: clean grouped lists in blue, orange and white */
+function bxMenu(){if(window.__dash!=='menu'||!document.body.classList.contains('th-bright'))return;const v=document.getElementById('view');const d=v&&v.querySelector('.dash');if(!d||d.dataset.mn)return;
+  const MI={day:'sun',tasks:'tasks',cal:'cal',plan:'goal',money:'money',trade:'chart',gym:'gym',health:'health',food:'food',people:'people',house:'home',travel:'plane',goals:'goal',habits:'habit',learn:'book',notes:'note',journal:'pen',foot:'ball',social:'phone',design:'pen',talk:'phone'};
+  const gs=[...d.querySelectorAll('.dash-g')].map(g=>{const h=(g.querySelector('.dash-gh')||{}).textContent||'';
+    const rows=[...g.querySelectorAll('.dash-t')].map(t=>{const k=t.dataset.dash||'',nw=t.hasAttribute('data-bdnew');const b=(t.querySelector('.dash-b b')||{}).textContent||'';const st=(t.querySelector('.dash-s')||{}).textContent||'';
+      const attrs=[...t.attributes].filter(a=>a.name.startsWith('data-')).map(a=>`${a.name}="${esc(a.value)}"`).join(' ');
+      return`<button class="mn-r${nw?' new':''}" ${attrs}><span class="mn-i">${nw?'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>':bxSvg(MI[k]||(k.startsWith('board:')?'note':'dot'))}</span><span class="mn-b"><b>${esc(b)}</b>${st?`<small>${esc(st)}</small>`:''}</span><span class="mn-a">›</span></button>`}).join('');
+    return`<section class="mn-g"><h3>${esc(h)}</h3><div class="mn-c">${rows}</div></section>`}).join('');
+  const back=v.querySelector('.dash-back');if(back)back.outerHTML=`<h1 class="mn-t">${tx('Menu')}</h1>`;
+  d.outerHTML=`<div class="mn" data-mn="1">${gs}</div>`;try{bxBand()}catch(_){}}
+{const _r3=render;render=function(){const x=_r3.apply(this,arguments);try{bxMenu()}catch(e){console.warn(e)}return x}}
 /* ---------- v70 weekly upgrades: icon badge, air quality + UV, Sunday review ---------- */
 function wkDue(){const t=today(),mo=t.slice(0,7),dn=+t.slice(8,10);let n=0;
   try{n+=list('task').filter(x=>!x.done&&x.due&&x.due<=t).length}catch(_){}
