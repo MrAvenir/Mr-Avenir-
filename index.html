@@ -958,6 +958,35 @@ body.th-bright.th-bright.th-bright.th-bright.th-bright.th-bright #view .mn-g:fir
 body.th-bright.th-bright.th-bright.th-bright.th-bright #view .mn-b b{font-size:16px;font-weight:700;color:#0d1526!important}
 body.th-bright.th-bright.th-bright.th-bright.th-bright #view .mn-b small{font-size:13px;color:#5f6b80!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 body.th-bright.th-bright.th-bright.th-bright.th-bright #view .mn-a{font-size:22px;color:#a9b4c8!important}
+/* ===== v79 matching colours everywhere ===== */
+/* computer: the same blues as the phone band, no near-black */
+body.th-bright.th-bright.th-bright.th-bright{--bg:#1d4fd6}
+@media(min-width:900px){
+ body.th-bright.th-bright.th-bright.th-bright{background:linear-gradient(160deg,#2f7bff 0%,#1d4fd6 55%,#1a44bd 100%) fixed!important}
+ body.th-bright.th-bright.th-bright.th-bright nav.tabs{background:#143aa8!important}
+ body.th-bright.th-bright.th-bright.th-bright .bxnav button span{background:#ffffff1f!important}
+ body.th-bright.th-bright.th-bright.th-bright .bxnav button.on{background:#ffffff1f!important}
+ body.th-bright.th-bright.th-bright.th-bright.th-bright #view .bx-dark{background:#fff!important;color:#0d1526!important;box-shadow:0 12px 30px #0b1a3d26!important}
+ body.th-bright.th-bright.th-bright.th-bright.th-bright #view .bx-dark *{color:#0d1526!important}
+ body.th-bright.th-bright.th-bright.th-bright.th-bright #view .bx-dark span{color:#5f6b80!important}
+ body.th-bright.th-bright.th-bright.th-bright.th-bright #view .bx-dark em{color:#2f7bff!important;opacity:1}
+ body.th-bright.th-bright.th-bright.th-bright.th-bright #view .bx-dark .pr{background:conic-gradient(#ff7a1a calc(var(--p)*1%),#e3ecff 0)!important}
+ body.th-bright.th-bright.th-bright.th-bright.th-bright #view .bx-dark .pr-i{background:#fff!important}
+}
+/* one icon style: blue icon in a soft square */
+body.th-bright .bx-ti{border-radius:12px!important}
+body.th-bright.th-bright.th-bright #view [data-dashhome] + h1 .bx-ti,body.th-bright.th-bright.th-bright #view h1 > .bx-ti{background:#fff!important;color:#1d4fd6!important}
+body.th-bright.th-bright.th-bright #view [data-dashhome] + h1 .bx-ti svg,body.th-bright.th-bright.th-bright #view h1 > .bx-ti svg{stroke:#1d4fd6!important}
+body.th-bright.th-bright.th-bright #view .ptitle .bx-ti{background:#e3ecff!important;color:#2f7bff!important}
+body.th-bright.th-bright.th-bright #view .ptitle .bx-ti svg{stroke:#2f7bff!important}
+body.th-bright .bx-av{border-radius:12px!important;background:#e3ecff!important}
+body.th-bright .bx-av .bx-ti{background:none!important;margin:0!important;color:#2f7bff!important}
+body.th-bright .bx-av .bx-ti svg{stroke:#2f7bff}
+body.th-bright .bx-art .bx-ti{width:64px!important;height:64px!important;border-radius:20px!important;background:#fff!important;color:#ff7a1a!important;margin:0!important}
+body.th-bright .bx-art .bx-ti svg{width:34px;height:34px;stroke:#ff7a1a}
+body.th-bright .bx-pt .bx-ti,body.th-bright .wk-i .bx-ti,body.th-bright .ins-s .bx-ti{border-radius:10px!important}
+/* accents: every progress fill uses the same orange and blue */
+body.th-bright .mn-r:hover{background:#f7f9fd}
 /* responsive + performance */
 .cc::after{top:0;transform:translateY(-80px);animation:sweep2 6s linear infinite;will-change:transform}
 @keyframes sweep2{to{transform:translateY(900px)}}
@@ -1096,7 +1125,7 @@ body.th-warm.th-sky .orb{background:radial-gradient(circle at 50% 42%,#ffffff 0,
 <div class="app">
   <header class="top">
     <div class="mark" aria-hidden="true" style="overflow:hidden;padding:0"><img src="icons/mra-192.png" alt="" width="38" height="38" style="width:100%;height:100%;display:block"></div>
-    <div class="brand">Mr Avenir<small id="sub">v78 · Your personal chief of staff</small></div>
+    <div class="brand">Mr Avenir<small id="sub">v79 · Your personal chief of staff</small></div>
     <div class="sync hide" id="sync"><i></i><span>On this device</span></div><a href="#settings" aria-label="Settings" style="margin-left:auto;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);color:var(--mut)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a>
   </header>
   <div id="alerts"></div>
@@ -1893,7 +1922,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-al]'
     const n=await alSchedule();if(n)render()}});
 setTimeout(()=>alSchedule().then(n=>{if(n&&S.route==='settings')render()}).catch(()=>{}),5000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')alSchedule().catch(()=>{})});
-const APP_VERSION='78';
+const APP_VERSION='79';
 document.addEventListener('change',e=>{const id=e.target.id;if(id==='s_vrate'||id==='s_vpitch'){const st=settings();put({...st,[id==='s_vrate'?'vrate':'vpitch']:e.target.value},1);render();if(tts){const n=st.name;tts.speak(`Very good${n?', '+n:''}. How does this sound?`,st.voiceName?{voice:st.voiceName}:undefined)}}});
 function applyLite(){const on=!!(typeof settings==='function'&&settings().lite);document.body.classList.toggle('lite',on);window.__lite=on;if(!on)window.__bgGo&&window.__bgGo()}
 /* ---------- standalone app: key, speech, Claude API, free local assistant ---------- */
@@ -4508,9 +4537,9 @@ function bxChart(tab){const ms=pMonths(9),t=today(),txs=list('txn');let up=[],dn
   const sum=`<div class="bx-sum"><b>${lab[hi]}</b>${tip[0]&&up.some(v=>v)?`<span><i class="u"></i>${tip[0]} <b>${fmt(up[hi])}</b></span>`:''}${tip[1]&&dn.some(v=>v)?`<span><i class="d"></i>${tip[1]} <b>${fmt(dn[hi])}</b></span>`:''}</div>`;
   return sum+`<div class="bx-ch${half?' two':''}">${lab.map((l,i)=>`<div class="bx-c${i===hi?' on':''}" data-bxi="${i}">${up.some(v=>v)?`<div class="bx-u">${col(up[i],'u')}</div>`:''}${dn.some(v=>v)?`<div class="bx-d">${col(dn[i],'d')}</div>`:''}${i===hi?`<div class="bx-tip"><small>${l}</small>${tip[0]&&up.some(v=>v)?`<div><i class="u"></i>${tip[0]}<b>${fmt(up[i])}</b></div>`:''}${tip[1]&&dn.some(v=>v)?`<div><i class="d"></i>${tip[1]}<b>${fmt(dn[i])}</b></div>`:''}</div>`:''}<span>${l}</span></div>`).join('')}</div>`}
 function bxComing(){const t=today(),out=[];
-  try{list('event').filter(e=>e.date>=t).forEach(e=>out.push({k:e.date+(e.time||''),i:'📅',a:esc(e.title),b:(e.date===t?tx('Today'):fmtDay(e.date))+(e.time?' · '+fmtTime(e.time):''),go:'cal'}))}catch(_){}
-  try{list('bill').forEach(b=>{const o=billOcc(b)[0];if(o&&!billPaid(b,o.due.slice(0,7)))out.push({k:o.due,i:'💳',a:esc(b.title),b:fmtDay(o.due),r:pM(+b.amount||0),go:'money'})})}catch(_){}
-  try{list('person').filter(p=>p.birthday).forEach(p=>{const d=nextBday(p);out.push({k:d,i:'🎂',a:esc(p.title),b:tx('Birthday')+' · '+fmtDay(d),go:'people'})})}catch(_){}
+  try{list('event').filter(e=>e.date>=t).forEach(e=>out.push({k:e.date+(e.time||''),i:bxSvg('cal'),a:esc(e.title),b:(e.date===t?tx('Today'):fmtDay(e.date))+(e.time?' · '+fmtTime(e.time):''),go:'cal'}))}catch(_){}
+  try{list('bill').forEach(b=>{const o=billOcc(b)[0];if(o&&!billPaid(b,o.due.slice(0,7)))out.push({k:o.due,i:bxSvg('money'),a:esc(b.title),b:fmtDay(o.due),r:pM(+b.amount||0),go:'money'})})}catch(_){}
+  try{list('person').filter(p=>p.birthday).forEach(p=>{const d=nextBday(p);out.push({k:d,i:bxSvg('people'),a:esc(p.title),b:tx('Birthday')+' · '+fmtDay(d),go:'people'})})}catch(_){}
   try{list('anniv').forEach(a=>{const d=nextAnniv(a);out.push({k:d,i:annIcon(a.type),a:esc(a.title),b:fmtDay(d),go:'people'})})}catch(_){}
   return out.sort((a,b)=>a.k.localeCompare(b.k)).slice(0,3)}
 function bxGymWeek(){const t=today(),d=pDays(7),vs=list('visit'),c=d.map(x=>vs.filter(v=>v.date===x).length);return{n:c.reduce((a,b)=>a+b,0),c,l:d.map(x=>PWD[pd(x).getDay()])}}
@@ -4528,7 +4557,7 @@ function hcHome(cards){const d=new Date(),h=d.getHours(),nm=settings().name||'';
      return[['tasks',tk,tx('Tasks today'),'tasks'],['money',pM(bl).replace(/\.\d\d$/,''),tx('Bills left'),'money'],['money',pM(sp).replace(/\.\d\d$/,''),tx('Spent this month'),'money'],['gym',gw.n,tx('Workouts this week'),'gym']].map(([ic,v,l,go],i)=>`<button class="bx-pt${i===1?' or':''}" data-dash="${go}">${bxSvg(ic)}<b>${v}</b><small>${l}</small></button>`).join('')})()}</div>
    <div class="bx-card bx-an"><h2>${tx('Your overview')}</h2><div class="bx-tabs">${tabs.map(([k,l])=>`<button class="${tab===k?'on':''}" data-bxtab="${k}">${tx(l)}</button>`).join('')}</div>${bxChart(tab)}</div>
    <button class="bx-dark" data-dash="${n.go}"><div class="pr" style="--p:${(p*100).toFixed(0)};--c:#ff7a1a;width:64px;height:64px"><div class="pr-i" style="width:48px;height:48px;background:#0b1a3d"><b style="font-size:13px;color:#fff">${dy.tot?Math.round(p*100)+'%':n.ic}</b></div></div><div><b>${n.a}</b><span>${n.b}</span></div><em>›</em></button>
-   <div class="bx-card bx-soft"><h3>${po.length?tx('Your 3 objectives'):tx('Plan your day')}</h3><p>${po.length?`${po.filter(o=>o.done===true).length}/${po.length} ${tx('done today')}`:tx('Choose 3 things you want to get done today.')}</p><button class="bx-btn" data-dash="plan">${po.length?tx('Open objectives'):tx('Set objectives')}</button><span class="bx-art">🎯</span></div>
+   <div class="bx-card bx-soft"><h3>${po.length?tx('Your 3 objectives'):tx('Plan your day')}</h3><p>${po.length?`${po.filter(o=>o.done===true).length}/${po.length} ${tx('done today')}`:tx('Choose 3 things you want to get done today.')}</p><button class="bx-btn" data-dash="plan">${po.length?tx('Open objectives'):tx('Set objectives')}</button><span class="bx-art">${bxSvg('goal')}</span></div>
    <div class="bx-card bx-spend"><div class="bx-sh"><h2>${tx('Spending')}</h2><button class="bx-circ" data-dash="money">›</button></div><small>${tx('Spent this month')}</small><div class="bx-big">${pM(sp)}</div>
     ${c3.length?`<div class="bx-split">${c3.map(([k,v],i)=>`<i style="flex:${v};background:${cc[i]}"></i>`).join('')}</div><div class="bx-leg">${c3.map(([k,v],i)=>`<div><small><i style="background:${cc[i]}"></i>${esc(tx(cap(k)))}</small><b>${pM(v).replace(/\.\d\d$/,'')}</b><span>${sp?Math.round(v/sp*100):0}%</span></div>`).join('')}</div>`:`<p class="bx-mut">${tx('No spending yet this month')}</p>`}
     <button class="bx-out" data-dash="money">${tx('Show detailed report')}</button></div>
@@ -4749,7 +4778,7 @@ function insStreaks(){const t=today();const run=(ok,start)=>{let n=0,d=start;whi
   const js=new Set(list('journal').map(j=>j.date)),jr=from(d=>js.has(d));
   const vs=list('visit').map(v=>v.date);let gw=0;for(let k=0;k<104;k++){const e=addDays(t,-7*k),s=addDays(e,-6);if(vs.some(v=>v>=s&&v<=e))gw++;else break}
   return[['habit',hb,tx(hb===1?'day':'days'),tx('Habits'),'habits'],['gym',gw,tx(gw===1?'week':'weeks'),tx('Gym'),'gym'],['goal',ob,tx(ob===1?'day':'days'),tx('Objectives'),'plan'],['book',jr,tx(jr===1?'day':'days'),tx('Journal'),'journal']]}
-function insStreakCard(){const s=insStreaks();return`<div class="bx-card ins-st"><div class="bx-sh"><h2>🔥 ${tx('Streaks')}</h2><small>${tx('Keep them going')}</small></div><div class="ins-sg">${s.map(([ic,n,u,l,go])=>`<button class="ins-s${n?' on':''}" data-dash="${go}">${bxSvg(ic)}<b>${n}</b><small>${u} · ${l}</small></button>`).join('')}</div></div>`}
+function insStreakCard(){const s=insStreaks();return`<div class="bx-card ins-st"><div class="bx-sh"><h2>${tx('Streaks')}</h2><small>${tx('Keep them going')}</small></div><div class="ins-sg">${s.map(([ic,n,u,l,go])=>`<button class="ins-s${n?' on':''}" data-dash="${go}">${bxSvg(ic)}<b>${n}</b><small>${u} · ${l}</small></button>`).join('')}</div></div>`}
 {const _hh2=hcHome;hcHome=function(c){const h=_hh2(c);try{const i=h.indexOf('<div class="bx-card bx-gym">');return i<0?h:h.slice(0,i)+insStreakCard()+h.slice(i)}catch(_){return h}}}
 /* on this day */
 function insOnThisDay(){const t=today(),md=t.slice(5),dd=t.slice(8);const hits=[];
