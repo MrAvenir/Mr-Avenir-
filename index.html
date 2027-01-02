@@ -921,6 +921,23 @@ body.th-bright :is(button,a,[data-dash],[data-bxn],.tap,input,select,label){touc
 body.th-bright :is(button,[data-dash],.bx-pt,.bx-li):active{transform:scale(.97)}
 body.th-bright .app::before{transition:none!important}
 html,body{max-width:100%;overflow-x:hidden}
+/* ===== v77 fixes from the visual check ===== */
+@media(min-width:900px) and (max-width:1199px){
+ body.th-bright .bx-grid{grid-template-columns:repeat(4,1fr)!important}
+ body.th-bright .bx-grid>.bx-an{grid-column:1/-1!important;grid-row:auto!important}
+ body.th-bright .bx-grid>.bx-dark{grid-column:1/3!important;grid-row:auto!important}
+ body.th-bright .bx-grid>.bx-soft{grid-column:3/5!important;grid-row:auto!important}
+ body.th-bright .bx-grid>.bx-list{grid-column:1/3!important;grid-row:auto!important}
+ body.th-bright .bx-grid>.bx-gym{grid-column:3/5!important;grid-row:auto!important}
+ body.th-bright .bx-grid>.bx-spend{grid-column:1/-1!important;grid-row:auto!important}
+ body.th-bright .bx-grid>.ins-st{grid-column:1/-1!important}
+}
+@media (max-width:899px){
+ body.th-bright.th-bright.th-bright.th-bright.th-bright nav.tabs{background:#fff!important;box-shadow:0 -4px 16px #0b1a3d12}
+ body.th-bright.th-bright.th-bright.th-bright #fab{bottom:calc(var(--bot,0px) + 84px)!important;right:16px!important;width:52px!important;height:52px!important}
+ body.th-bright .app{padding-bottom:calc(var(--bot,0px) + 110px)!important}
+}
+@media(min-width:900px){body.th-bright.th-bright.th-bright nav.tabs{top:0!important;bottom:0!important;height:auto!important;overflow-y:auto}}
 /* responsive + performance */
 .cc::after{top:0;transform:translateY(-80px);animation:sweep2 6s linear infinite;will-change:transform}
 @keyframes sweep2{to{transform:translateY(900px)}}
@@ -1059,7 +1076,7 @@ body.th-warm.th-sky .orb{background:radial-gradient(circle at 50% 42%,#ffffff 0,
 <div class="app">
   <header class="top">
     <div class="mark" aria-hidden="true" style="overflow:hidden;padding:0"><img src="icons/mra-192.png" alt="" width="38" height="38" style="width:100%;height:100%;display:block"></div>
-    <div class="brand">Mr Avenir<small id="sub">v76 · Your personal chief of staff</small></div>
+    <div class="brand">Mr Avenir<small id="sub">v77 · Your personal chief of staff</small></div>
     <div class="sync hide" id="sync"><i></i><span>On this device</span></div><a href="#settings" aria-label="Settings" style="margin-left:auto;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);color:var(--mut)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a>
   </header>
   <div id="alerts"></div>
@@ -1856,7 +1873,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-al]'
     const n=await alSchedule();if(n)render()}});
 setTimeout(()=>alSchedule().then(n=>{if(n&&S.route==='settings')render()}).catch(()=>{}),5000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')alSchedule().catch(()=>{})});
-const APP_VERSION='76';
+const APP_VERSION='77';
 document.addEventListener('change',e=>{const id=e.target.id;if(id==='s_vrate'||id==='s_vpitch'){const st=settings();put({...st,[id==='s_vrate'?'vrate':'vpitch']:e.target.value},1);render();if(tts){const n=st.name;tts.speak(`Very good${n?', '+n:''}. How does this sound?`,st.voiceName?{voice:st.voiceName}:undefined)}}});
 function applyLite(){const on=!!(typeof settings==='function'&&settings().lite);document.body.classList.toggle('lite',on);window.__lite=on;if(!on)window.__bgGo&&window.__bgGo()}
 /* ---------- standalone app: key, speech, Claude API, free local assistant ---------- */
